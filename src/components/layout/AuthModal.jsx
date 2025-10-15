@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useToast } from "../ui/index.jsx";
+import { TextField, IconButton, InputAdornment } from "@mui/material";
 import {
   FiX,
   FiMail,
@@ -12,12 +12,15 @@ import {
   FiUser,
   FiCalendar,
   FiPhone,
+  FiMapPin,
 } from "react-icons/fi";
 import { z } from "zod";
 import PropTypes from "prop-types";
+import { useAuth } from "../../contexts/AuthContext";
+import { useToast } from "../../components/ui/Toast";
+import { useVietnamAddress } from "../../hooks/useVietnamAddress";
 
-// Lightweight auth modal aligned with healing palette
-// NOTE: This is a scaffold – integrate real auth logic later.
+// Lightweight auth modal integrated with AWS Cognito - Now with MUI TextField
 
 const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -45,62 +48,78 @@ const registerStep2Schema = z.object({
   dateOfBirth: z.string().optional(),
   gender: z.string().optional(),
 });
-const registerStep3Schema = z.object({ otp: z.string().length(6, "OTP 6 số") });
+const registerStep3Schema = z.object({
+  province: z.string().optional(),
+  district: z.string().optional(),
+  ward: z.string().optional(),
+});
+const registerStep4Schema = z.object({ otp: z.string().length(6, "OTP 6 số") });
 
 // Step subcomponents (pure presentational)
 const LoginStep = ({ form, errors, update, showPw, setShowPw }) => (
   <div className="space-y-5">
-    <div>
-      <label
-        htmlFor="login-email"
-        className="text-sm font-medium text-neutral-700 flex items-center gap-2 mb-1"
-      >
-        <FiMail /> Email
-      </label>
-      <div className="relative">
-        <input
-          id="login-email"
-          value={form.email}
-          onChange={(e) => update("email", e.target.value)}
-          type="email"
-          className="w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-forest-300 focus:border-forest-400 transition"
-          placeholder="ban@example.com"
-          autoComplete="email"
-        />
-        {errors.email && (
-          <p className="mt-1 text-xs text-rose-600">{errors.email}</p>
-        )}
-      </div>
-    </div>
-    <div>
-      <label
-        htmlFor="login-password"
-        className="text-sm font-medium text-neutral-700 flex items-center gap-2 mb-1"
-      >
-        <FiLock /> Mật khẩu
-      </label>
-      <div className="relative">
-        <input
-          id="login-password"
-          value={form.password}
-          onChange={(e) => update("password", e.target.value)}
-          type={showPw ? "text" : "password"}
-          className="w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-forest-300 focus:border-forest-400 transition pr-11"
-          placeholder="••••••••"
-          autoComplete="current-password"
-        />
-        <button
-          type="button"
-          onClick={() => setShowPw((s) => !s)}
-          className="absolute top-1/2 -translate-y-1/2 right-3 text-neutral-500 hover:text-neutral-700"
-        >
-          {showPw ? <FiEyeOff /> : <FiEye />}
-        </button>
-        {errors.password && (
-          <p className="mt-1 text-xs text-rose-600">{errors.password}</p>
-        )}
-      </div>
-    </div>
+    <TextField
+      fullWidth
+      size="small"
+      id="login-email"
+      label="Email"
+      type="email"
+      value={form.email}
+      onChange={(e) => update("email", e.target.value)}
+      error={!!errors.email}
+      helperText={errors.email}
+      placeholder="ban@example.com"
+      autoComplete="email"
+      sx={{ 
+        '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+      }}
+      InputLabelProps={{ shrink: true }}
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <FiMail className="text-neutral-500 text-sm" />
+          </InputAdornment>
+        ),
+      }}
+    />
+    
+    <TextField
+      fullWidth
+      size="small"
+      id="login-password"
+      label="Mật khẩu"
+      type={showPw ? "text" : "password"}
+      value={form.password}
+      onChange={(e) => update("password", e.target.value)}
+      error={!!errors.password}
+      helperText={errors.password}
+      placeholder="••••••••"
+      autoComplete="current-password"
+      sx={{ 
+        '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+      }}
+      InputLabelProps={{ shrink: true }}
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <FiLock className="text-neutral-500 text-sm" />
+          </InputAdornment>
+        ),
+        endAdornment: (
+          <InputAdornment position="end">
+            <IconButton
+              onClick={() => setShowPw((s) => !s)}
+              edge="end"
+              size="small"
+            >
+              {showPw ? <FiEyeOff className="text-sm" /> : <FiEye className="text-sm" />}
+            </IconButton>
+          </InputAdornment>
+        ),
+      }}
+    />
   </div>
 );
 
@@ -114,163 +133,299 @@ const RegisterStep1 = ({
   setShowPw2,
 }) => (
   <div className="space-y-5">
-    <div>
-      <label
-        htmlFor="reg-email"
-        className="text-sm font-medium text-neutral-700 flex items-center gap-2 mb-1"
-      >
-        <FiMail /> Email
-      </label>
-      <input
-        id="reg-email"
-        value={form.email}
-        onChange={(e) => update("email", e.target.value)}
-        type="email"
-        className="w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-mint-300 focus:border-mint-400 transition"
-        placeholder="ban@example.com"
-      />
-      {errors.email && (
-        <p className="mt-1 text-xs text-rose-600">{errors.email}</p>
-      )}
-    </div>
-    <div className="grid sm:grid-cols-2 gap-5">
-      <div>
-        <label
-          htmlFor="reg-password"
-          className="text-sm font-medium text-neutral-700 flex items-center gap-2 mb-1"
-        >
-          <FiLock /> Mật khẩu
-        </label>
-        <div className="relative">
-          <input
-            id="reg-password"
-            value={form.password}
-            onChange={(e) => update("password", e.target.value)}
-            type={showPw ? "text" : "password"}
-            className="w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-mint-300 focus:border-mint-400 transition pr-10"
-            placeholder="••••••"
-          />
-          <button
-            type="button"
-            onClick={() => setShowPw((s) => !s)}
-            className="absolute top-1/2 -translate-y-1/2 right-3 text-neutral-500 hover:text-neutral-700"
-          >
-            {showPw ? <FiEyeOff /> : <FiEye />}
-          </button>
-        </div>
-        {errors.password && (
-          <p className="mt-1 text-xs text-rose-600">{errors.password}</p>
-        )}
-      </div>
-      <div>
-        <label
-          htmlFor="reg-confirm"
-          className="text-sm font-medium text-neutral-700 flex items-center gap-2 mb-1"
-        >
-          <FiLock /> Xác nhận
-        </label>
-        <div className="relative">
-          <input
-            id="reg-confirm"
-            value={form.confirmPassword}
-            onChange={(e) => update("confirmPassword", e.target.value)}
-            type={showPw2 ? "text" : "password"}
-            className="w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-mint-300 focus:border-mint-400 transition pr-10"
-            placeholder="••••••"
-          />
-          <button
-            type="button"
-            onClick={() => setShowPw2((s) => !s)}
-            className="absolute top-1/2 -translate-y-1/2 right-3 text-neutral-500 hover:text-neutral-700"
-          >
-            {showPw2 ? <FiEyeOff /> : <FiEye />}
-          </button>
-        </div>
-        {errors.confirmPassword && (
-          <p className="mt-1 text-xs text-rose-600">{errors.confirmPassword}</p>
-        )}
-      </div>
-    </div>
+    <TextField
+      fullWidth
+      size="small"
+      id="reg-email"
+      label="Email"
+      type="email"
+      value={form.email}
+      onChange={(e) => update("email", e.target.value)}
+      error={!!errors.email}
+      helperText={errors.email}
+      placeholder="ban@example.com"
+      sx={{ 
+        '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+      }}
+      InputLabelProps={{ shrink: true }}
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <FiMail className="text-neutral-500 text-sm" />
+          </InputAdornment>
+        ),
+      }}
+    />
+    
+    <TextField
+      fullWidth
+      size="small"
+      id="reg-password"
+      label="Mật khẩu"
+      type={showPw ? "text" : "password"}
+      value={form.password}
+      onChange={(e) => update("password", e.target.value)}
+      error={!!errors.password}
+      helperText={errors.password}
+      placeholder="••••••"
+      sx={{ 
+        '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+      }}
+      InputLabelProps={{ shrink: true }}
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <FiLock className="text-neutral-500 text-sm" />
+          </InputAdornment>
+        ),
+        endAdornment: (
+          <InputAdornment position="end">
+            <IconButton onClick={() => setShowPw((s) => !s)} edge="end" size="small">
+              {showPw ? <FiEyeOff className="text-sm" /> : <FiEye className="text-sm" />}
+            </IconButton>
+          </InputAdornment>
+        ),
+      }}
+    />
+    
+    <TextField
+      fullWidth
+      size="small"
+      id="reg-confirm"
+      label="Xác nhận mật khẩu"
+      type={showPw2 ? "text" : "password"}
+      value={form.confirmPassword}
+      onChange={(e) => update("confirmPassword", e.target.value)}
+      error={!!errors.confirmPassword}
+      helperText={errors.confirmPassword}
+      placeholder="••••••"
+      sx={{ 
+        '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+      }}
+      InputLabelProps={{ shrink: true }}
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <FiLock className="text-neutral-500 text-sm" />
+          </InputAdornment>
+        ),
+        endAdornment: (
+          <InputAdornment position="end">
+            <IconButton onClick={() => setShowPw2((s) => !s)} edge="end" size="small">
+              {showPw2 ? <FiEyeOff className="text-sm" /> : <FiEye className="text-sm" />}
+            </IconButton>
+          </InputAdornment>
+        ),
+      }}
+    />
   </div>
 );
 
 const RegisterStep2 = ({ form, errors, update }) => (
   <div className="space-y-5">
-    <div>
-      <label
-        htmlFor="reg-fullname"
-        className="text-sm font-medium text-neutral-700 flex items-center gap-2 mb-1"
-      >
-        <FiUser /> Họ tên
-      </label>
-      <input
-        id="reg-fullname"
-        value={form.fullName}
-        onChange={(e) => update("fullName", e.target.value)}
-        type="text"
-        className="w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-mint-300 focus:border-mint-400 transition"
-        placeholder="Nguyễn Văn A"
+    <TextField
+      fullWidth
+      size="small"
+      id="reg-fullname"
+      label="Họ tên"
+      value={form.fullName}
+      onChange={(e) => update("fullName", e.target.value)}
+      error={!!errors.fullName}
+      helperText={errors.fullName}
+      placeholder="Nguyễn Văn A"
+      sx={{ 
+        '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+      }}
+      InputLabelProps={{ shrink: true }}
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <FiUser className="text-neutral-500 text-sm" />
+          </InputAdornment>
+        ),
+      }}
+    />
+    
+    <div className="grid sm:grid-cols-2 gap-4">
+      <TextField
+        fullWidth
+        size="small"
+        id="reg-phone"
+        label="SĐT (tuỳ chọn)"
+        type="tel"
+        value={form.phone}
+        onChange={(e) => update("phone", e.target.value)}
+        placeholder="090..."
+        sx={{ 
+          '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+          '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+        }}
+        InputLabelProps={{ shrink: true }}
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start">
+              <FiPhone className="text-neutral-500 text-sm" />
+            </InputAdornment>
+          ),
+        }}
       />
-      {errors.fullName && (
-        <p className="mt-1 text-xs text-rose-600">{errors.fullName}</p>
-      )}
+      
+      <TextField
+        fullWidth
+        size="small"
+        id="reg-dob"
+        label="Ngày sinh"
+        type="date"
+        value={form.dateOfBirth}
+        onChange={(e) => update("dateOfBirth", e.target.value)}
+        InputLabelProps={{ shrink: true }}
+        sx={{ 
+          '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+          '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+        }}
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start">
+              <FiCalendar className="text-neutral-500 text-sm" />
+            </InputAdornment>
+          ),
+        }}
+      />
     </div>
-    <div className="grid sm:grid-cols-2 gap-5">
-      <div>
-        <label
-          htmlFor="reg-phone"
-          className="text-sm font-medium text-neutral-700 flex items-center gap-2 mb-1"
-        >
-          <FiPhone /> SĐT (tuỳ chọn)
-        </label>
-        <input
-          id="reg-phone"
-          value={form.phone}
-          onChange={(e) => update("phone", e.target.value)}
-          type="tel"
-          className="w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-mint-300 focus:border-mint-400 transition"
-          placeholder="090..."
-        />
-      </div>
-      <div>
-        <label
-          htmlFor="reg-dob"
-          className="text-sm font-medium text-neutral-700 flex items-center gap-2 mb-1"
-        >
-          <FiCalendar /> Ngày sinh
-        </label>
-        <input
-          id="reg-dob"
-          value={form.dateOfBirth}
-          onChange={(e) => update("dateOfBirth", e.target.value)}
-          type="date"
-          className="w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-mint-300 focus:border-mint-400 transition"
-        />
-      </div>
-    </div>
-    <div>
-      <label
-        htmlFor="reg-gender"
-        className="text-sm font-medium text-neutral-700 mb-2 block"
-      >
-        Giới tính (tuỳ chọn)
-      </label>
-      <select
-        id="reg-gender"
-        value={form.gender}
-        onChange={(e) => update("gender", e.target.value)}
-        className="w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-mint-300 focus:border-mint-400 transition bg-white"
-      >
-        <option value="">-- Chọn --</option>
-        <option value="male">Nam</option>
-        <option value="female">Nữ</option>
-        <option value="other">Khác</option>
-      </select>
-    </div>
+    
+    <TextField
+      fullWidth
+      select
+      size="small"
+      id="reg-gender"
+      label="Giới tính (tuỳ chọn)"
+      value={form.gender}
+      onChange={(e) => update("gender", e.target.value)}
+      SelectProps={{ native: true }}
+      sx={{ 
+        '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+      }}
+      InputLabelProps={{ shrink: true }}
+    >
+      <option value="">-- Chọn --</option>
+      <option value="male">Nam</option>
+      <option value="female">Nữ</option>
+      <option value="other">Khác</option>
+    </TextField>
   </div>
 );
 
-const RegisterStep3 = ({
+const RegisterStep3 = ({ form, errors, update, addressData }) => {
+  const { provinces, districts, wards, fetchDistricts, fetchWards } = addressData;
+
+  const handleProvinceChange = (provinceCode) => {
+    update("province", provinceCode);
+    update("district", "");
+    update("ward", "");
+    if (provinceCode) fetchDistricts(provinceCode);
+  };
+
+  const handleDistrictChange = (districtCode) => {
+    update("district", districtCode);
+    update("ward", "");
+    if (districtCode) fetchWards(districtCode);
+  };
+
+  return (
+    <div className="space-y-5">
+      <p className="text-sm text-neutral-600 mb-1">
+        Địa chỉ của bạn (tuỳ chọn - có thể bỏ qua)
+      </p>
+
+      <TextField
+        fullWidth
+        select
+        size="small"
+        id="reg-province"
+        label="Tỉnh/Thành phố"
+        value={form.province}
+        onChange={(e) => handleProvinceChange(e.target.value)}
+        SelectProps={{ native: true }}
+        sx={{ 
+          '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+          '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+        }}
+        InputLabelProps={{ shrink: true }}
+        InputProps={{
+          startAdornment: (
+            <InputAdornment position="start">
+              <FiMapPin className="text-neutral-500 text-sm" />
+            </InputAdornment>
+          ),
+        }}
+      >
+        <option value="">-- Chọn tỉnh/thành --</option>
+        {provinces.map((p) => (
+          <option key={p.code} value={p.code}>
+            {p.name}
+          </option>
+        ))}
+      </TextField>
+
+      <div className="grid sm:grid-cols-2 gap-4">
+        <TextField
+          fullWidth
+          select
+          size="small"
+          id="reg-district"
+          label="Quận/Huyện"
+          value={form.district}
+          onChange={(e) => handleDistrictChange(e.target.value)}
+          disabled={!form.province}
+          SelectProps={{ native: true }}
+          sx={{ 
+            '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+            '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+          }}
+          InputLabelProps={{ shrink: true }}
+        >
+          <option value="">-- Chọn quận/huyện --</option>
+          {districts.map((d) => (
+            <option key={d.code} value={d.code}>
+              {d.name}
+            </option>
+          ))}
+        </TextField>
+
+        <TextField
+          fullWidth
+          select
+          size="small"
+          id="reg-ward"
+          label="Phường/Xã"
+          value={form.ward}
+          onChange={(e) => update("ward", e.target.value)}
+          disabled={!form.district}
+          SelectProps={{ native: true }}
+          sx={{ 
+            '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
+            '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+          }}
+          InputLabelProps={{ shrink: true }}
+        >
+          <option value="">-- Chọn phường/xã --</option>
+          {wards.map((w) => (
+            <option key={w.code} value={w.code}>
+              {w.name}
+            </option>
+          ))}
+        </TextField>
+      </div>
+    </div>
+  );
+};
+
+const RegisterStep4 = ({
   form,
   errors,
   update,
@@ -278,41 +433,47 @@ const RegisterStep3 = ({
   resendOTP,
 }) => (
   <div className="space-y-5">
-    <p className="text-sm text-neutral-600">
+    <p className="text-sm text-neutral-600 leading-relaxed">
       Nhập mã OTP 6 số đã gửi đến{" "}
-      <span className="font-medium">{form.email}</span>.
+      <span className="font-medium text-forest-700">{form.email}</span>.
     </p>
-    <div>
-      <label
-        htmlFor="reg-otp"
-        className="text-sm font-medium text-neutral-700 mb-1"
-      >
-        Mã OTP
-      </label>
-      <input
-        id="reg-otp"
-        value={form.otp}
-        onChange={(e) => update("otp", e.target.value.replace(/\D/g, ""))}
-        maxLength={6}
-        className="tracking-widest text-center text-lg w-full rounded-xl border border-neutral-300 px-4 py-3 focus:ring-2 focus:ring-mint-300 focus:border-mint-400"
-        placeholder="••••••"
-      />
-      {errors.otp && (
-        <p className="mt-2 text-xs text-rose-600 text-center">{errors.otp}</p>
+    
+    <TextField
+      fullWidth
+      size="small"
+      id="reg-otp"
+      label="Mã OTP"
+      value={form.otp}
+      onChange={(e) => update("otp", e.target.value.replace(/\D/g, ""))}
+      error={!!errors.otp}
+      helperText={errors.otp}
+      inputProps={{ maxLength: 6 }}
+      sx={{
+        '& .MuiInputBase-root': { marginTop: '4px' },
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' },
+        '& input': {
+          letterSpacing: '0.3em',
+          textAlign: 'center',
+          fontSize: '1rem',
+          fontWeight: 600,
+        },
+      }}
+      InputLabelProps={{ shrink: true }}
+      placeholder="••••••"
+    />
+    
+    <div className="text-xs text-neutral-500 flex items-center justify-center gap-2">
+      {resendCountdown > 0 ? (
+        <span>Gửi lại OTP sau {resendCountdown}s</span>
+      ) : (
+        <button
+          type="button"
+          onClick={resendOTP}
+          className="text-forest-600 hover:underline font-medium"
+        >
+          Gửi lại mã
+        </button>
       )}
-      <div className="mt-3 text-xs text-neutral-500 flex items-center gap-2">
-        {resendCountdown > 0 ? (
-          <span>Gửi lại OTP sau {resendCountdown}s</span>
-        ) : (
-          <button
-            type="button"
-            onClick={resendOTP}
-            className="text-forest-600 hover:underline font-medium"
-          >
-            Gửi lại mã
-          </button>
-        )}
-      </div>
     </div>
   </div>
 );
@@ -342,13 +503,19 @@ RegisterStep3.propTypes = {
   form: PropTypes.object.isRequired,
   errors: PropTypes.object.isRequired,
   update: PropTypes.func.isRequired,
+  addressData: PropTypes.object.isRequired,
+};
+RegisterStep4.propTypes = {
+  form: PropTypes.object.isRequired,
+  errors: PropTypes.object.isRequired,
+  update: PropTypes.func.isRequired,
   resendCountdown: PropTypes.number.isRequired,
   resendOTP: PropTypes.func.isRequired,
 };
 
 const AuthModal = ({ open, onClose, initialMode = "login" }) => {
   const [mode, setMode] = useState(initialMode); // 'login' | 'register'
-  const [step, setStep] = useState(1); // register steps 1..3
+  const [step, setStep] = useState(1); // register steps 1..4 (now)
   const [showPw, setShowPw] = useState(false);
   const [showPw2, setShowPw2] = useState(false);
   const [form, setForm] = useState({
@@ -359,6 +526,9 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
     phone: "",
     dateOfBirth: "",
     gender: "",
+    province: "",
+    district: "",
+    ward: "",
     otp: "",
   });
   const [errors, setErrors] = useState({});
@@ -366,9 +536,13 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
   const [resendCountdown, setResendCountdown] = useState(0);
   const dialogRef = useRef(null);
   const announceRef = useRef(null);
-  const firstTrapRef = useRef(null);
-  const lastTrapRef = useRef(null);
-  const { push: pushToast } = useToast?.() || { push: () => {} };
+
+  // Use auth context and toast
+  const { login, register, confirmSignUp, resendCode } = useAuth();
+  const toast = useToast();
+  
+  // Use Vietnam address hook
+  const addressData = useVietnamAddress();
 
   useEffect(() => {
     if (open) {
@@ -382,6 +556,9 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
         phone: "",
         dateOfBirth: "",
         gender: "",
+        province: "",
+        district: "",
+        ward: "",
         otp: "",
       });
       setErrors({});
@@ -398,24 +575,25 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
     const handleKey = (e) => {
       if (!open) return;
       if (e.key === "Escape") onClose();
+      if (e.key === "Tab") {
+        const focusable = dialogRef.current?.querySelectorAll(
+          'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
+        );
+        if (!focusable || focusable.length === 0) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     };
     window.addEventListener("keydown", handleKey);
     return () => window.removeEventListener("keydown", handleKey);
   }, [open, onClose]);
-
-  // Manual focus trap using sentinel elements
-  const onFirstTrapFocus = () => {
-    const focusable = dialogRef.current?.querySelectorAll(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-    );
-    focusable?.[focusable.length - 1]?.focus();
-  };
-  const onLastTrapFocus = () => {
-    const focusable = dialogRef.current?.querySelectorAll(
-      'button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])'
-    );
-    focusable?.[0]?.focus();
-  };
 
   // Autofocus first interactive element when opening / step change
   useEffect(() => {
@@ -446,7 +624,13 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
           dateOfBirth: form.dateOfBirth,
           gender: form.gender,
         });
-      else if (step === 3) registerStep3Schema.parse({ otp: form.otp });
+      else if (step === 3)
+        registerStep3Schema.parse({
+          province: form.province,
+          district: form.district,
+          ward: form.ward,
+        });
+      else if (step === 4) registerStep4Schema.parse({ otp: form.otp });
       setErrors({});
       return true;
     } catch (err) {
@@ -464,31 +648,89 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
   const submit = async () => {
     if (!validateStep()) return;
     setLoading(true);
-    await new Promise((r) => setTimeout(r, 600)); // simulate async
-    if (mode === "login") {
-      console.log("Login", form);
-      pushToast?.("Đăng nhập thành công", "success");
-      onClose();
-    } else if (step < 3) {
-      const next = step + 1;
-      setStep(next);
-      if (next === 3) setResendCountdown(60);
-      pushToast?.("Tiếp tục bước " + next, "info");
-    } else {
-      console.log("Register finish", form);
-      pushToast?.("Tạo tài khoản thành công", "success");
-      onClose();
+
+    try {
+      if (mode === "login") {
+        // Đăng nhập với Cognito - đợi user state được update
+        await login(form.email, form.password);
+        toast.success("Đăng nhập thành công! ");
+        onClose();
+      } else if (step === 1) {
+        // Step 1: Chỉ validate email + password, chuyển sang step 2
+        toast.success("Email hợp lệ! Vui lòng điền thông tin cá nhân");
+        setStep(2);
+      } else if (step === 2) {
+        // Step 2: Có thông tin cá nhân, chuyển sang step 3 để nhập địa chỉ (hoặc submit luôn)
+        // Có thể thêm logic check email tồn tại ở đây nếu cần
+        setStep(3);
+      } else if (step === 3) {
+        // Step 3: Submit đăng ký với đầy đủ thông tin
+        
+        // Nối địa chỉ thành string nếu có
+        let addressString = '';
+        if (form.province || form.district || form.ward) {
+          const provinceName = addressData.provinces.find(p => p.code === form.province)?.name || '';
+          const districtName = addressData.districts.find(d => d.code === form.district)?.name || '';
+          const wardName = addressData.wards.find(w => w.code === form.ward)?.name || '';
+          
+          // Tạo chuỗi địa chỉ: "Phường, Quận, Tỉnh"
+          const parts = [wardName, districtName, provinceName].filter(Boolean);
+          addressString = parts.join(', ');
+          
+          console.log('📍 Địa chỉ đầy đủ:', addressString);
+        }
+        
+        await register({
+          email: form.email,
+          password: form.password,
+          fullName: form.fullName,
+          phone: form.phone,
+          dateOfBirth: form.dateOfBirth,
+          gender: form.gender,
+          address: addressString, // Thêm địa chỉ dạng string
+        });
+        
+        console.log('✅ Đã đăng ký với địa chỉ:', addressString);
+        
+        toast.success("Đã gửi mã OTP đến email của bạn");
+        setStep(4);
+        setResendCountdown(60);
+      } else if (step === 4) {
+        // Step 4: Verify OTP
+        await confirmSignUp(form.email, form.otp);
+        toast.success("Xác thực thành công! Bạn có thể đăng nhập ngay");
+        
+        // Auto login sau khi verify - đợi user state được update
+        await login(form.email, form.password);
+        toast.success("Đăng nhập tự động thành công! 🎉");
+        onClose();
+      }
+    } catch (error) {
+      console.error("Auth error:", error);
+      toast.error(error.message || "Đã xảy ra lỗi, vui lòng thử lại");
+    } finally {
+      setLoading(false);
     }
-    setLoading(false);
   };
 
-  const resendOTP = () => {
+  const resendOTP = async () => {
     if (resendCountdown > 0) return;
-    setResendCountdown(60);
+    
+    try {
+      setLoading(true);
+      await resendCode(form.email);
+      toast.success("Đã gửi lại mã OTP");
+      setResendCountdown(60);
+    } catch (error) {
+      console.error("Resend OTP error:", error);
+      toast.error(error.message || "Không thể gửi lại mã");
+    } finally {
+      setLoading(false);
+    }
   };
 
   useEffect(() => {
-    if (mode === "register" && step === 3 && resendCountdown > 0) {
+    if (mode === "register" && step === 4 && resendCountdown > 0) {
       const t = setTimeout(() => setResendCountdown((c) => c - 1), 1000);
       return () => clearTimeout(t);
     }
@@ -496,7 +738,7 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
 
   useEffect(() => {
     if (mode === "register" && announceRef.current) {
-      announceRef.current.textContent = `Bước ${step} / 3`;
+      announceRef.current.textContent = `Bước ${step} / 4`;
     }
   }, [step, mode]);
 
@@ -513,44 +755,6 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
 
   if (!open) return null;
 
-  const heading = mode === "login" ? "Đăng Nhập" : "Tạo Tài Khoản";
-
-  // IMPROVED: Horizontal slide animation for login ↔ register
-  const modeSlideVariants = {
-    // Login enters from left, register from right
-    enter: (currentMode) => ({
-      x: currentMode === "login" ? -100 : 100,
-      opacity: 0,
-      scale: 0.95,
-    }),
-    center: {
-      x: 0,
-      opacity: 1,
-      scale: 1,
-    },
-    exit: (currentMode) => ({
-      x: currentMode === "login" ? 100 : -100,
-      opacity: 0,
-      scale: 0.95,
-    }),
-  };
-
-  // Vertical slide for register steps (keep existing behavior)
-  const stepSlideVariants = {
-    enter: {
-      y: 20,
-      opacity: 0,
-    },
-    center: {
-      y: 0,
-      opacity: 1,
-    },
-    exit: {
-      y: -20,
-      opacity: 0,
-    },
-  };
-
   return (
     <AnimatePresence>
       {open && (
@@ -565,193 +769,104 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
             open
             ref={dialogRef}
             aria-labelledby="auth-modal-title"
-            className="relative w-[94vw] sm:w-[85vw] md:w-[70vw] lg:w-[860px] max-w-none min-w-[320px] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:grid md:grid-cols-[46%_54%] p-0 border-0 md:aspect-[4/3]"
+            className="relative w-[95vw] sm:w-[85vw] md:w-[75vw] lg:w-[60vw] xl:w-[55vw] min-w-[380px] max-w-[1200px] bg-white rounded-3xl shadow-2xl overflow-hidden p-0 border-0 aspect-[4/3]"
           >
-            {/* Focus trap sentinels */}
-            <button className="sr-only" ref={firstTrapRef} onFocus={onFirstTrapFocus} />
-            {/* Visual Panel */}
-            <div className="relative hidden md:flex flex-col justify-between p-10 bg-gradient-to-br from-forest-600 via-forest-500 to-teal-500 text-white overflow-hidden">
-              <div>
-                <h2 className="text-3xl font-bold mb-4">Chữa Lành & Tự Do</h2>
-                <p className="text-white/85 leading-relaxed text-sm"><span>Cộng đồng hỗ trợ, lộ trình khoa học và AI coach đồng hành cùng bạn trong hành trình bỏ thuốc.</span></p>
-              </div>
-              <div className="space-y-3 text-sm mt-8">
-                <div className="flex items-center gap-2"><span className="w-2 h-2 bg-golden-300 rounded-full" /><span>Hỗ trợ 24/7</span></div>
-                <div className="flex items-center gap-2"><span className="w-2 h-2 bg-mint-300 rounded-full" /><span>Bảo mật & riêng tư</span></div>
-                <div className="flex items-center gap-2"><span className="w-2 h-2 bg-rose-300 rounded-full" /><span>Tiến trình rõ ràng</span></div>
-              </div>
-              <div
-                className="absolute inset-0 opacity-20 pointer-events-none"
-                style={{
-                  background:
-                    "radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4), transparent 70%)",
-                }}
-              />
-            </div>
-
-            {/* Form Panel */}
-            <div className="relative p-6 sm:p-8 md:p-10 bg-white flex flex-col overflow-hidden flex-1">
-              <button
-                onClick={onClose}
-                className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-700 p-2 rounded-full hover:bg-neutral-100 transition-colors z-10"
-                aria-label="Đóng modal"
+            {/* Dual slider wrapper */}
+            <div className="hidden md:block absolute inset-0">
+              <motion.div
+                className="flex w-[200%] h-full"
+                animate={{ x: mode === 'login' ? '0%' : '-50%' }}
+                transition={{ type: 'spring', stiffness: 300, damping: 35 }}
               >
-                <FiX className="w-5 h-5" />
-              </button>
-
-              {/* Title section with mode-based animation */}
-              <div
-                className="mb-6 relative mx-auto w-full max-w-sm overflow-hidden"
-                style={{ height: "60px" }}
-              >
-                <AnimatePresence mode="wait" custom={mode}>
-                  <motion.div
-                    key={mode}
-                    custom={mode}
-                    variants={modeSlideVariants}
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{
-                      type: "spring",
-                      stiffness: 300,
-                      damping: 30,
-                      mass: 0.8,
-                    }}
-                    className="absolute inset-0 space-y-1"
-                  >
-                    <h1
-                      id="auth-modal-title"
-                      className="text-2xl font-bold text-forest-700 tracking-tight"
-                    >
-                      {heading}
-                    </h1>
-                    {mode === "register" && (
-                      <p className="text-xs uppercase tracking-widest font-medium text-neutral-500 mt-1">
-                        Bước {step} / 3
-                      </p>
-                    )}
-                  </motion.div>
-                </AnimatePresence>
-              </div>
-
-              {/* Content section with step-based animation */}
-              <div className="flex-1 relative mx-auto w-full max-w-sm">
-                <AnimatePresence mode="wait" custom={mode}>
-                  <motion.div
-                    key={mode + "_content_" + step}
-                    custom={mode}
-                    variants={
-                      mode === "login" || step === 1
-                        ? modeSlideVariants
-                        : stepSlideVariants
-                    }
-                    initial="enter"
-                    animate="center"
-                    exit="exit"
-                    transition={{
-                      type: "spring",
-                      stiffness: 300,
-                      damping: 30,
-                      mass: 0.8,
-                    }}
-                    className="absolute inset-0 overflow-y-auto pr-2"
-                  >
-                    <div className="space-y-5 pb-4">
-                      {mode === "login" && (
-                        <LoginStep
-                          form={form}
-                          errors={errors}
-                          update={update}
-                          showPw={showPw}
-                          setShowPw={setShowPw}
-                        />
-                      )}
-                      {mode === "register" && step === 1 && (
-                        <RegisterStep1
-                          form={form}
-                          errors={errors}
-                          update={update}
-                          showPw={showPw}
-                          setShowPw={setShowPw}
-                          showPw2={showPw2}
-                          setShowPw2={setShowPw2}
-                        />
-                      )}
-                      {mode === "register" && step === 2 && (
-                        <RegisterStep2
-                          form={form}
-                          errors={errors}
-                          update={update}
-                        />
-                      )}
-                      {mode === "register" && step === 3 && (
-                        <RegisterStep3
-                          form={form}
-                          errors={errors}
-                          update={update}
-                          resendCountdown={resendCountdown}
-                          resendOTP={resendOTP}
-                        />
-                      )}
+                {/* LOGIN VIEW (form left, welcome right) */}
+                <div className="w-1/2 h-full grid grid-cols-2">
+                  {/* Form side */}
+                  <div className="relative flex flex-col h-full p-8 bg-white">
+                    <button onClick={onClose} aria-label="Đóng" className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-700 p-1.5 rounded-full hover:bg-neutral-100">
+                      <FiX className="w-5 h-5" />
+                    </button>
+                    <h1 id="auth-modal-title" className="text-2xl font-bold text-forest-700 mb-6">Đăng Nhập</h1>
+                    <div className="flex-1 overflow-y-auto pr-3">
+                      <LoginStep form={form} errors={errors} update={update} showPw={showPw} setShowPw={setShowPw} />
                     </div>
-                  </motion.div>
-                </AnimatePresence>
+                    <div className="mt-6 space-y-3">
+                      <button onClick={submit} disabled={loading} className="relative w-full inline-flex justify-center items-center gap-2 rounded-xl bg-forest-600 disabled:opacity-60 text-white px-5 py-2.5 text-sm font-semibold shadow-sm hover:bg-forest-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400 overflow-hidden group">
+                        <span className="relative z-10 flex items-center gap-2">{loading ? 'Đang xử lý...' : 'Đăng Nhập'} {!loading && <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}</span>
+                        <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-700 bg-gradient-to-r from-forest-400/0 via-forest-300/25 to-golden-300/10" />
+                      </button>
+                      <div className="text-xs text-neutral-500 text-center">Chưa có tài khoản? <button onClick={()=>switchMode('register')} className="text-forest-600 font-medium hover:underline">Đăng ký</button></div>
+                    </div>
+                  </div>
+                  {/* Welcome side */}
+                  <div className="relative flex flex-col justify-center items-center text-center p-10 bg-gradient-to-br from-forest-600 via-forest-500 to-teal-500 text-white">
+                    <div className="max-w-sm mx-auto space-y-5">
+                      <h2 className="text-3xl font-bold">Hello, Friend!</h2>
+                      <p className="text-white/85 text-sm leading-relaxed">Nhập thông tin cá nhân và bắt đầu hành trình chữa lành cùng chúng tôi.</p>
+                      <button onClick={()=>switchMode('register')} className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/40 hover:border-white font-semibold text-sm tracking-wide backdrop-blur-sm hover:bg-white/10 transition">SIGN UP</button>
+                    </div>
+                    <div className="absolute inset-0 opacity-20 pointer-events-none" style={{background:'radial-gradient(circle at 30% 20%, rgba(255,255,255,0.4), transparent 70%)'}} />
+                  </div>
+                </div>
+                {/* REGISTER VIEW (welcome left, form right) */}
+                <div className="w-1/2 h-full grid grid-cols-2">
+                  {/* Welcome side */}
+                  <div className="relative flex flex-col justify-center items-center text-center p-10 bg-gradient-to-br from-forest-600 via-forest-500 to-teal-500 text-white order-1">
+                    <div className="max-w-sm mx-auto space-y-5">
+                      <h2 className="text-3xl font-bold">Welcome Back!</h2>
+                      <p className="text-white/85 text-sm leading-relaxed">Để tiếp tục kết nối & theo dõi tiến trình, hãy đăng nhập tài khoản của bạn.</p>
+                      <button onClick={()=>switchMode('login')} className="inline-flex items-center justify-center px-6 py-3 rounded-full border border-white/40 hover:border-white font-semibold text-sm tracking-wide backdrop-blur-sm hover:bg-white/10 transition">SIGN IN</button>
+                    </div>
+                    <div className="absolute inset-0 opacity-20 pointer-events-none" style={{background:'radial-gradient(circle at 70% 30%, rgba(255,255,255,0.45), transparent 70%)'}} />
+                  </div>
+                  {/* Form side */}
+                  <div className="relative flex flex-col h-full p-8 bg-white order-2">
+                    <button onClick={onClose} aria-label="Đóng" className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-700 p-1.5 rounded-full hover:bg-neutral-100">
+                      <FiX className="w-5 h-5" />
+                    </button>
+                    <h1 className="text-2xl font-bold text-forest-700 mb-2">Tạo Tài Khoản</h1>
+                    <p className="text-xs uppercase tracking-widest font-medium text-neutral-500 mb-5">Bước {step} / 4</p>
+                    <div className="flex-1 overflow-y-auto pr-3">
+                      {step === 1 && <RegisterStep1 form={form} errors={errors} update={update} showPw={showPw} setShowPw={setShowPw} showPw2={showPw2} setShowPw2={setShowPw2} />}
+                      {step === 2 && <RegisterStep2 form={form} errors={errors} update={update} />}
+                      {step === 3 && <RegisterStep3 form={form} errors={errors} update={update} addressData={addressData} />}
+                      {step === 4 && <RegisterStep4 form={form} errors={errors} update={update} resendCountdown={resendCountdown} resendOTP={resendOTP} />}
+                    </div>
+                    <div className="mt-6 space-y-3">
+                      <button onClick={submit} disabled={loading} className="relative w-full inline-flex justify-center items-center gap-2 rounded-xl bg-forest-600 disabled:opacity-60 text-white px-5 py-2.5 text-sm font-semibold shadow-sm hover:bg-forest-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400 overflow-hidden group">
+                        <span className="relative z-10 flex items-center gap-2">{loading ? 'Đang xử lý...' : (step < 4 ? 'Tiếp Tục' : 'Hoàn Tất')} {!loading && <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}</span>
+                        <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-700 bg-gradient-to-r from-forest-400/0 via-forest-300/25 to-golden-300/10" />
+                      </button>
+                      {step > 1 && step <= 4 && (
+                        <button onClick={goBack} className="inline-flex justify-center items-center gap-2 rounded-xl border border-neutral-300 px-5 py-2 text-sm text-neutral-600 hover:bg-neutral-50 transition"><FiArrowLeft className="w-4 h-4" /> Quay Lại</button>
+                      )}
+                      <div className="text-xs text-neutral-500 text-center">Đã có tài khoản? <button onClick={()=>switchMode('login')} className="text-forest-600 font-medium hover:underline">Đăng nhập</button></div>
+                    </div>
+                  </div>
+                </div>
+              </motion.div>
+            </div>
+            {/* Mobile fallback (single column) */}
+            <div className="md:hidden relative flex flex-col h-full p-7 bg-white">
+              <button onClick={onClose} aria-label="Đóng" className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-700 p-2 rounded-full hover:bg-neutral-100"><FiX className="w-5 h-5" /></button>
+              <h1 className="text-2xl font-bold text-forest-700 mb-3">{mode === 'login' ? 'Đăng Nhập' : 'Tạo Tài Khoản'}</h1>
+              {mode === 'register' && <p className="text-xs uppercase tracking-widest font-medium text-neutral-500 mb-5">Bước {step} / 4</p>}
+              <div className="flex-1 overflow-y-auto space-y-6 pr-2">
+                {mode === 'login' && <LoginStep form={form} errors={errors} update={update} showPw={showPw} setShowPw={setShowPw} />}
+                {mode === 'register' && step === 1 && <RegisterStep1 form={form} errors={errors} update={update} showPw={showPw} setShowPw={setShowPw} showPw2={showPw2} setShowPw2={setShowPw2} />}
+                {mode === 'register' && step === 2 && <RegisterStep2 form={form} errors={errors} update={update} />}
+                {mode === 'register' && step === 3 && <RegisterStep3 form={form} errors={errors} update={update} addressData={addressData} />}
+                {mode === 'register' && step === 4 && <RegisterStep4 form={form} errors={errors} update={update} resendCountdown={resendCountdown} resendOTP={resendOTP} />}
               </div>
-
-              {/* Actions */}
-              <div className="mt-6 flex flex-col gap-3">
-                <button
-                  onClick={submit}
-                  disabled={loading}
-                  className="relative inline-flex justify-center items-center gap-2 rounded-xl bg-forest-600 disabled:opacity-60 text-white px-5 py-3 font-semibold shadow-sm hover:bg-forest-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400 overflow-hidden group transition-all"
-                >
-                  <span className="relative z-10 flex items-center gap-2">
-                    {loading
-                      ? "Đang xử lý..."
-                      : mode === "login"
-                      ? "Đăng Nhập"
-                      : step < 3
-                      ? "Tiếp Tục"
-                      : "Hoàn Tất"}
-                    {!loading && (
-                      <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                    )}
-                  </span>
+              <div className="mt-6 space-y-3">
+                <button onClick={submit} disabled={loading} className="relative w-full inline-flex justify-center items-center gap-2 rounded-xl bg-forest-600 disabled:opacity-60 text-white px-5 py-3 font-semibold shadow-sm hover:bg-forest-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400 overflow-hidden group">
+                  <span className="relative z-10 flex items-center gap-2">{loading ? 'Đang xử lý...' : (mode === 'login' ? 'Đăng Nhập' : (step < 4 ? 'Tiếp Tục' : 'Hoàn Tất'))} {!loading && <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}</span>
                   <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-700 bg-gradient-to-r from-forest-400/0 via-forest-300/25 to-golden-300/10" />
                 </button>
-
-                {mode === "register" && step > 1 && step <= 3 && (
-                  <motion.button
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    onClick={goBack}
-                    className="inline-flex justify-center items-center gap-2 rounded-xl border border-neutral-300 px-5 py-3 text-neutral-600 hover:bg-neutral-50 transition-all"
-                  >
-                    <FiArrowLeft className="w-4 h-4" /> Quay Lại
-                  </motion.button>
+                {mode === 'register' && step > 1 && step <= 4 && (
+                  <button onClick={goBack} className="inline-flex justify-center items-center gap-2 rounded-xl border border-neutral-300 px-5 py-3 text-neutral-600 hover:bg-neutral-50 transition"><FiArrowLeft className="w-4 h-4" /> Quay Lại</button>
                 )}
-
-                <div className="text-xs text-neutral-500 text-center mt-1">
-                  {mode === "login" ? (
-                    <button
-                      onClick={() => switchMode("register")}
-                      className="text-forest-600 font-medium hover:underline transition-all"
-                    >
-                      Chưa có tài khoản? Đăng ký
-                    </button>
-                  ) : (
-                    <button
-                      onClick={() => switchMode("login")}
-                      className="text-forest-600 font-medium hover:underline transition-all"
-                    >
-                      Đã có tài khoản? Đăng nhập
-                    </button>
-                  )}
-                </div>
+                <div className="text-xs text-neutral-500 text-center">{mode === 'login' ? (<button onClick={()=>switchMode('register')} className="text-forest-600 font-medium hover:underline">Chưa có tài khoản? Đăng ký</button>) : (<button onClick={()=>switchMode('login')} className="text-forest-600 font-medium hover:underline">Đã có tài khoản? Đăng nhập</button>)}</div>
               </div>
-              <button className="sr-only" ref={lastTrapRef} onFocus={onLastTrapFocus} />
             </div>
           </dialog>
         </motion.div>

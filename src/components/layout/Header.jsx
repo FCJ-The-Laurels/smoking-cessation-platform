@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from "react";
-import { motion } from "framer-motion";
+import { motion, AnimatePresence } from "framer-motion";
 import {
   FiMenu,
   FiX,
@@ -8,14 +8,28 @@ import {
   FiUsers,
   FiMessageCircle,
   FiUser,
+  FiLogOut,
+  FiSettings,
+  FiHeart,
 } from "react-icons/fi";
 import { Button, Container } from "../ui/index.jsx";
 import AuthModal from "./AuthModal.jsx";
+import { useAuth } from "../../contexts/AuthContext";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
+  const [showUserMenu, setShowUserMenu] = useState(false);
+  const { user, isAuthenticated, logout } = useAuth();
+
+  // Debug: log khi user hoặc isAuthenticated thay đổi
+  useEffect(() => {
+    console.log('🔄 [Header] Auth state changed:', { 
+      isAuthenticated, 
+      user: user?.name || user?.email || 'null' 
+    });
+  }, [isAuthenticated, user]);
 
   useEffect(() => {
     const handleScroll = () => {
@@ -32,6 +46,24 @@ const Header = () => {
     { name: "Cộng Đồng", href: "#testimonials", icon: FiUsers },
     { name: "Hỗ Trợ", href: "#support", icon: FiMessageCircle },
   ];
+
+  // Get user initials for avatar
+  const getUserInitials = () => {
+    if (!user) return "U";
+    const name = user.name || user.email || "User";
+    const parts = name.split(" ");
+    if (parts.length >= 2) {
+      return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+    }
+    return name.substring(0, 2).toUpperCase();
+  };
+
+  // Handle logout
+  const handleLogout = () => {
+    logout();
+    setShowUserMenu(false);
+    setIsOpen(false);
+  };
 
   return (
     <motion.header
@@ -81,15 +113,131 @@ const Header = () => {
             ))}
           </nav>
 
-          {/* CTA Buttons */}
+          {/* CTA Buttons / User Menu */}
           <div className="hidden md:flex items-center space-x-4">
-            <Button variant="ghost" size="sm" onClick={() => setAuthOpen(true)}>
-              <FiUser className="w-4 h-4 mr-2" />
-              Đăng Nhập
-            </Button>
-            <Button variant="primary" size="sm">
-              Bắt Đầu Ngay
-            </Button>
+            {isAuthenticated ? (
+              <div className="relative">
+                {/* User Avatar Button */}
+                <motion.button
+                  whileHover={{ scale: 1.05 }}
+                  whileTap={{ scale: 0.95 }}
+                  onClick={() => setShowUserMenu(!showUserMenu)}
+                  className={`flex items-center space-x-3 p-2 rounded-full transition-all ${
+                    scrolled
+                      ? "hover:bg-neutral-100"
+                      : "hover:bg-white/20"
+                  }`}
+                >
+                  {/* Avatar Circle */}
+                  <div className="relative">
+                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 flex items-center justify-center text-white font-semibold text-sm shadow-lg ring-2 ring-white">
+                      {getUserInitials()}
+                    </div>
+                    {/* Online Status */}
+                    <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                  </div>
+                  
+                  {/* User Name (optional) */}
+                  <span className={`font-medium hidden lg:block ${
+                    scrolled ? "text-neutral-800" : "text-white"
+                  }`}>
+                    {user?.name?.split(" ")[0] || "User"}
+                  </span>
+                </motion.button>
+
+                {/* Dropdown Menu */}
+                <AnimatePresence>
+                  {showUserMenu && (
+                    <>
+                      {/* Backdrop */}
+                      <button
+                        className="fixed inset-0 z-40 bg-transparent cursor-default"
+                        onClick={() => setShowUserMenu(false)}
+                        aria-label="Close menu"
+                        tabIndex={-1}
+                      />
+                      
+                      {/* Menu */}
+                      <motion.div
+                        initial={{ opacity: 0, y: -10, scale: 0.95 }}
+                        animate={{ opacity: 1, y: 0, scale: 1 }}
+                        exit={{ opacity: 0, y: -10, scale: 0.95 }}
+                        transition={{ duration: 0.2 }}
+                        className="absolute right-0 mt-2 w-64 bg-white rounded-2xl shadow-2xl border border-neutral-200 overflow-hidden z-50"
+                      >
+                        {/* User Info */}
+                        <div className="p-4 bg-gradient-to-br from-forest-50 to-forest-100 border-b border-neutral-200">
+                          <div className="flex items-center space-x-3">
+                            <div className="w-12 h-12 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                              {getUserInitials()}
+                            </div>
+                            <div className="flex-1 min-w-0">
+                              <p className="font-semibold text-neutral-900 truncate">
+                                {user?.name || "User"}
+                              </p>
+                              <p className="text-sm text-neutral-600 truncate">
+                                {user?.email}
+                              </p>
+                            </div>
+                          </div>
+                        </div>
+
+                        {/* Menu Items */}
+                        <div className="py-2">
+                          <a
+                            href="#profile"
+                            className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
+                            onClick={() => setShowUserMenu(false)}
+                          >
+                            <FiUser className="w-5 h-5 text-neutral-600" />
+                            <span className="font-medium text-neutral-700">Hồ sơ của tôi</span>
+                          </a>
+                          
+                          <a
+                            href="#progress"
+                            className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
+                            onClick={() => setShowUserMenu(false)}
+                          >
+                            <FiHeart className="w-5 h-5 text-neutral-600" />
+                            <span className="font-medium text-neutral-700">Tiến độ cai thuốc</span>
+                          </a>
+                          
+                          <a
+                            href="#settings"
+                            className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
+                            onClick={() => setShowUserMenu(false)}
+                          >
+                            <FiSettings className="w-5 h-5 text-neutral-600" />
+                            <span className="font-medium text-neutral-700">Cài đặt</span>
+                          </a>
+                        </div>
+
+                        {/* Logout */}
+                        <div className="border-t border-neutral-200">
+                          <button
+                            onClick={handleLogout}
+                            className="w-full flex items-center space-x-3 px-4 py-3 hover:bg-red-50 transition-colors text-red-600"
+                          >
+                            <FiLogOut className="w-5 h-5" />
+                            <span className="font-medium">Đăng xuất</span>
+                          </button>
+                        </div>
+                      </motion.div>
+                    </>
+                  )}
+                </AnimatePresence>
+              </div>
+            ) : (
+              <>
+                <Button variant="ghost" size="sm" onClick={() => setAuthOpen(true)}>
+                  <FiUser className="w-4 h-4 mr-2" />
+                  Đăng Nhập
+                </Button>
+                <Button variant="primary" size="sm" onClick={() => setAuthOpen(true)}>
+                  Bắt Đầu Ngay
+                </Button>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -129,13 +277,73 @@ const Header = () => {
             ))}
 
             <div className="border-t border-gray-200 pt-4 space-y-3">
-              <Button variant="secondary" size="sm" className="w-full" onClick={() => setAuthOpen(true)}>
-                <FiUser className="w-4 h-4 mr-2" />
-                Đăng Nhập
-              </Button>
-              <Button variant="primary" size="sm" className="w-full">
-                Bắt Đầu Ngay
-              </Button>
+              {isAuthenticated ? (
+                <>
+                  {/* User Info in Mobile */}
+                  <div className="flex items-center space-x-3 p-3 bg-forest-50 rounded-xl">
+                    <div className="w-12 h-12 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 flex items-center justify-center text-white font-bold text-lg shadow-md">
+                      {getUserInitials()}
+                    </div>
+                    <div className="flex-1 min-w-0">
+                      <p className="font-semibold text-neutral-900 truncate">
+                        {user?.name || "User"}
+                      </p>
+                      <p className="text-sm text-neutral-600 truncate">
+                        {user?.email}
+                      </p>
+                    </div>
+                  </div>
+
+                  {/* Mobile Menu Items */}
+                  <a
+                    href="#profile"
+                    className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <FiUser className="w-5 h-5 text-neutral-600" />
+                    <span className="font-medium text-neutral-700">Hồ sơ của tôi</span>
+                  </a>
+                  
+                  <a
+                    href="#progress"
+                    className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <FiHeart className="w-5 h-5 text-neutral-600" />
+                    <span className="font-medium text-neutral-700">Tiến độ cai thuốc</span>
+                  </a>
+                  
+                  <a
+                    href="#settings"
+                    className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"
+                    onClick={() => setIsOpen(false)}
+                  >
+                    <FiSettings className="w-5 h-5 text-neutral-600" />
+                    <span className="font-medium text-neutral-700">Cài đặt</span>
+                  </a>
+
+                  {/* Logout Button */}
+                  <Button
+                    variant="secondary"
+                    size="sm"
+                    className="w-full text-red-600 hover:bg-red-50 border-red-200"
+                    onClick={handleLogout}
+                  >
+                    <FiLogOut className="w-4 h-4 mr-2" />
+                    Đăng xuất
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Button variant="secondary" size="sm" className="w-full" onClick={() => setAuthOpen(true)}>
+                    <FiUser className="w-4 h-4 mr-2" />
+                    Đăng Nhập
+                  </Button>
+                  <Button variant="primary" size="sm" className="w-full" onClick={() => setAuthOpen(true)}>
+                    Bắt Đầu Ngay
+                  </Button>
+                </>
+              )}
             </div>
           </div>
         </motion.div>

@@ -1,7 +1,6 @@
 import React, { useEffect, useRef } from 'react';
 import PropTypes from 'prop-types';
 import { AnimatePresence, motion } from 'framer-motion';
-import { VisuallyHidden } from './VisuallyHidden.jsx';
 
 export const Dialog = ({ open, onClose, labelledBy, children, initialFocusSelector='input,button', className='' }) => {
   const ref = useRef(null);

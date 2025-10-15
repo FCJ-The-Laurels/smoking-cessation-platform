@@ -1,20 +1,30 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 
-// Simple skeleton loader with variants
-export const Skeleton = ({ className = '', variant = 'base' }) => {
-  const variants = {
-    base: 'bg-neutral-200',
-    dark: 'bg-neutral-300',
-    pulse: 'animate-pulse bg-neutral-200',
-    shimmer: 'relative overflow-hidden bg-neutral-200 after:content-[""] after:absolute after:inset-0 after:-translate-x-full after:animate-[shimmer_1.5s_infinite] after:bg-gradient-to-r after:from-transparent after:via-neutral-100/60 after:to-transparent'
-  };
-  return <div className={`rounded-md ${variants[variant] || variants.base} ${className}`} aria-busy="true" aria-label="Loading" />;
-};
+const base = 'relative overflow-hidden rounded-md bg-neutral-200/70 dark:bg-neutral-700/40';
+const shimmer = 'before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_1.6s_infinite] before:bg-gradient-to-r before:from-transparent before:via-white/50 before:to-transparent';
 
-Skeleton.propTypes = {
-  className: PropTypes.string,
-  variant: PropTypes.string,
-};
+export const Skeleton = ({ className='' }) => (
+  <div className={`${base} ${shimmer} ${className}`} aria-hidden="true" />
+);
+
+export const SkeletonText = ({ lines = 3, className='' }) => (
+  <div className={`space-y-2 ${className}`} aria-hidden="true">
+    {Array.from({length: lines}).map((_,i)=>(
+      <Skeleton key={i} className={`h-4 w-full ${i===lines-1?'w-5/6':''}`} />
+    ))}
+  </div>
+);
+
+export const SkeletonCircle = ({ size=48, className='' }) => (
+  <Skeleton className={`rounded-full`} style={{width:size, height:size}} classNameExtra={className} />
+);
+
+Skeleton.propTypes = { className: PropTypes.string };
+SkeletonText.propTypes = { lines: PropTypes.number, className: PropTypes.string };
+SkeletonCircle.propTypes = { size: PropTypes.number, className: PropTypes.string };
 
 export default Skeleton;
+
+// Tailwind keyframes (add to config if not existing) suggestion:
+// keyframes: { shimmer: { '100%': { transform: 'translateX(100%)' } } }

@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
+import {  useReducedMotion } from 'framer-motion';
 import {
   FiCheck,
   FiArrowDown,
@@ -85,13 +85,12 @@ const HeroSection = () => {
         },
       };
 
-  const TrustBadges = () => (
+  const TrustBadges = ({ trustIndicators, prefersReducedMotion, floatingVariants }) => (
     <motion.ul
       className="flex flex-wrap justify-center gap-5 md:gap-7"
       initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 24 }}
       animate={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.8, delay: 0.95 }}
-      role="list"
       aria-label="Điểm tin cậy"
     >
       {trustIndicators.map((indicator, index) => (
@@ -285,7 +284,11 @@ const HeroSection = () => {
           </motion.div>
 
           {/* Trust Indicators */}
-          <TrustBadges />
+          <TrustBadges
+            trustIndicators={trustIndicators}
+            prefersReducedMotion={prefersReducedMotion}
+            floatingVariants={floatingVariants}
+          />
         </motion.div>
       </Container>
 

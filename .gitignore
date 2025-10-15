@@ -22,3 +22,12 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+packet-lock.json
+yarn.lock
+.pnp.*
+.pnp.json
+coverage
+.cache
+.next
+out
+.nuxt       

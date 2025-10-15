@@ -1,32 +1,60 @@
 import React from 'react';
 import PropTypes from 'prop-types';
+import { Card } from './index.jsx';
 
-export const ProgressCard = ({ title, value = 0, goal = 100, variant = 'forest', className = '' }) => {
-  const pct = Math.min(100, Math.max(0, (value / goal) * 100));
-  const gradients = {
-    forest: 'from-forest-400 via-forest-500 to-forest-600',
-    teal: 'from-teal-400 via-teal-500 to-teal-600',
-    golden: 'from-golden-300 via-golden-400 to-golden-500'
-  };
+const variantStyles = {
+  forest: 'from-forest-500 to-forest-600',
+  teal: 'from-teal-500 to-teal-600',
+  golden: 'from-golden-400 to-golden-500'
+};
+
+export const ProgressCard = ({
+  title,
+  subtitle,
+  value=0,
+  variant='forest',
+  stats=[],
+  footer,
+  className=''
+}) => {
+  const pct = Math.min(100, Math.max(0, value));
+  const gradient = variantStyles[variant] || variantStyles.forest;
   return (
-    <div className={`p-5 rounded-2xl bg-white shadow-md border border-neutral-200/60 ${className}`}>
-      <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-neutral-700">{title}</h3>
-        <span className="text-xs font-medium text-neutral-500">{Math.round(pct)}%</span>
+    <Card className={`p-6 ${className}`}> 
+      <div className="flex items-start justify-between gap-4 mb-4">
+        <div>
+          <h3 className="text-lg font-semibold text-forest-700 tracking-tight">{title}</h3>
+          {subtitle && <p className="text-sm text-neutral-600 mt-0.5">{subtitle}</p>}
+        </div>
+        <div className="text-right">
+          <span className="text-2xl font-bold text-forest-700">{pct}%</span>
+        </div>
       </div>
-      <div className="h-2 w-full rounded-full bg-neutral-200 overflow-hidden">
-        <div className={`h-full bg-gradient-to-r ${gradients[variant] || gradients.forest} transition-all duration-500`} style={{ width: pct + '%' }} />
+      <div className="h-3 w-full rounded-full bg-neutral-200 overflow-hidden mb-4">
+        <div className={`h-full bg-gradient-to-r ${gradient} transition-all`} style={{width:`${pct}%`}} />
       </div>
-      <div className="mt-3 text-[11px] text-neutral-500">{value} / {goal}</div>
-    </div>
+      {stats.length>0 && (
+        <dl className="grid grid-cols-2 sm:grid-cols-3 gap-4 mb-4">
+          {stats.map(s => (
+            <div key={s.label} className="space-y-0.5">
+              <dt className="text-xs uppercase tracking-wide text-neutral-500 font-medium">{s.label}</dt>
+              <dd className="text-sm font-semibold text-neutral-700">{s.value}</dd>
+            </div>
+          ))}
+        </dl>
+      )}
+      {footer && <div className="pt-4 border-t border-neutral-200">{footer}</div>}
+    </Card>
   );
 };
 
 ProgressCard.propTypes = {
-  title: PropTypes.string.isRequired,
+  title: PropTypes.node.isRequired,
+  subtitle: PropTypes.node,
   value: PropTypes.number,
-  goal: PropTypes.number,
   variant: PropTypes.oneOf(['forest','teal','golden']),
+  stats: PropTypes.arrayOf(PropTypes.shape({ label: PropTypes.node, value: PropTypes.node })),
+  footer: PropTypes.node,
   className: PropTypes.string,
 };
 

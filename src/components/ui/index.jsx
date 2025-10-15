@@ -1,17 +1,22 @@
 import React from 'react';
 import PropTypes from 'prop-types';
 import { motion } from 'framer-motion';
-export { ProgressCard } from './ProgressCard.jsx';
-export { Skeleton } from './Skeleton.jsx';
-export { Navigation } from './Navigation.jsx';
-export { ToastProvider } from './Toast/ToastProvider.jsx';
-export { useToast } from '../../hooks/useToast.js';
 export { VisuallyHidden } from './VisuallyHidden.jsx';
 export { InputField } from './InputField.jsx';
 export { PasswordField } from './PasswordField.jsx';
 export { OTPInput } from './OTPInput.jsx';
 export { Dialog } from './Dialog.jsx';
 export { Stepper } from './Stepper.jsx';
+export { default as ProgressCard } from './ProgressCard.jsx';
+export { default as Skeleton } from './Skeleton.jsx';
+// Export MUI-based Toast Provider (new)
+export { MuiToastProvider as ToastProvider, useToast } from './Toast/MuiToastProvider.jsx';
+// Legacy toast provider available if needed
+export { ToastProvider as LegacyToastProvider } from './Toast/ToastProvider.jsx';
+export { default as Navigation } from './Navigation.jsx';
+// Cookie Consent Components
+export { default as CookieConsent } from './CookieConsent.jsx';
+export { default as CookieSettings } from './CookieSettings.jsx';
 
 export const Button = ({ 
   children, 

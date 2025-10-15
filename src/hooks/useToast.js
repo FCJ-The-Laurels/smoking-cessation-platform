@@ -1,9 +1,13 @@
+import { useCallback } from 'react';
 import { useToastContext } from '../components/ui/Toast/ToastProvider.jsx';
 
-export const useToast = () => {
+export function useToast() {
   const ctx = useToastContext();
-  if(!ctx) throw new Error('useToast must be used within <ToastProvider>');
-  return ctx;
-};
+  const show = useCallback((opts)=> ctx.show(opts), [ctx]);
+  return {
+    ...ctx,
+    show,
+  };
+}
 
 export default useToast;
