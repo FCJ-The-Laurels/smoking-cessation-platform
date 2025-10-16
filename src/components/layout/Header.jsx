@@ -13,10 +13,11 @@ import {
   FiHeart,
 } from "react-icons/fi";
 import { Button, Container } from "../ui/index.jsx";
+import { Link } from "react-router-dom";
 import AuthModal from "./AuthModal.jsx";
 import { useAuth } from "../../contexts/AuthContext";
 
-const Header = () => {
+const Header = ({ solidOnLoad = false }) => {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [authOpen, setAuthOpen] = useState(false);
@@ -41,10 +42,10 @@ const Header = () => {
   }, []);
 
   const navItems = [
-    { name: "Trang Chủ", href: "#home", icon: FiHome },
-    { name: "Lộ Trình", href: "#how-it-works", icon: FiTrendingUp },
-    { name: "Cộng Đồng", href: "#testimonials", icon: FiUsers },
-    { name: "Hỗ Trợ", href: "#support", icon: FiMessageCircle },
+    { name: "Trang Chủ", href: "/", icon: FiHome, type: 'route' },
+    { name: "Lộ Trình", href: "#how-it-works", icon: FiTrendingUp, type: 'anchor' },
+    { name: "Cộng Đồng", href: "/community", icon: FiUsers, type: 'route' },
+    { name: "Hỗ Trợ", href: "#support", icon: FiMessageCircle, type: 'anchor' },
   ];
 
   // Get user initials for avatar
@@ -70,7 +71,7 @@ const Header = () => {
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
+        (scrolled || solidOnLoad)
           ? "bg-white/95 backdrop-blur-md shadow-lg border-b border-neutral-200/60"
           : "bg-transparent"
       }`}
@@ -78,8 +79,8 @@ const Header = () => {
       <Container>
         <div className="flex items-center justify-between py-4">
           {/* Logo Only (no frame) */}
+          <Link to="/">
           <motion.a
-            href="#home"
             whileHover={{ scale: 1.08 }}
             className="flex items-center group"
             aria-label="Trang chủ"
@@ -93,23 +94,40 @@ const Header = () => {
             />
             <span className="sr-only">SmokeFree - Ứng dụng hỗ trợ cai thuốc lá</span>
           </motion.a>
+          </Link>
 
           {/* Desktop Navigation */}
           <nav className="hidden md:flex items-center space-x-8">
             {navItems.map((item) => (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                whileHover={{ y: -2 }}
-                className={`relative flex items-center space-x-1 font-medium transition-colors after:absolute after:left-1/2 after:-bottom-1 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-forest-600 after:transition-all after:duration-300 hover:after:w-7 focus-visible:after:w-7 focus:outline-none ${
-                  scrolled
-                    ? "text-neutral-800 hover:text-forest-700"
-                    : "text-white hover:text-forest-200"
-                }`}
-              >
-                <item.icon className="w-4 h-4" />
-                <span>{item.name}</span>
-              </motion.a>
+              item.type === 'route' ? (
+                <Link key={item.name} to={item.href} className="flex items-center">
+                  <motion.div
+                    whileHover={{ y: -2 }}
+                    className={`relative flex items-center space-x-1 font-medium transition-colors after:absolute after:left-1/2 after:-bottom-1 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-forest-600 after:transition-all after:duration-300 hover:after:w-7 focus-visible:after:w-7 focus:outline-none ${
+                      (scrolled || solidOnLoad)
+                        ? "text-neutral-800 hover:text-forest-700"
+                        : "text-white hover:text-forest-200"
+                    }`}
+                  >
+                    <item.icon className="w-4 h-4" />
+                    <span>{item.name}</span>
+                  </motion.div>
+                </Link>
+              ) : (
+                <motion.a
+                  key={item.name}
+                  href={item.href}
+                  whileHover={{ y: -2 }}
+                  className={`relative flex items-center space-x-1 font-medium transition-colors after:absolute after:left-1/2 after:-bottom-1 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-forest-600 after:transition-all after:duration-300 hover:after:w-7 focus-visible:after:w-7 focus:outline-none ${
+                    (scrolled || solidOnLoad)
+                      ? "text-neutral-800 hover:text-forest-700"
+                      : "text-white hover:text-forest-200"
+                  }`}
+                >
+                  <item.icon className="w-4 h-4" />
+                  <span>{item.name}</span>
+                </motion.a>
+              )
             ))}
           </nav>
 
@@ -123,7 +141,7 @@ const Header = () => {
                   whileTap={{ scale: 0.95 }}
                   onClick={() => setShowUserMenu(!showUserMenu)}
                   className={`flex items-center space-x-3 p-2 rounded-full transition-all ${
-                    scrolled
+                    (scrolled || solidOnLoad)
                       ? "hover:bg-neutral-100"
                       : "hover:bg-white/20"
                   }`}
@@ -139,7 +157,7 @@ const Header = () => {
                   
                   {/* User Name (optional) */}
                   <span className={`font-medium hidden lg:block ${
-                    scrolled ? "text-neutral-800" : "text-white"
+                    (scrolled || solidOnLoad) ? "text-neutral-800" : "text-white"
                   }`}>
                     {user?.name?.split(" ")[0] || "User"}
                   </span>
@@ -245,7 +263,7 @@ const Header = () => {
             whileTap={{ scale: 0.95 }}
             onClick={() => setIsOpen(!isOpen)}
             className={`md:hidden p-2 rounded-lg ${
-              scrolled ? "text-dark" : "text-white"
+              (scrolled || solidOnLoad) ? "text-dark" : "text-white"
             }`}
           >
             {isOpen ? (
@@ -264,16 +282,28 @@ const Header = () => {
         >
           <div className="p-6 space-y-4">
             {navItems.map((item) => (
-              <motion.a
-                key={item.name}
-                href={item.href}
-                whileHover={{ x: 10 }}
-                onClick={() => setIsOpen(false)}
-                className="flex items-center space-x-3 text-dark hover:text-primary transition-colors p-3 rounded-xl hover:bg-light"
-              >
-                <item.icon className="w-5 h-5" />
-                <span className="font-medium">{item.name}</span>
-              </motion.a>
+              item.type === 'route' ? (
+                <Link key={item.name} to={item.href} onClick={() => setIsOpen(false)} className="block">
+                  <motion.div
+                    whileHover={{ x: 10 }}
+                    className="flex items-center space-x-3 text-dark hover:text-primary transition-colors p-3 rounded-xl hover:bg-light"
+                  >
+                    <item.icon className="w-5 h-5" />
+                    <span className="font-medium">{item.name}</span>
+                  </motion.div>
+                </Link>
+              ) : (
+                <motion.a
+                  key={item.name}
+                  href={item.href}
+                  whileHover={{ x: 10 }}
+                  onClick={() => setIsOpen(false)}
+                  className="flex items-center space-x-3 text-dark hover:text-primary transition-colors p-3 rounded-xl hover:bg-light"
+                >
+                  <item.icon className="w-5 h-5" />
+                  <span className="font-medium">{item.name}</span>
+                </motion.a>
+              )
             ))}
 
             <div className="border-t border-gray-200 pt-4 space-y-3">
