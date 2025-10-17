@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useRef } from 'react';
-import {  useReducedMotion } from 'framer-motion';
+import {  useReducedMotion, motion } from 'framer-motion';
 import {
   FiCheck,
   FiArrowDown,
