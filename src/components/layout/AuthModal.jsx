@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState, useCallback } from "react";
+// eslint-disable-next-line no-unused-vars
 import { motion, AnimatePresence } from "framer-motion";
 import { TextField, IconButton, InputAdornment } from "@mui/material";
 import {
@@ -19,6 +20,7 @@ import PropTypes from "prop-types";
 import { useAuth } from "../../contexts/AuthContext";
 import { useToast } from "../../components/ui/Toast";
 import { useVietnamAddress } from "../../hooks/useVietnamAddress";
+import authService from "../../service/auth-service";
 
 // Lightweight auth modal integrated with AWS Cognito - Now with MUI TextField
 
@@ -61,6 +63,7 @@ const LoginStep = ({ form, errors, update, showPw, setShowPw }) => (
     <TextField
       fullWidth
       size="small"
+      variant="outlined"
       id="login-email"
       label="Email"
       type="email"
@@ -72,9 +75,10 @@ const LoginStep = ({ form, errors, update, showPw, setShowPw }) => (
       autoComplete="email"
       sx={{ 
         '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
-        '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' },
+        '& input': { lineHeight: 1.6 }
       }}
-      InputLabelProps={{ shrink: true }}
+      slotProps={{ inputLabel: { shrink: true, sx: { bgcolor: 'background.paper', px: 0.5 } } }}
       InputProps={{
         startAdornment: (
           <InputAdornment position="start">
@@ -87,6 +91,7 @@ const LoginStep = ({ form, errors, update, showPw, setShowPw }) => (
     <TextField
       fullWidth
       size="small"
+      variant="outlined"
       id="login-password"
       label="Mật khẩu"
       type={showPw ? "text" : "password"}
@@ -98,9 +103,10 @@ const LoginStep = ({ form, errors, update, showPw, setShowPw }) => (
       autoComplete="current-password"
       sx={{ 
         '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
-        '& .MuiInputLabel-root': { fontSize: '0.9rem' }
+        '& .MuiInputLabel-root': { fontSize: '0.9rem' },
+        '& input': { lineHeight: 1.6 }
       }}
-      InputLabelProps={{ shrink: true }}
+      slotProps={{ inputLabel: { shrink: true, sx: { bgcolor: 'background.paper', px: 0.5 } } }}
       InputProps={{
         startAdornment: (
           <InputAdornment position="start">
@@ -148,7 +154,7 @@ const RegisterStep1 = ({
         '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
         '& .MuiInputLabel-root': { fontSize: '0.9rem' }
       }}
-      InputLabelProps={{ shrink: true }}
+      slotProps={{ inputLabel: { shrink: true } }}
       InputProps={{
         startAdornment: (
           <InputAdornment position="start">
@@ -173,7 +179,7 @@ const RegisterStep1 = ({
         '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
         '& .MuiInputLabel-root': { fontSize: '0.9rem' }
       }}
-      InputLabelProps={{ shrink: true }}
+      slotProps={{ inputLabel: { shrink: true } }}
       InputProps={{
         startAdornment: (
           <InputAdornment position="start">
@@ -205,7 +211,7 @@ const RegisterStep1 = ({
         '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
         '& .MuiInputLabel-root': { fontSize: '0.9rem' }
       }}
-      InputLabelProps={{ shrink: true }}
+      slotProps={{ inputLabel: { shrink: true } }}
       InputProps={{
         startAdornment: (
           <InputAdornment position="start">
@@ -240,7 +246,7 @@ const RegisterStep2 = ({ form, errors, update }) => (
         '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
         '& .MuiInputLabel-root': { fontSize: '0.9rem' }
       }}
-      InputLabelProps={{ shrink: true }}
+      slotProps={{ inputLabel: { shrink: true } }}
       InputProps={{
         startAdornment: (
           <InputAdornment position="start">
@@ -310,7 +316,7 @@ const RegisterStep2 = ({ form, errors, update }) => (
         '& .MuiInputBase-root': { fontSize: '0.9rem', marginTop: '4px' },
         '& .MuiInputLabel-root': { fontSize: '0.9rem' }
       }}
-      InputLabelProps={{ shrink: true }}
+      slotProps={{ inputLabel: { shrink: true } }}
     >
       <option value="">-- Chọn --</option>
       <option value="male">Nam</option>
@@ -320,7 +326,7 @@ const RegisterStep2 = ({ form, errors, update }) => (
   </div>
 );
 
-const RegisterStep3 = ({ form, errors, update, addressData }) => {
+const RegisterStep3 = ({ form, update, addressData }) => {
   const { provinces, districts, wards, fetchDistricts, fetchWards } = addressData;
 
   const handleProvinceChange = (provinceCode) => {
@@ -458,7 +464,7 @@ const RegisterStep4 = ({
           fontWeight: 600,
         },
       }}
-      InputLabelProps={{ shrink: true }}
+      slotProps={{ inputLabel: { shrink: true } }}
       placeholder="••••••"
     />
     
@@ -531,11 +537,13 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
     ward: "",
     otp: "",
   });
+  const [forgot, setForgot] = useState({ code: "", newPassword: "" });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [resendCountdown, setResendCountdown] = useState(0);
   const dialogRef = useRef(null);
   const announceRef = useRef(null);
+  const [showForgot, setShowForgot] = useState(false);
 
   // Use auth context and toast
   const { login, register, confirmSignUp, resendCode } = useAuth();
@@ -561,6 +569,7 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
         ward: "",
         otp: "",
       });
+      setForgot({ code: "", newPassword: "" });
       setErrors({});
       document.body.style.overflow = "hidden";
     } else {
@@ -729,6 +738,50 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
     }
   };
 
+  // Forgot password flow (send code to email)
+  const handleForgotPassword = async () => {
+    const targetEmail = form.email?.trim();
+    setShowForgot(true);
+    if (!targetEmail) {
+      toast.error("Vui lòng nhập email trước");
+      return;
+    }
+    try {
+      setLoading(true);
+      await authService.forgotPassword(targetEmail);
+      toast.success("Đã gửi mã đặt lại mật khẩu tới email");
+    } catch (error) {
+      console.error("Forgot password error:", error);
+      toast.error(error.message || "Không thể gửi mã đặt lại mật khẩu");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  const handleConfirmNewPassword = async () => {
+    const targetEmail = form.email?.trim();
+    if (!targetEmail) {
+      toast.error("Vui lòng nhập email trước");
+      return;
+    }
+    if (!forgot.code || !forgot.newPassword) {
+      toast.error("Nhập mã xác nhận và mật khẩu mới");
+      return;
+    }
+    try {
+      setLoading(true);
+      await authService.confirmPassword(targetEmail, forgot.code.trim(), forgot.newPassword);
+      toast.success("Đặt lại mật khẩu thành công. Vui lòng đăng nhập");
+      // Xoá dữ liệu và trở về login
+      setForgot({ code: "", newPassword: "" });
+    } catch (error) {
+      console.error("Confirm password error:", error);
+      toast.error(error.message || "Không thể đặt lại mật khẩu");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   useEffect(() => {
     if (mode === "register" && step === 4 && resendCountdown > 0) {
       const t = setTimeout(() => setResendCountdown((c) => c - 1), 1000);
@@ -769,7 +822,7 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
             open
             ref={dialogRef}
             aria-labelledby="auth-modal-title"
-            className="relative w-[95vw] sm:w-[85vw] md:w-[75vw] lg:w-[60vw] xl:w-[55vw] min-w-[380px] max-w-[1200px] bg-white rounded-3xl shadow-2xl overflow-hidden p-0 border-0 aspect-[4/3]"
+            className="relative w-[95vw] sm:w-[85vw] md:w-[75vw] lg:w-[60vw] xl:w-[55vw] min-w-[380px] max-w-[1200px] bg-white rounded-3xl shadow-2xl overflow-hidden p-0 border-0 md:h-[80vh] max-h-[90vh]"
           >
             {/* Dual slider wrapper */}
             <div className="hidden md:block absolute inset-0">
@@ -781,19 +834,56 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                 {/* LOGIN VIEW (form left, welcome right) */}
                 <div className="w-1/2 h-full grid grid-cols-2">
                   {/* Form side */}
-                  <div className="relative flex flex-col h-full p-8 bg-white">
+                  <div className="relative flex flex-col h-full min-h-0 p-8 bg-white">
                     <button onClick={onClose} aria-label="Đóng" className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-700 p-1.5 rounded-full hover:bg-neutral-100">
                       <FiX className="w-5 h-5" />
                     </button>
-                    <h1 id="auth-modal-title" className="text-2xl font-bold text-forest-700 mb-6">Đăng Nhập</h1>
-                    <div className="flex-1 overflow-y-auto pr-3">
-                      <LoginStep form={form} errors={errors} update={update} showPw={showPw} setShowPw={setShowPw} />
+                    <h1 id="auth-modal-title" className="text-2xl leading-snug font-bold text-forest-700 mb-6">Đăng Nhập</h1>
+                    <div className="flex-1 overflow-y-auto pr-3 pt-2">
+                      {/** Căn giữa dọc và hiển thị forgot theo trạng thái */}
+                      <div className="flex flex-col justify-center">
+                        <LoginStep form={form} errors={errors} update={update} showPw={showPw} setShowPw={setShowPw} />
+                        {showForgot && (
+                          <div className="mt-4 space-y-3">
+                            <p className="text-xs text-neutral-500">Nhập mã đặt lại mật khẩu đã gửi tới email và tạo mật khẩu mới.</p>
+                            <div className="grid sm:grid-cols-2 gap-3">
+                              <TextField
+                                fullWidth
+                                size="small"
+                                id="forgot-code"
+                                label="Mã xác nhận"
+                                value={forgot.code}
+                                onChange={(e) => setForgot((f) => ({ ...f, code: e.target.value }))}
+                                slotProps={{ inputLabel: { shrink: true } }}
+                              />
+                              <TextField
+                                fullWidth
+                                size="small"
+                                id="forgot-new-password"
+                                label="Mật khẩu mới"
+                                type="password"
+                                value={forgot.newPassword}
+                                onChange={(e) => setForgot((f) => ({ ...f, newPassword: e.target.value }))}
+                                slotProps={{ inputLabel: { shrink: true } }}
+                              />
+                            </div>
+                            <div>
+                              <button onClick={handleConfirmNewPassword} disabled={loading} className="inline-flex items-center gap-2 rounded-lg border border-neutral-300 px-4 py-2 text-sm text-neutral-700 hover:bg-neutral-50 transition">
+                                Xác nhận mật khẩu mới
+                              </button>
+                            </div>
+                          </div>
+                        )}
+                      </div>
                     </div>
                     <div className="mt-6 space-y-3">
                       <button onClick={submit} disabled={loading} className="relative w-full inline-flex justify-center items-center gap-2 rounded-xl bg-forest-600 disabled:opacity-60 text-white px-5 py-2.5 text-sm font-semibold shadow-sm hover:bg-forest-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400 overflow-hidden group">
                         <span className="relative z-10 flex items-center gap-2">{loading ? 'Đang xử lý...' : 'Đăng Nhập'} {!loading && <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}</span>
                         <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-700 bg-gradient-to-r from-forest-400/0 via-forest-300/25 to-golden-300/10" />
                       </button>
+                      <div className="text-xs text-neutral-500 text-center">
+                        <button onClick={handleForgotPassword} className="text-forest-600 font-medium hover:underline">Quên mật khẩu?</button>
+                      </div>
                       <div className="text-xs text-neutral-500 text-center">Chưa có tài khoản? <button onClick={()=>switchMode('register')} className="text-forest-600 font-medium hover:underline">Đăng ký</button></div>
                     </div>
                   </div>
@@ -819,13 +909,13 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                     <div className="absolute inset-0 opacity-20 pointer-events-none" style={{background:'radial-gradient(circle at 70% 30%, rgba(255,255,255,0.45), transparent 70%)'}} />
                   </div>
                   {/* Form side */}
-                  <div className="relative flex flex-col h-full p-8 bg-white order-2">
+                  <div className="relative flex flex-col h-full min-h-0 p-8 bg-white order-2">
                     <button onClick={onClose} aria-label="Đóng" className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-700 p-1.5 rounded-full hover:bg-neutral-100">
                       <FiX className="w-5 h-5" />
                     </button>
-                    <h1 className="text-2xl font-bold text-forest-700 mb-2">Tạo Tài Khoản</h1>
-                    <p className="text-xs uppercase tracking-widest font-medium text-neutral-500 mb-5">Bước {step} / 4</p>
-                    <div className="flex-1 overflow-y-auto pr-3">
+                    <h1 className="text-2xl leading-snug font-bold text-forest-700 mb-2">Tạo Tài Khoản</h1>
+                    <p className="text-xs leading-normal uppercase tracking-widest font-medium text-neutral-500 mb-5">Bước {step} / 4</p>
+                    <div className="flex-1 overflow-y-auto pr-3 pt-2">
                       {step === 1 && <RegisterStep1 form={form} errors={errors} update={update} showPw={showPw} setShowPw={setShowPw} showPw2={showPw2} setShowPw2={setShowPw2} />}
                       {step === 2 && <RegisterStep2 form={form} errors={errors} update={update} />}
                       {step === 3 && <RegisterStep3 form={form} errors={errors} update={update} addressData={addressData} />}
@@ -850,7 +940,7 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
               <button onClick={onClose} aria-label="Đóng" className="absolute top-4 right-4 text-neutral-500 hover:text-neutral-700 p-2 rounded-full hover:bg-neutral-100"><FiX className="w-5 h-5" /></button>
               <h1 className="text-2xl font-bold text-forest-700 mb-3">{mode === 'login' ? 'Đăng Nhập' : 'Tạo Tài Khoản'}</h1>
               {mode === 'register' && <p className="text-xs uppercase tracking-widest font-medium text-neutral-500 mb-5">Bước {step} / 4</p>}
-              <div className="flex-1 overflow-y-auto space-y-6 pr-2">
+              <div className="flex-1 overflow-y-auto space-y-6 pr-2 pt-2">
                 {mode === 'login' && <LoginStep form={form} errors={errors} update={update} showPw={showPw} setShowPw={setShowPw} />}
                 {mode === 'register' && step === 1 && <RegisterStep1 form={form} errors={errors} update={update} showPw={showPw} setShowPw={setShowPw} showPw2={showPw2} setShowPw2={setShowPw2} />}
                 {mode === 'register' && step === 2 && <RegisterStep2 form={form} errors={errors} update={update} />}
@@ -862,6 +952,11 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                   <span className="relative z-10 flex items-center gap-2">{loading ? 'Đang xử lý...' : (mode === 'login' ? 'Đăng Nhập' : (step < 4 ? 'Tiếp Tục' : 'Hoàn Tất'))} {!loading && <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}</span>
                   <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-700 bg-gradient-to-r from-forest-400/0 via-forest-300/25 to-golden-300/10" />
                 </button>
+                {mode === 'login' && (
+                  <div className="text-xs text-neutral-500 text-center">
+                    <button onClick={handleForgotPassword} className="text-forest-600 font-medium hover:underline">Quên mật khẩu?</button>
+                  </div>
+                )}
                 {mode === 'register' && step > 1 && step <= 4 && (
                   <button onClick={goBack} className="inline-flex justify-center items-center gap-2 rounded-xl border border-neutral-300 px-5 py-3 text-neutral-600 hover:bg-neutral-50 transition"><FiArrowLeft className="w-4 h-4" /> Quay Lại</button>
                 )}

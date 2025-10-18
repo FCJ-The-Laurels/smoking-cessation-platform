@@ -149,10 +149,12 @@ setTimeout(() => {
 ```jsx
 <DialogTitle>
   <Box display="flex" alignItems="center" gap={2}>
-    <img src="/logo.png" alt="Logo" width={40} />
-    <Typography variant="h6">
-      Chúng tôi sử dụng Cookies
-    </Typography>
+    <Box display="flex" alignItems="center" gap={2}>
+      <img src="/logo.png" alt="Company logo, small circular brand mark, static graphic with no readable text, displayed to the left of the header text Chúng tôi sử dụng Cookies, neutral and professional tone" width={40} />
+      <Typography variant="h6">
+        Chúng tôi sử dụng Cookies
+      </Typography>
+    </Box>
   </Box>
 </DialogTitle>
 ```
