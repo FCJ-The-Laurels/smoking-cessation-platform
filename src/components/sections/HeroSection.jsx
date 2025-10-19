@@ -1,9 +1,7 @@
 import React, { useState, useEffect, useRef } from 'react';
-<<<<<<< HEAD
-import { motion, useReducedMotion } from 'framer-motion';
-=======
+
 import {  useReducedMotion, motion } from 'framer-motion';
->>>>>>> c7930b46b2349bf59b0d8fe4ceb06fab5f496882
+
 import {
   FiCheck,
   FiArrowDown,
