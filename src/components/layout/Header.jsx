@@ -15,7 +15,7 @@ import {
 import { Button, Container } from "../ui/index.jsx";
 import AuthModal from "./AuthModal.jsx";
 import { useAuth } from "../../contexts/AuthContext";
-import logo from "../../assets/logo.png";
+import logoImg from "../../assets/logo.png";
 
 const Header = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -86,7 +86,7 @@ const Header = () => {
             aria-label="Trang chủ"
           >
             <img
-              src={logo}
+              src={logoImg}
               alt="SmokeFree"
               className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.18)] select-none pointer-events-none transition-all"
               draggable="false"
