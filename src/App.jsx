@@ -6,6 +6,7 @@ import { AuthProvider } from './contexts/AuthContext';
 import { ToastProvider } from './components/ui';
 import { theme } from './theme/mui-theme';
 import HomePage from './pages/HomePage';
+import CommunityPage from './pages/CommunityPage';
 import CookieConsent from './components/ui/CookieConsent';
 import CookieSettings from './components/ui/CookieSettings';
 import { handleCookieConsentOnLoad } from './utils/cookieConsent';
@@ -25,6 +26,7 @@ function App() {
             <div className="min-h-screen bg-light">
               <Routes>
                 <Route path="/" element={<HomePage />} />
+                <Route path="/community" element={<CommunityPage />} />
                 <Route path="/cookie-settings" element={<CookieSettings />} />
               </Routes>
             </div>
