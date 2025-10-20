@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useMemo } from 'react';
 import authService from '../service/auth-service';
+import logger from '../utils/logger.js';
 
 interface User {
   email: string;
@@ -52,7 +53,7 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         });
       }
     } catch (error) {
-      console.error('Error checking auth:', error);
+      logger.fail('AuthContext', 'Error checking auth:', error);
       authService.signOut();
     } finally {
       setLoading(false);
@@ -61,18 +62,28 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
 
   const login = async (email: string, password: string) => {
     try {
-      console.log('🔐 [AuthContext] Starting login...');
-      await authService.signIn(email, password);
-      
-      console.log('✅ [AuthContext] SignIn successful, checking auth...');
-      // Đợi checkAuth hoàn tất để update user state
-      await checkAuth();
-      
-      console.log('✅ [AuthContext] User state updated:', user);
-      // Đảm bảo user đã được set trước khi resolve
+      logger.debug('AuthContext', 'Starting login...');
+      const result = await authService.signIn(email, password);
+
+      logger.success('AuthContext', 'SignIn successful, result:', result);
+
+      // Lấy user attributes từ response (đã được fetch trong signIn)
+      if (result.user) {
+        setUser({
+          email: result.user.email || '',
+          name: result.user.name || '',
+          ...result.user,
+        });
+        logger.success('AuthContext', 'User state updated:', result.user.name || result.user.email);
+      } else {
+        logger.warning('AuthContext', 'No user data in signIn response, fetching manually...');
+        // Fallback: nếu không có user trong response, fetch lại
+        await checkAuth();
+      }
+
       return Promise.resolve();
     } catch (error: any) {
-      console.error('❌ [AuthContext] Login failed:', error);
+      logger.fail('AuthContext', 'Login failed:', error);
       throw new Error(error.message || 'Đăng nhập thất bại');
     }
   };
