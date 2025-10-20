@@ -16,6 +16,7 @@ import { Button, Container } from "../ui/index.jsx";
 import { Link } from "react-router-dom";
 import AuthModal from "./AuthModal.jsx";
 import { useAuth } from "../../contexts/AuthContext";
+import logger from "../../utils/logger.js";
 import logoImg from "../../assets/logo.png";
 
 const Header = ({ solidOnLoad = false }) => {
@@ -27,9 +28,9 @@ const Header = ({ solidOnLoad = false }) => {
 
   // Debug: log khi user hoặc isAuthenticated thay đổi
   useEffect(() => {
-    console.log('🔄 [Header] Auth state changed:', { 
-      isAuthenticated, 
-      user: user?.name || user?.email || 'null' 
+    logger.debug('Header', 'Auth state changed:', {
+      isAuthenticated,
+      user: user?.name || user?.email || 'null'
     });
   }, [isAuthenticated, user]);
 
@@ -81,20 +82,20 @@ const Header = ({ solidOnLoad = false }) => {
         <div className="flex items-center justify-between py-4">
           {/* Logo Only (no frame) */}
           <Link to="/">
-          <motion.a
-            whileHover={{ scale: 1.08 }}
-            className="flex items-center group"
-            aria-label="Trang chủ"
-          >
-            <img
-              src={logoImg}
-              alt="SmokeFree"
-              className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.18)] select-none pointer-events-none transition-all"
-              draggable="false"
-              loading="lazy"
-            />
-            <span className="sr-only">SmokeFree - Ứng dụng hỗ trợ cai thuốc lá</span>
-          </motion.a>
+            <motion.div
+              whileHover={{ scale: 1.08 }}
+              className="flex items-center group"
+              aria-label="Trang chủ"
+            >
+              <img
+                src={logoImg}
+                alt="SmokeFree"
+                className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.18)] select-none pointer-events-none transition-all"
+                draggable="false"
+                loading="lazy"
+              />
+              <span className="sr-only">SmokeFree - Ứng dụng hỗ trợ cai thuốc lá</span>
+            </motion.div>
           </Link>
 
           {/* Desktop Navigation */}
@@ -203,15 +204,15 @@ const Header = ({ solidOnLoad = false }) => {
 
                         {/* Menu Items */}
                         <div className="py-2">
-                          <a
-                            href="#profile"
+                          <Link
+                            to="/profile"
                             className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
                             onClick={() => setShowUserMenu(false)}
                           >
                             <FiUser className="w-5 h-5 text-neutral-600" />
                             <span className="font-medium text-neutral-700">Hồ sơ của tôi</span>
-                          </a>
-                          
+                          </Link>
+
                           <a
                             href="#progress"
                             className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
@@ -220,7 +221,7 @@ const Header = ({ solidOnLoad = false }) => {
                             <FiHeart className="w-5 h-5 text-neutral-600" />
                             <span className="font-medium text-neutral-700">Tiến độ cai thuốc</span>
                           </a>
-                          
+
                           <a
                             href="#settings"
                             className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
@@ -326,15 +327,15 @@ const Header = ({ solidOnLoad = false }) => {
                   </div>
 
                   {/* Mobile Menu Items */}
-                  <a
-                    href="#profile"
+                  <Link
+                    to="/profile"
                     className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"
                     onClick={() => setIsOpen(false)}
                   >
                     <FiUser className="w-5 h-5 text-neutral-600" />
                     <span className="font-medium text-neutral-700">Hồ sơ của tôi</span>
-                  </a>
-                  
+                  </Link>
+
                   <a
                     href="#progress"
                     className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"
@@ -343,7 +344,7 @@ const Header = ({ solidOnLoad = false }) => {
                     <FiHeart className="w-5 h-5 text-neutral-600" />
                     <span className="font-medium text-neutral-700">Tiến độ cai thuốc</span>
                   </a>
-                  
+
                   <a
                     href="#settings"
                     className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"

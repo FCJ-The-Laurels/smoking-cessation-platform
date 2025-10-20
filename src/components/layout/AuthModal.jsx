@@ -18,7 +18,7 @@ import {
 import { z } from "zod";
 import PropTypes from "prop-types";
 import { useAuth } from "../../contexts/AuthContext";
-import { useToast } from "../../components/ui/Toast";
+import { useToast } from "../ui";
 import { useVietnamAddress } from "../../hooks/useVietnamAddress";
 
 // Enhanced auth modal with Forgot Password feature
@@ -557,7 +557,7 @@ const ForgotPasswordStep2 = ({ form, errors, update, showPw, setShowPw, resendCo
 
 const AuthModal = ({ open, onClose, initialMode = "login" }) => {
   const { login, register, forgotPassword, confirmForgotPassword } = useAuth();
-  const { showToast } = useToast();
+  const toast = useToast();
   const [mode, setMode] = useState(initialMode);
   const [step, setStep] = useState(1);
   const [form, setForm] = useState({
@@ -653,10 +653,10 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
       setLoading(true);
       try {
         await login(form.email, form.password);
-        showToast("Đăng nhập thành công!", "success");
+        toast.success("Đăng nhập thành công!");
         onClose();
       } catch (err) {
-        showToast(err.message || "Đăng nhập thất bại", "error");
+        toast.error(err.message || "Đăng nhập thất bại");
       } finally {
         setLoading(false);
       }
@@ -674,9 +674,9 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
           await register(form);
           setResendCountdown(60);
           setStep(4);
-          showToast("Đã gửi OTP đến email của bạn", "info");
+          toast.info("Đã gửi OTP đến email của bạn");
         } catch (err) {
-          showToast(err.message || "Đăng ký thất bại", "error");
+          toast.error(err.message || "Đăng ký thất bại");
         } finally {
           setLoading(false);
         }
@@ -685,10 +685,10 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
         setLoading(true);
         try {
           await register({ ...form, confirmOtp: true });
-          showToast("Đăng ký thành công!", "success");
+          toast.success("Đăng ký thành công!");
           onClose();
         } catch (err) {
-          showToast(err.message || "Xác thực thất bại", "error");
+          toast.error(err.message || "Xác thực thất bại");
         } finally {
           setLoading(false);
         }
@@ -701,9 +701,9 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
           await forgotPassword(form.email);
           setResendCountdown(60);
           setStep(2);
-          showToast("Đã gửi mã xác nhận đến email", "info");
+          toast.info("Đã gửi mã xác nhận đến email");
         } catch (err) {
-          showToast(err.message || "Gửi mã thất bại", "error");
+          toast.error(err.message || "Gửi mã thất bại");
         } finally {
           setLoading(false);
         }
@@ -712,10 +712,10 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
         setLoading(true);
         try {
           await confirmForgotPassword(form.email, form.code, form.newPassword);
-          showToast("Đặt lại mật khẩu thành công!", "success");
+          toast.success("Đặt lại mật khẩu thành công!");
           switchMode("login");
         } catch (err) {
-          showToast(err.message || "Xác nhận thất bại", "error");
+          toast.error(err.message || "Xác nhận thất bại");
         } finally {
           setLoading(false);
         }
@@ -727,9 +727,9 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
     try {
       await register({ ...form, resend: true });
       setResendCountdown(60);
-      showToast("Đã gửi lại OTP", "info");
+      toast.info("Đã gửi lại OTP");
     } catch (err) {
-      showToast("Gửi lại thất bại", "error");
+      toast.error("Gửi lại thất bại");
     }
   };
 
@@ -737,9 +737,9 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
     try {
       await forgotPassword(form.email);
       setResendCountdown(60);
-      showToast("Đã gửi lại mã xác nhận", "info");
+      toast.info("Đã gửi lại mã xác nhận");
     } catch (err) {
-      showToast("Gửi lại thất bại", "error");
+      toast.error("Gửi lại thất bại");
     }
   };
 

@@ -5,6 +5,7 @@ import {
   CognitoUserAttribute,
 } from 'amazon-cognito-identity-js';
 import { cognitoConfig } from '../config/cognito.config.js';
+import logger from '../utils/logger.js';
 
 // Khởi tạo User Pool
 const poolData = {
@@ -177,9 +178,25 @@ class AuthService {
             refreshToken: session.getRefreshToken().getToken(),
           };
 
-          // Lưu tokens vào localStorage
+          // Lưu tokens vào cookies
           this.saveTokens(tokens);
-          resolve(tokens);
+
+          // Lấy user attributes ngay sau khi login thành công
+          cognitoUser.getUserAttributes((err, attributes) => {
+            if (err) {
+              // Nếu không lấy được attributes, vẫn resolve với tokens
+              logger.warning('AuthService', 'Could not fetch user attributes:', err);
+              resolve({ tokens });
+              return;
+            }
+
+            const attributesMap = {};
+            attributes?.forEach((attr) => {
+              attributesMap[attr.Name] = attr.Value;
+            });
+
+            resolve({ tokens, user: attributesMap });
+          });
         },
         onFailure: (err) => {
           reject(this.normalizeError(err));
@@ -371,11 +388,9 @@ class AuthService {
     CookieHelper.setCookie('accessToken', tokens.accessToken, 1);
     CookieHelper.setCookie('refreshToken', tokens.refreshToken, 24); // Refresh token lưu lâu hơn
     CookieHelper.setCookie('tokenExpiry', String(Date.now() + 3600 * 1000), 1);
-    
+
     // Debug log trong development
-    if (import.meta.env.VITE_DEBUG_MODE === 'true') {
-      console.log(' Tokens đã được lưu vào cookie');
-    }
+    logger.debug('AuthService', 'Tokens đã được lưu vào cookie');
   }
 
   /**

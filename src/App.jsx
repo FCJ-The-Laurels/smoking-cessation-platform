@@ -7,6 +7,7 @@ import { ToastProvider } from './components/ui';
 import { theme } from './theme/mui-theme';
 import HomePage from './pages/HomePage';
 import CommunityPage from './pages/CommunityPage';
+import ProfilePage from './pages/ProfilePage';
 import CookieConsent from './components/ui/CookieConsent';
 import CookieSettings from './components/ui/CookieSettings';
 import { handleCookieConsentOnLoad } from './utils/cookieConsent';
@@ -27,6 +28,7 @@ function App() {
               <Routes>
                 <Route path="/" element={<HomePage />} />
                 <Route path="/community" element={<CommunityPage />} />
+                <Route path="/profile" element={<ProfilePage />} />
                 <Route path="/cookie-settings" element={<CookieSettings />} />
               </Routes>
             </div>
