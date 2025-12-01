@@ -73,16 +73,22 @@ export const BACKEND_API = {
   
   // User endpoints
   user: {
-    // Basic profile
-    profile: `${API_BASE_URLS.backend}/user/profile`,
-    updateProfile: `${API_BASE_URLS.backend}/user/profile`,
-    uploadAvatar: `${API_BASE_URLS.backend}/user/avatar`,
-    changePassword: `${API_BASE_URLS.backend}/user/change-password`,
-    deleteAccount: `${API_BASE_URLS.backend}/user/delete`,
+    // Basic profile - DEPRECATED, use userService methods instead
+    // profile: `${API_BASE_URLS.backend}/api/user-info/by-user-id`, // Deprecated: Use user.info instead
+    // updateProfile: `${API_BASE_URLS.backend}/api/user-info/by-user-id`, // Deprecated: Use updateUserInfoByUserId
+    uploadAvatar: `${API_BASE_URLS.backend}/user/avatar`, // TODO: Not implemented yet
+    changePassword: `${API_BASE_URLS.backend}/user/change-password`, // TODO: Not implemented yet
+    deleteAccount: `${API_BASE_URLS.backend}/user/delete`, // TODO: Not implemented yet
 
-    // User info (từ bảng user_info)
-    info: `${API_BASE_URLS.backend}/user/info`,
-    updateInfo: `${API_BASE_URLS.backend}/user/info`,
+    // User Info CRUD operations
+    info: `${API_BASE_URLS.backend}/api/user-info/by-user-id`, // GET by user ID (from token)
+    createInfo: `${API_BASE_URLS.backend}/api/user-info`, // POST create with data
+    createEmptyInfo: `${API_BASE_URLS.backend}/api/user-info/empty`, // POST create empty
+    getInfoById: (id) => `${API_BASE_URLS.backend}/api/user-info/${id}`, // GET by record ID
+    updateInfo: (id) => `${API_BASE_URLS.backend}/api/user-info/${id}`, // PUT full update by record ID
+    patchInfo: (id) => `${API_BASE_URLS.backend}/api/user-info/${id}`, // PATCH partial update by record ID
+    patchInfoByUserId: `${API_BASE_URLS.backend}/api/user-info`, // PATCH partial update by user ID (from X-User-Id header)
+    deleteInfo: (id) => `${API_BASE_URLS.backend}/api/user-info/${id}`, // DELETE
 
     // User statistics
     stats: `${API_BASE_URLS.backend}/user/stats`,
@@ -232,6 +238,45 @@ export const BACKEND_API = {
 
     analytics: `${API_BASE_URLS.backend}/admin/analytics`,
     reports: `${API_BASE_URLS.backend}/admin/reports`,
+  },
+
+  // File Upload endpoints (Lambda S3 Upload)
+  fileUpload: {
+    // Lambda function endpoint via API Gateway
+    getPresignedUrl: import.meta.env.VITE_FILE_UPLOAD_ENDPOINT || 'https://your-api-gateway-endpoint/upload',
+
+    // S3 bucket info
+    bucket: 'leaflungs-images',
+    region: 'ap-southeast-1',
+
+    // File constraints
+    maxFileSize: 50 * 1024 * 1024, // 50MB
+    allowedTypes: {
+      images: ['image/jpeg', 'image/jpg', 'image/png', 'image/gif', 'image/webp', 'image/svg+xml'],
+      documents: ['application/pdf', 'application/msword', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'],
+      audio: ['audio/mpeg', 'audio/mp3', 'audio/wav', 'audio/webm', 'audio/ogg'],
+      video: ['video/mp4', 'video/mpeg', 'video/webm'],
+      text: ['text/plain', 'text/markdown', 'text/html', 'application/json'],
+      archives: ['application/zip', 'application/x-rar-compressed'],
+    },
+  },
+
+  // Admin Operations (Lambda via API Gateway với Cognito Authorizer)
+  adminOperations: {
+    // Base URL - set via environment variable hoặc default
+    baseUrl: import.meta.env.VITE_ADMIN_API_URL || 'https://v7agf76rrh.execute-api.ap-southeast-1.amazonaws.com/prod',
+
+    // Coaches management endpoints
+    coaches: {
+      list: (baseUrl) => `${baseUrl || import.meta.env.VITE_ADMIN_API_URL || 'https://v7agf76rrh.execute-api.ap-southeast-1.amazonaws.com/prod'}/admin/coaches`,
+      assign: (baseUrl) => `${baseUrl || import.meta.env.VITE_ADMIN_API_URL || 'https://v7agf76rrh.execute-api.ap-southeast-1.amazonaws.com/prod'}/admin/coaches`,
+      remove: (baseUrl) => `${baseUrl || import.meta.env.VITE_ADMIN_API_URL || 'https://v7agf76rrh.execute-api.ap-southeast-1.amazonaws.com/prod'}/admin/coaches`,
+    },
+
+    // Users list endpoint (để admin chọn user để assign coach)
+    users: {
+      list: (baseUrl) => `${baseUrl || import.meta.env.VITE_ADMIN_API_URL || 'https://v7agf76rrh.execute-api.ap-southeast-1.amazonaws.com/prod'}/admin/users`,
+    },
   },
 } ;
 

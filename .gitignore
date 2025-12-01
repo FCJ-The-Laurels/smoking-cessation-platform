@@ -20,6 +20,11 @@ cloudfront-update.json
 cf-dist-config.json
 cloudfront-setup.txt
 waf-rules.json
+upload-url.json
+
+# Test files
+test-file.txt
+*.test.txt
 
 # Keep templates (these are safe to commit)
 !*.template.json

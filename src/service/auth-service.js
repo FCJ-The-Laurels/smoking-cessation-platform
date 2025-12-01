@@ -22,15 +22,19 @@ const CookieHelper = {
   setCookie(name, value, hours = 1) {
     const expires = new Date();
     expires.setTime(expires.getTime() + hours * 60 * 60 * 1000);
-    
+
     const cookieOptions = [
       `${name}=${encodeURIComponent(value)}`,
       `expires=${expires.toUTCString()}`,
       'path=/',
-      'SameSite=Strict', // Bảo vệ CSRF
-      // 'Secure', // Chỉ bật khi dùng HTTPS trong production
+      'SameSite=Lax', // Changed from Strict to Lax for better compatibility
     ];
-    
+
+    // Add Secure flag in production (HTTPS)
+    if (window.location.protocol === 'https:') {
+      cookieOptions.push('Secure');
+    }
+
     document.cookie = cookieOptions.join('; ');
   },
 
@@ -54,7 +58,7 @@ const CookieHelper = {
    * Xóa cookie
    */
   deleteCookie(name) {
-    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=Strict`;
+    document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 UTC; path=/; SameSite=Lax`;
   },
 
   /**
@@ -66,50 +70,31 @@ const CookieHelper = {
 };
 
 class AuthService {
+  // Lưu cognitoUser instance để xử lý NEW_PASSWORD_REQUIRED challenge
+  pendingCognitoUser = null;
+  pendingUserAttributes = null;
+
   /**
-   * Đăng ký user mới với thông tin đầy đủ
-   * @param {Object} params - Thông tin đăng ký
+   * Đăng ký user mới (CHỈ EMAIL + PASSWORD)
+   * Flow:
+   * 1. User nhập email + password
+   * 2. Cognito tạo user (unconfirmed) và gửi OTP
+   * 3. User nhập OTP → confirmSignUp()
+   * 4. Sau khi confirm → Frontend auto-login
+   * 5. Frontend hiện form nhập thông tin → Gọi User Service
+   *
+   * @param {Object} params
    * @param {string} params.email - Email
    * @param {string} params.password - Mật khẩu
-   * @param {string} params.fullName - Họ và tên
-   * @param {string} [params.phone] - Số điện thoại
-   * @param {string} [params.dateOfBirth] - Ngày sinh
-   * @param {string} [params.gender] - Giới tính (male/female/other)
-   * @param {string} [params.address] - Địa chỉ
    */
   async signUp(params) {
     return new Promise((resolve, reject) => {
+      // CHỈ GỬI EMAIL VÀO COGNITO
       const attributeList = [
         new CognitoUserAttribute({ Name: 'email', Value: params.email }),
-        new CognitoUserAttribute({ Name: 'name', Value: params.fullName }),
       ];
 
-      // Thêm các thuộc tính tùy chọn nếu có
-      if (params.phone) {
-        attributeList.push(
-          new CognitoUserAttribute({ Name: 'phone_number', Value: params.phone })
-        );
-      }
-
-      if (params.dateOfBirth) {
-        attributeList.push(
-          new CognitoUserAttribute({ Name: 'birthdate', Value: params.dateOfBirth })
-        );
-      }
-
-      if (params.gender) {
-        attributeList.push(
-          new CognitoUserAttribute({ Name: 'gender', Value: params.gender })
-        );
-      }
-
-      // Lưu địa chỉ vào Cognito address attribute (đã enable trong User Pool)
-      if (params.address) {
-        attributeList.push(
-          new CognitoUserAttribute({ Name: 'address', Value: params.address })
-        );
-        console.log('📍 Địa chỉ đã thêm vào Cognito:', params.address);
-      }
+      logger.log('🔐 Đăng ký Cognito với:', params.email);
 
       userPool.signUp(
         params.email,
@@ -125,6 +110,8 @@ class AuthService {
             reject(new Error('Sign up failed - no result returned'));
             return;
           }
+
+          logger.log('✅ OTP đã gửi vào email. Chờ confirm...');
           resolve(result);
         }
       );
@@ -133,6 +120,11 @@ class AuthService {
 
   /**
    * Xác nhận email bằng OTP code
+   * Sau khi confirm thành công, frontend cần:
+   * 1. Auto-login user
+   * 2. Hiện form nhập thông tin (name, phone, address)
+   * 3. Gọi userService.createUserInfo() để tạo user info record
+   *
    * @param {string} email - Email
    * @param {string} code - Mã OTP
    */
@@ -148,6 +140,10 @@ class AuthService {
           reject(this.normalizeError(err));
           return;
         }
+
+        logger.log('✅ Email confirmed thành công!');
+        logger.log('📝 Tiếp theo: Login và nhập thông tin user');
+
         resolve(result || 'SUCCESS');
       });
     });
@@ -172,6 +168,7 @@ class AuthService {
 
       cognitoUser.authenticateUser(authenticationDetails, {
         onSuccess: (session) => {
+          console.log('[AuthService] Login successful, session:', session);
           const tokens = {
             idToken: session.getIdToken().getJwtToken(),
             accessToken: session.getAccessToken().getJwtToken(),
@@ -180,12 +177,18 @@ class AuthService {
 
           // Lưu tokens vào cookies
           this.saveTokens(tokens);
+          console.log('[AuthService] Tokens saved to cookies');
+
+          // Kiểm tra currentUser sau khi login
+          const checkUser = this.getCurrentUser();
+          console.log('[AuthService] Current user after login:', checkUser?.getUsername());
 
           // Lấy user attributes ngay sau khi login thành công
           cognitoUser.getUserAttributes((err, attributes) => {
             if (err) {
               // Nếu không lấy được attributes, vẫn resolve với tokens
               logger.warning('AuthService', 'Could not fetch user attributes:', err);
+              console.warn('[AuthService] Could not fetch user attributes:', err);
               resolve({ tokens });
               return;
             }
@@ -195,21 +198,110 @@ class AuthService {
               attributesMap[attr.Name] = attr.Value;
             });
 
+            console.log('[AuthService] User attributes fetched:', attributesMap.email);
             resolve({ tokens, user: attributesMap });
           });
         },
         onFailure: (err) => {
           reject(this.normalizeError(err));
         },
-        newPasswordRequired: (userAttributes) => {
-          // Xử lý trường hợp yêu cầu đổi mật khẩu
+        newPasswordRequired: (userAttributes, requiredAttributes) => {
+          // Lưu cognitoUser instance và attributes để dùng cho completeNewPasswordChallenge
+          this.pendingCognitoUser = cognitoUser;
+          this.pendingUserAttributes = userAttributes;
+
+          // Reject với error đặc biệt để frontend xử lý
           reject({
             code: 'NewPasswordRequired',
-            message: 'Vui lòng đổi mật khẩu',
+            message: 'Đây là lần đăng nhập đầu tiên. Vui lòng đặt mật khẩu mới.',
             userAttributes,
+            requiredAttributes,
           });
         },
       });
+    });
+  }
+
+  /**
+   * Hoàn tất việc đổi password cho user mới (NEW_PASSWORD_REQUIRED challenge)
+   * Gọi sau khi signIn trả về error NewPasswordRequired
+   * @param {string} newPassword - Mật khẩu mới
+   * @param {Object} additionalAttributes - Các attributes bổ sung (optional)
+   */
+  async completeNewPasswordChallenge(newPassword, additionalAttributes = {}) {
+    return new Promise((resolve, reject) => {
+      if (!this.pendingCognitoUser) {
+        reject(new Error('Không có challenge đang chờ xử lý. Vui lòng đăng nhập lại.'));
+        return;
+      }
+
+      // Xóa các attributes read-only và email trước khi gửi
+      // Email không được phép thay đổi trong completeNewPasswordChallenge
+      const attributesToDelete = ['email', 'email_verified', 'phone_number_verified', 'sub'];
+
+      const cleanedAttributes = { ...this.pendingUserAttributes };
+      attributesToDelete.forEach(attr => {
+        delete cleanedAttributes[attr];
+      });
+
+      console.log('[AuthService] Cleaned attributes for new password:', cleanedAttributes);
+
+      // Merge attributes
+      const finalAttributes = {
+        ...cleanedAttributes,
+        ...additionalAttributes,
+      };
+
+      this.pendingCognitoUser.completeNewPasswordChallenge(
+        newPassword,
+        finalAttributes,
+        {
+          onSuccess: (session) => {
+            const tokens = {
+              idToken: session.getIdToken().getJwtToken(),
+              accessToken: session.getAccessToken().getJwtToken(),
+              refreshToken: session.getRefreshToken().getToken(),
+            };
+
+            // Lưu tokens vào cookies
+            this.saveTokens(tokens);
+
+            // Lấy user attributes
+            this.pendingCognitoUser.getUserAttributes((err, attributes) => {
+              // Clear pending user
+              this.pendingCognitoUser = null;
+              this.pendingUserAttributes = null;
+
+              if (err) {
+                logger.warning('AuthService', 'Could not fetch user attributes:', err);
+                resolve({ tokens });
+                return;
+              }
+
+              const attributesMap = {};
+              attributes?.forEach((attr) => {
+                attributesMap[attr.Name] = attr.Value;
+              });
+
+              resolve({ tokens, user: attributesMap });
+            });
+          },
+          onFailure: (err) => {
+            // KHÔNG clear pending user khi error để user có thể retry
+            // CHỈ clear khi user logout hoặc thành công
+            console.error('[AuthService] Complete new password failed:', err);
+            const normalizedError = this.normalizeError(err);
+
+            // Thêm message rõ ràng hơn cho password requirements
+            if (normalizedError.code === 'InvalidPasswordException' ||
+                normalizedError.code === 'InvalidParameterException') {
+              normalizedError.message = 'Mật khẩu không đủ mạnh. Yêu cầu: ít nhất 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt.';
+            }
+
+            reject(normalizedError);
+          },
+        }
+      );
     });
   }
 
@@ -276,7 +368,9 @@ class AuthService {
    * Lấy current user
    */
   getCurrentUser() {
-    return userPool.getCurrentUser();
+    const user = userPool.getCurrentUser();
+    console.log('[AuthService] getCurrentUser called, result:', user?.getUsername() || 'null');
+    return user;
   }
 
   /**
@@ -376,6 +470,11 @@ class AuthService {
       currentUser.signOut();
     }
     this.clearTokens();
+
+    // Clear pending challenge
+    this.pendingCognitoUser = null;
+    this.pendingUserAttributes = null;
+    console.log('[AuthService] Signed out and cleared pending challenge');
   }
 
   /**
@@ -383,11 +482,13 @@ class AuthService {
    * @private
    */
   saveTokens(tokens) {
-    // Lưu tokens vào cookie với thời hạn 1 giờ
-    CookieHelper.setCookie('idToken', tokens.idToken, 1);
-    CookieHelper.setCookie('accessToken', tokens.accessToken, 1);
-    CookieHelper.setCookie('refreshToken', tokens.refreshToken, 24); // Refresh token lưu lâu hơn
-    CookieHelper.setCookie('tokenExpiry', String(Date.now() + 3600 * 1000), 1);
+    // Lưu tokens vào cookie với thời hạn dài hơn để tránh mất khi reload
+    // JWT tokens tự có expiry bên trong, cookie expiry chỉ là container
+    CookieHelper.setCookie('idToken', tokens.idToken, 24); // 24 giờ
+    CookieHelper.setCookie('accessToken', tokens.accessToken, 24); // 24 giờ
+    CookieHelper.setCookie('refreshToken', tokens.refreshToken, 30 * 24); // 30 ngày
+    // Token expiry: thời điểm token thực sự hết hạn (1 giờ từ bây giờ)
+    CookieHelper.setCookie('tokenExpiry', String(Date.now() + 3600 * 1000), 24);
 
     // Debug log trong development
     logger.debug('AuthService', 'Tokens đã được lưu vào cookie');
@@ -417,10 +518,64 @@ class AuthService {
   }
 
   /**
+   * Kiểm tra token sắp hết hạn (còn < 5 phút)
+   */
+  isTokenExpiringSoon() {
+    const expiry = CookieHelper.getCookie('tokenExpiry');
+    if (!expiry) return true;
+    const fiveMinutes = 5 * 60 * 1000;
+    return Date.now() > (parseInt(expiry) - fiveMinutes);
+  }
+
+  /**
    * Kiểm tra user đã authenticated chưa
    */
   isAuthenticated() {
     return !!this.getIdToken() && !this.isTokenExpired();
+  }
+
+  /**
+   * Tự động refresh token nếu cần
+   * Gọi method này trước khi gọi API để ensure token còn valid
+   * @returns {Promise<boolean>} true nếu token còn valid hoặc đã refresh thành công
+   */
+  async ensureValidToken() {
+    try {
+      // Nếu token chưa hết hạn và không sắp hết hạn, không cần làm gì
+      if (!this.isTokenExpired() && !this.isTokenExpiringSoon()) {
+        console.log('[AuthService] Token is valid, no refresh needed');
+        return true;
+      }
+
+      // Kiểm tra xem có currentUser không (cần cho refresh)
+      const currentUser = this.getCurrentUser();
+      if (!currentUser) {
+        console.log('[AuthService] No current user, cannot refresh token');
+        // Nếu token đã hết hạn và không có currentUser, signOut
+        if (this.isTokenExpired()) {
+          console.log('[AuthService] Token expired and no current user, signing out');
+          this.signOut();
+          return false;
+        }
+        // Token chưa hết hạn nhưng sắp hết, vẫn còn dùng được
+        console.log('[AuthService] Token expiring soon but still valid');
+        return true;
+      }
+
+      // Nếu token đã hết hạn hoặc sắp hết hạn, thử refresh
+      console.log('[AuthService] Token expired or expiring soon, refreshing...');
+      logger.debug('AuthService', 'Token expired or expiring soon, refreshing...');
+      await this.refreshSession();
+      logger.success('AuthService', 'Token refreshed successfully');
+      console.log('[AuthService] Token refreshed successfully');
+      return true;
+    } catch (error) {
+      logger.fail('AuthService', 'Failed to refresh token:', error);
+      console.error('[AuthService] Failed to refresh token:', error);
+      // Nếu refresh thất bại, logout user
+      this.signOut();
+      return false;
+    }
   }
 
   /**
@@ -446,14 +601,14 @@ class AuthService {
   normalizeError(error) {
     const errorMap = {
       UserNotFoundException: 'Email hoặc mật khẩu không chính xác',
-      NotAuthorizedException: 'Email hoặc mật khẩu không chính xác',
-      InvalidPasswordException: 'Mật khẩu không đủ mạnh (cần ít nhất 6 ký tự, chữ hoa, chữ thường và số)',
+      NotAuthorizedException: 'Mật khẩu không chính xác hoặc không đủ mạnh. Yêu cầu: ít nhất 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt (@$!%*?&)',
+      InvalidPasswordException: 'Mật khẩu không đủ mạnh. Yêu cầu: ít nhất 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt (@$!%*?&)',
       UsernameExistsException: 'Email này đã được đăng ký',
       CodeMismatchException: 'Mã OTP không chính xác',
       ExpiredCodeException: 'Mã OTP đã hết hạn',
       LimitExceededException: 'Vượt quá giới hạn thử, vui lòng thử lại sau',
       TooManyRequestsException: 'Quá nhiều yêu cầu, vui lòng thử lại sau',
-      InvalidParameterException: 'Thông tin không hợp lệ',
+      InvalidParameterException: 'Mật khẩu không hợp lệ. Yêu cầu: ít nhất 8 ký tự, có chữ hoa, chữ thường, số và ký tự đặc biệt',
       UserNotConfirmedException: 'Email chưa được xác thực. Vui lòng kiểm tra email',
     };
 

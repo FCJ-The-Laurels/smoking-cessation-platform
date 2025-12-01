@@ -44,14 +44,18 @@ class ApiClientFactory {
   }
 
   /**
-   * Handle request - Inject token
+   * Handle request - Inject Authorization token
+   * NOTE: X-User-Id is automatically injected by API Gateway from token
    */
   handleRequest(config) {
     // Inject authService để lấy token
     const token = this.authService.getIdToken();
-    
+
     if (token && !this.authService.isTokenExpired()) {
       config.headers.Authorization = `Bearer ${token}`;
+
+      // API Gateway will automatically inject X-User-Id from context.authorizer.claims.sub
+      // Frontend should NOT inject it to avoid "UUID string too large" error
     }
 
     // Debug log
