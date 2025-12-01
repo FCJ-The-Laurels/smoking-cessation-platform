@@ -16,11 +16,12 @@ export const userService = {
 
   /**
    * Lấy thông tin profile của user hiện tại
+   * Alias cho getUserInfo() để backward compatibility
    * @returns {Promise<Object>} User profile data
    */
   async getProfile() {
     try {
-      const response = await api.get(BACKEND_API.user.profile);
+      const response = await this.getUserInfo();
       return response;
     } catch (error) {
       console.error('Error fetching user profile:', error);
@@ -30,16 +31,22 @@ export const userService = {
 
   /**
    * Cập nhật thông tin profile
+   * Sử dụng userId từ token (X-User-Id header) để update trực tiếp
+   * Auto-create user nếu chưa tồn tại
    * @param {Object} profileData - Dữ liệu profile cần update
-   * @param {string} profileData.fullName - Họ tên
-   * @param {string} profileData.email - Email
-   * @param {string} profileData.phone - Số điện thoại
-   * @param {string} profileData.avatar - URL avatar
+   * @param {string} [profileData.fullName] - Họ tên
+   * @param {string} [profileData.avatarUrl] - URL avatar
+   * @param {string} [profileData.phoneNumber] - Số điện thoại
+   * @param {string} [profileData.address] - Địa chỉ
    * @returns {Promise<Object>} Updated profile
    */
   async updateProfile(profileData) {
     try {
-      const response = await api.put(BACKEND_API.user.updateProfile, profileData);
+      // Ensure user exists in database (auto-create if not)
+      await this.ensureUserExists();
+
+      // Update directly using userId from token (no need to get record ID first)
+      const response = await this.updateUserInfoByUserId(profileData);
       return response;
     } catch (error) {
       console.error('Error updating profile:', error);
@@ -104,12 +111,13 @@ export const userService = {
   },
 
   // ============================================
-  // USER INFO (Từ bảng user_info)
+  // USER INFO (API Gateway endpoints - UPDATED for backend API)
   // ============================================
 
   /**
-   * Lấy thông tin chi tiết của user
-   * @returns {Promise<Object>} User info (address, dob, gender, etc.)
+   * Lấy thông tin chi tiết của user (by user ID from token)
+   * API Gateway auto-inject X-User-Id header từ Cognito token
+   * @returns {Promise<Object>} User info { id, userId, fullName, avatarUrl, phoneNumber, address }
    */
   async getUserInfo() {
     try {
@@ -122,22 +130,121 @@ export const userService = {
   },
 
   /**
-   * Cập nhật thông tin chi tiết
+   * Lấy user info theo record ID
+   * @param {string} id - Record ID (UUID)
+   * @returns {Promise<Object>} User info
+   */
+  async getUserInfoById(id) {
+    try {
+      const response = await api.get(BACKEND_API.user.getInfoById(id));
+      return response;
+    } catch (error) {
+      console.error('Error fetching user info by ID:', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Tạo user info record mới với đầy đủ thông tin
    * @param {Object} infoData
-   * @param {string} infoData.dateOfBirth - Ngày sinh (YYYY-MM-DD)
-   * @param {string} infoData.gender - Giới tính (male/female/other)
-   * @param {string} infoData.province - Tỉnh/Thành phố
-   * @param {string} infoData.district - Quận/Huyện
-   * @param {string} infoData.ward - Phường/Xã
-   * @param {string} infoData.address - Địa chỉ chi tiết
+   * @param {string} infoData.fullName - Họ tên
+   * @param {string} infoData.avatarUrl - URL avatar
+   * @param {string} infoData.phoneNumber - Số điện thoại
+   * @param {string} infoData.address - Địa chỉ
+   * @returns {Promise<Object>} Created user info
+   */
+  async createUserInfo(infoData) {
+    try {
+      const response = await api.post(BACKEND_API.user.createInfo, infoData);
+      return response;
+    } catch (error) {
+      console.error('Error creating user info:', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Tạo user info record trống (chỉ có userId)
+   * @returns {Promise<Object>} Empty user info record
+   */
+  async createEmptyUserInfo() {
+    try {
+      const response = await api.post(BACKEND_API.user.createEmptyInfo);
+      return response;
+    } catch (error) {
+      console.error('Error creating empty user info:', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Cập nhật toàn bộ thông tin user (PUT - full update)
+   * @param {string} id - Record ID (UUID)
+   * @param {Object} infoData - Full data cần update
    * @returns {Promise<Object>} Updated user info
    */
-  async updateUserInfo(infoData) {
+  async updateUserInfoFull(id, infoData) {
     try {
-      const response = await api.put(BACKEND_API.user.updateInfo, infoData);
+      const response = await api.put(BACKEND_API.user.updateInfo(id), infoData);
+      return response;
+    } catch (error) {
+      console.error('Error updating user info (full):', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Cập nhật một phần thông tin user (PATCH - partial update) by record ID
+   * Chỉ cần truyền các field muốn update
+   * @param {string} id - Record ID (UUID)
+   * @param {Object} infoData - Partial data (chỉ field cần update)
+   * @param {string} [infoData.fullName] - Họ tên
+   * @param {string} [infoData.avatarUrl] - URL avatar
+   * @param {string} [infoData.phoneNumber] - Số điện thoại
+   * @param {string} [infoData.address] - Địa chỉ
+   * @returns {Promise<Object>} Updated user info
+   */
+  async updateUserInfo(id, infoData) {
+    try {
+      const response = await api.patch(BACKEND_API.user.patchInfo(id), infoData);
       return response;
     } catch (error) {
       console.error('Error updating user info:', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Cập nhật một phần thông tin user (PATCH - partial update) by user ID
+   * Sử dụng userId từ token (X-User-Id header) - RECOMMENDED
+   * @param {Object} infoData - Partial data (chỉ field cần update)
+   * @param {string} [infoData.fullName] - Họ tên
+   * @param {string} [infoData.avatarUrl] - URL avatar
+   * @param {string} [infoData.phoneNumber] - Số điện thoại
+   * @param {string} [infoData.address] - Địa chỉ
+   * @returns {Promise<Object>} Updated user info
+   */
+  async updateUserInfoByUserId(infoData) {
+    try {
+      const response = await api.patch(BACKEND_API.user.patchInfoByUserId, infoData);
+      return response;
+    } catch (error) {
+      console.error('Error updating user info by userId:', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Xóa user info record
+   * @param {string} id - Record ID (UUID)
+   * @returns {Promise<void>} No content (204)
+   */
+  async deleteUserInfo(id) {
+    try {
+      const response = await api.delete(BACKEND_API.user.deleteInfo(id));
+      return response;
+    } catch (error) {
+      console.error('Error deleting user info:', error);
       throw error;
     }
   },
@@ -209,6 +316,32 @@ export const userService = {
     } catch (error) {
       console.error('Error updating preferences:', error);
       throw error;
+    }
+  },
+
+  // ============================================
+  // HELPER METHODS
+  // ============================================
+
+  /**
+   * Đảm bảo user đã tồn tại trong database
+   * Tự động tạo empty record nếu chưa có (404)
+   * @returns {Promise<void>}
+   */
+  async ensureUserExists() {
+    try {
+      // Try to get user info
+      await this.getUserInfo();
+    } catch (error) {
+      // If user not found (404), create empty record
+      if (error.status === 404) {
+        console.log('📝 User not found, creating empty user info record...');
+        await this.createEmptyUserInfo();
+        console.log('✅ Empty user info record created successfully');
+      } else {
+        // Other errors, re-throw
+        throw error;
+      }
     }
   },
 };

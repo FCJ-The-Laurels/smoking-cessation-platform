@@ -10,9 +10,10 @@
     "preview": "vite preview",
     "generate-configs": "bash generate-configs.sh",
     "generate-configs:win": "powershell -ExecutionPolicy Bypass -File generate-configs.ps1",
-    "deploy": "bash deploy.sh",
-    "deploy:win": "powershell -ExecutionPolicy Bypass -File deploy.ps1",
-    "deploy:quick": "npm run build && aws s3 sync ./dist s3://%S3_BUCKET_NAME%/ --delete && aws cloudfront create-invalidation --distribution-id %CLOUDFRONT_DISTRIBUTION_ID% --paths '/*'"
+    "deploy": "bash deploy-simple.sh",
+    "deploy:win": "powershell -ExecutionPolicy Bypass -File deploy-simple.ps1",
+    "deploy:full": "bash deploy.sh",
+    "deploy:full-win": "powershell -ExecutionPolicy Bypass -File deploy.ps1"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",

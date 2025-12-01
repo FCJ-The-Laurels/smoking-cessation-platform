@@ -11,6 +11,8 @@ import {
   FiLogOut,
   FiSettings,
   FiHeart,
+  FiShield,
+  FiAward,
 } from "react-icons/fi";
 import { Button, Container } from "../ui/index.jsx";
 import { Link } from "react-router-dom";
@@ -18,6 +20,7 @@ import AuthModal from "./AuthModal.jsx";
 import { useAuth } from "../../contexts/AuthContext";
 import logger from "../../utils/logger.js";
 import logoImg from "../../assets/logo.png";
+import RoleBadge from "../RoleBadge";
 
 const Header = ({ solidOnLoad = false }) => {
   const [isOpen, setIsOpen] = useState(false);
@@ -198,6 +201,11 @@ const Header = ({ solidOnLoad = false }) => {
                               <p className="text-sm text-neutral-600 truncate">
                                 {user?.email}
                               </p>
+                              {user?.role && (
+                                <div className="mt-1">
+                                  <RoleBadge role={user.role} size="small" />
+                                </div>
+                              )}
                             </div>
                           </div>
                         </div>
@@ -212,6 +220,30 @@ const Header = ({ solidOnLoad = false }) => {
                             <FiUser className="w-5 h-5 text-neutral-600" />
                             <span className="font-medium text-neutral-700">Hồ sơ của tôi</span>
                           </Link>
+
+                          {/* Admin Dashboard Link */}
+                          {user?.role === 'admin' && (
+                            <Link
+                              to="/admin"
+                              className="flex items-center space-x-3 px-4 py-3 hover:bg-red-50 transition-colors"
+                              onClick={() => setShowUserMenu(false)}
+                            >
+                              <FiShield className="w-5 h-5 text-red-600" />
+                              <span className="font-medium text-red-700">Admin Dashboard</span>
+                            </Link>
+                          )}
+
+                          {/* Coach Dashboard Link */}
+                          {(user?.role === 'coach' || user?.role === 'admin') && (
+                            <Link
+                              to="/coach"
+                              className="flex items-center space-x-3 px-4 py-3 hover:bg-blue-50 transition-colors"
+                              onClick={() => setShowUserMenu(false)}
+                            >
+                              <FiAward className="w-5 h-5 text-blue-600" />
+                              <span className="font-medium text-blue-700">Coach Dashboard</span>
+                            </Link>
+                          )}
 
                           <a
                             href="#progress"

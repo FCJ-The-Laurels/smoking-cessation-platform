@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useEffect, useRef, useState, useCallback } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { TextField, IconButton, InputAdornment } from "@mui/material";
@@ -43,19 +44,16 @@ const registerStep1Schema = z
   });
 
 const registerStep2Schema = z.object({
+  otp: z.string().length(6, "OTP 6 số")
+});
+
+const registerStep3Schema = z.object({
   fullName: z.string().trim().min(2, "Tên quá ngắn"),
   phone: z.string().optional(),
   dateOfBirth: z.string().optional(),
   gender: z.string().optional(),
+  address: z.string().optional(),
 });
-
-const registerStep3Schema = z.object({
-  province: z.string().optional(),
-  district: z.string().optional(),
-  ward: z.string().optional(),
-});
-
-const registerStep4Schema = z.object({ otp: z.string().length(6, "OTP 6 số") });
 
 // Forgot Password schemas
 const forgotPasswordStep1Schema = z.object({
@@ -66,6 +64,17 @@ const forgotPasswordStep2Schema = z.object({
   code: z.string().length(6, "Mã xác nhận phải có 6 ký tự"),
   newPassword: z.string().min(6, "≥ 6 ký tự"),
 });
+
+// New Password Challenge schema
+const newPasswordChallengeSchema = z
+  .object({
+    newPassword: z.string().min(6, "≥ 6 ký tự"),
+    newPasswordConfirm: z.string().min(6, "≥ 6 ký tự"),
+  })
+  .refine((d) => d.newPassword === d.newPasswordConfirm, {
+    message: "Không khớp",
+    path: ["newPasswordConfirm"],
+  });
 
 // ============ STEP COMPONENTS ============
 
@@ -239,8 +248,50 @@ const RegisterStep1 = ({ form, errors, update, showPw, setShowPw, showPw2, setSh
   </div>
 );
 
-const RegisterStep2 = ({ form, errors, update }) => (
+const RegisterStep2 = ({ form, errors, update, resendCountdown, resendOTP }) => (
   <div className="space-y-5">
+    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
+      <p className="font-medium mb-1">📧 Kiểm tra email của bạn</p>
+      <p className="text-xs">Chúng tôi đã gửi mã xác nhận 6 số đến email bạn đăng ký. Vui lòng nhập mã để hoàn tất.</p>
+    </div>
+
+    <TextField
+      fullWidth
+      size="small"
+      id="reg-otp"
+      label="Mã OTP (6 số)"
+      value={form.otp}
+      onChange={(e) => update("otp", e.target.value.replace(/\D/g, "").slice(0, 6))}
+      error={!!errors.otp}
+      helperText={errors.otp}
+      placeholder="123456"
+      inputProps={{ maxLength: 6 }}
+      sx={{
+        "& .MuiInputBase-root": { fontSize: "0.9rem", marginTop: "4px" },
+        "& .MuiInputLabel-root": { fontSize: "0.9rem" },
+      }}
+      InputLabelProps={{ shrink: true }}
+    />
+
+    <div className="text-center">
+      {resendCountdown > 0 ? (
+        <p className="text-xs text-neutral-500">Gửi lại sau {resendCountdown}s</p>
+      ) : (
+        <button onClick={resendOTP} className="text-xs text-forest-600 hover:text-forest-700 hover:underline font-medium">
+          Gửi lại mã OTP
+        </button>
+      )}
+    </div>
+  </div>
+);
+
+const RegisterStep3 = ({ form, errors, update }) => (
+  <div className="space-y-5">
+    <div className="bg-green-50 border border-green-200 rounded-lg p-4 text-sm text-green-800">
+      <p className="font-medium mb-1">✅ Email đã xác nhận!</p>
+      <p className="text-xs">Vui lòng điền thông tin của bạn để hoàn tất đăng ký.</p>
+    </div>
+
     <TextField
       fullWidth
       size="small"
@@ -334,115 +385,32 @@ const RegisterStep2 = ({ form, errors, update }) => (
         ))}
       </div>
     </div>
-  </div>
-);
-
-const RegisterStep3 = ({ form, errors, update, addressData }) => (
-  <div className="space-y-5">
-    <div>
-      <label htmlFor="reg-province" className="block text-sm font-medium text-neutral-700 mb-2">
-        Tỉnh/Thành phố (tùy chọn)
-      </label>
-      <div className="relative">
-        <FiMapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm pointer-events-none" />
-        <select
-          id="reg-province"
-          value={form.province}
-          onChange={(e) => update("province", e.target.value)}
-          className="w-full pl-9 pr-3 py-2.5 border border-neutral-300 rounded-lg text-sm focus:ring-2 focus:ring-forest-400 focus:border-transparent"
-        >
-          <option value="">-- Chọn tỉnh/thành phố --</option>
-          {addressData.provinces.map((p) => (
-            <option key={p.code} value={p.code}>
-              {p.name}
-            </option>
-          ))}
-        </select>
-      </div>
-    </div>
-
-    <div>
-      <label htmlFor="reg-district" className="block text-sm font-medium text-neutral-700 mb-2">
-        Quận/Huyện (tùy chọn)
-      </label>
-      <div className="relative">
-        <FiMapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm pointer-events-none" />
-        <select
-          id="reg-district"
-          value={form.district}
-          onChange={(e) => update("district", e.target.value)}
-          disabled={!form.province}
-          className="w-full pl-9 pr-3 py-2.5 border border-neutral-300 rounded-lg text-sm focus:ring-2 focus:ring-forest-400 focus:border-transparent disabled:bg-neutral-100"
-        >
-          <option value="">-- Chọn quận/huyện --</option>
-          {addressData.districts.map((d) => (
-            <option key={d.code} value={d.code}>
-              {d.name}
-            </option>
-          ))}
-        </select>
-      </div>
-    </div>
-
-    <div>
-      <label htmlFor="reg-ward" className="block text-sm font-medium text-neutral-700 mb-2">
-        Phường/Xã (tùy chọn)
-      </label>
-      <div className="relative">
-        <FiMapPin className="absolute left-3 top-1/2 -translate-y-1/2 text-neutral-500 text-sm pointer-events-none" />
-        <select
-          id="reg-ward"
-          value={form.ward}
-          onChange={(e) => update("ward", e.target.value)}
-          disabled={!form.district}
-          className="w-full pl-9 pr-3 py-2.5 border border-neutral-300 rounded-lg text-sm focus:ring-2 focus:ring-forest-400 focus:border-transparent disabled:bg-neutral-100"
-        >
-          <option value="">-- Chọn phường/xã --</option>
-          {addressData.wards.map((w) => (
-            <option key={w.code} value={w.code}>
-              {w.name}
-            </option>
-          ))}
-        </select>
-      </div>
-    </div>
-  </div>
-);
-
-const RegisterStep4 = ({ form, errors, update, resendCountdown, resendOTP }) => (
-  <div className="space-y-5">
-    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 text-sm text-blue-800">
-      <p className="font-medium mb-1">📧 Kiểm tra email của bạn</p>
-      <p className="text-xs">Chúng tôi đã gửi mã xác nhận 6 số đến email bạn đăng ký. Vui lòng nhập mã để hoàn tất.</p>
-    </div>
 
     <TextField
       fullWidth
       size="small"
-      id="reg-otp"
-      label="Mã OTP (6 số)"
-      value={form.otp}
-      onChange={(e) => update("otp", e.target.value.replace(/\D/g, "").slice(0, 6))}
-      error={!!errors.otp}
-      helperText={errors.otp}
-      placeholder="123456"
-      inputProps={{ maxLength: 6 }}
+      id="reg-address"
+      label="Địa chỉ (tùy chọn)"
+      value={form.address}
+      onChange={(e) => update("address", e.target.value)}
+      error={!!errors.address}
+      helperText={errors.address}
+      placeholder="123 Đường ABC, Quận 1, TP.HCM"
+      multiline
+      rows={2}
       sx={{
         "& .MuiInputBase-root": { fontSize: "0.9rem", marginTop: "4px" },
         "& .MuiInputLabel-root": { fontSize: "0.9rem" },
       }}
       InputLabelProps={{ shrink: true }}
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <FiMapPin className="text-neutral-500 text-sm self-start mt-2" />
+          </InputAdornment>
+        ),
+      }}
     />
-
-    <div className="text-center">
-      {resendCountdown > 0 ? (
-        <p className="text-xs text-neutral-500">Gửi lại sau {resendCountdown}s</p>
-      ) : (
-        <button onClick={resendOTP} className="text-xs text-forest-600 hover:text-forest-700 hover:underline font-medium">
-          Gửi lại mã OTP
-        </button>
-      )}
-    </div>
   </div>
 );
 
@@ -553,10 +521,94 @@ const ForgotPasswordStep2 = ({ form, errors, update, showPw, setShowPw, resendCo
   </div>
 );
 
+// New Password Challenge Step (for admin-created users)
+const NewPasswordChallengeStep = ({ form, errors, update, showPw, setShowPw, showPw2, setShowPw2 }) => (
+  <div className="space-y-5">
+    <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 text-sm text-amber-800">
+      <p className="font-medium mb-1">🔐 Đặt mật khẩu mới</p>
+      <p className="text-xs">Đây là lần đăng nhập đầu tiên. Vui lòng đặt mật khẩu mới để hoàn tất kích hoạt tài khoản.</p>
+    </div>
+
+    <TextField
+      fullWidth
+      size="small"
+      id="new-password"
+      label="Mật khẩu mới"
+      type={showPw ? "text" : "password"}
+      value={form.newPassword}
+      onChange={(e) => update("newPassword", e.target.value)}
+      error={!!errors.newPassword}
+      helperText={errors.newPassword}
+      placeholder="••••••••"
+      autoComplete="new-password"
+      sx={{
+        "& .MuiInputBase-root": { fontSize: "0.9rem", marginTop: "4px" },
+        "& .MuiInputLabel-root": { fontSize: "0.9rem" },
+      }}
+      InputLabelProps={{ shrink: true }}
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <FiLock className="text-neutral-500 text-sm" />
+          </InputAdornment>
+        ),
+        endAdornment: (
+          <InputAdornment position="end">
+            <IconButton onClick={() => setShowPw((s) => !s)} edge="end" size="small">
+              {showPw ? <FiEyeOff className="text-sm" /> : <FiEye className="text-sm" />}
+            </IconButton>
+          </InputAdornment>
+        ),
+      }}
+    />
+
+    <TextField
+      fullWidth
+      size="small"
+      id="new-password-confirm"
+      label="Xác nhận mật khẩu"
+      type={showPw2 ? "text" : "password"}
+      value={form.newPasswordConfirm}
+      onChange={(e) => update("newPasswordConfirm", e.target.value)}
+      error={!!errors.newPasswordConfirm}
+      helperText={errors.newPasswordConfirm}
+      placeholder="••••••••"
+      autoComplete="new-password"
+      sx={{
+        "& .MuiInputBase-root": { fontSize: "0.9rem", marginTop: "4px" },
+        "& .MuiInputLabel-root": { fontSize: "0.9rem" },
+      }}
+      InputLabelProps={{ shrink: true }}
+      InputProps={{
+        startAdornment: (
+          <InputAdornment position="start">
+            <FiLock className="text-neutral-500 text-sm" />
+          </InputAdornment>
+        ),
+        endAdornment: (
+          <InputAdornment position="end">
+            <IconButton onClick={() => setShowPw2((s) => !s)} edge="end" size="small">
+              {showPw2 ? <FiEyeOff className="text-sm" /> : <FiEye className="text-sm" />}
+            </IconButton>
+          </InputAdornment>
+        ),
+      }}
+    />
+
+    <div className="bg-neutral-50 border border-neutral-200 rounded-lg p-3 text-xs text-neutral-600">
+      <p className="font-medium mb-1">Yêu cầu mật khẩu:</p>
+      <ul className="list-disc list-inside space-y-0.5 ml-1">
+        <li>Ít nhất 6 ký tự</li>
+        <li>Nên có chữ hoa, chữ thường và số</li>
+      </ul>
+    </div>
+  </div>
+);
+
 // ============ MAIN COMPONENT ============
 
 const AuthModal = ({ open, onClose, initialMode = "login" }) => {
-  const { login, register, forgotPassword, confirmForgotPassword } = useAuth();
+  const { login, register, confirmSignUp, resendCode: resendSignupCode, forgotPassword, confirmForgotPassword, completeNewPassword } = useAuth();
   const toast = useToast();
   const [mode, setMode] = useState(initialMode);
   const [step, setStep] = useState(1);
@@ -568,18 +620,21 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
     phone: "",
     dateOfBirth: "",
     gender: "",
+    address: "",
     province: "",
     district: "",
     ward: "",
     otp: "",
     code: "",
     newPassword: "",
+    newPasswordConfirm: "",
   });
   const [errors, setErrors] = useState({});
   const [loading, setLoading] = useState(false);
   const [showPw, setShowPw] = useState(false);
   const [showPw2, setShowPw2] = useState(false);
   const [resendCountdown, setResendCountdown] = useState(0);
+  const [requiresNewPassword, setRequiresNewPassword] = useState(false);
 
   const dialogRef = useRef(null);
   const announceRef = useRef(null);
@@ -596,6 +651,7 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
         phone: "",
         dateOfBirth: "",
         gender: "",
+        address: "",
         province: "",
         district: "",
         ward: "",
@@ -620,7 +676,7 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
   // Screen reader announcement
   useEffect(() => {
     if (mode === "register" && announceRef.current) {
-      announceRef.current.textContent = `Bước ${step} / 4`;
+      announceRef.current.textContent = `Bước ${step} / 3`;
     } else if (mode === "forgot" && announceRef.current) {
       announceRef.current.textContent = `Quên mật khẩu - Bước ${step} / 2`;
     }
@@ -656,39 +712,73 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
         toast.success("Đăng nhập thành công!");
         onClose();
       } catch (err) {
-        toast.error(err.message || "Đăng nhập thất bại");
+        // Check if it's NEW_PASSWORD_REQUIRED challenge
+        if (err.message && err.message.includes('đặt mật khẩu mới')) {
+          setRequiresNewPassword(true);
+          toast.info("Vui lòng đặt mật khẩu mới để hoàn tất đăng nhập");
+        } else {
+          toast.error(err.message || "Đăng nhập thất bại");
+        }
       } finally {
         setLoading(false);
       }
     } else if (mode === "register") {
       if (step === 1) {
+        // Step 1: Email + Password → Cognito
         if (!validate(registerStep1Schema)) return;
-        setStep(2);
-      } else if (step === 2) {
-        if (!validate(registerStep2Schema)) return;
-        setStep(3);
-      } else if (step === 3) {
-        if (!validate(registerStep3Schema)) return;
         setLoading(true);
         try {
-          await register(form);
+          await register({ email: form.email, password: form.password });
           setResendCountdown(60);
-          setStep(4);
+          setStep(2);
           toast.info("Đã gửi OTP đến email của bạn");
         } catch (err) {
           toast.error(err.message || "Đăng ký thất bại");
         } finally {
           setLoading(false);
         }
-      } else if (step === 4) {
-        if (!validate(registerStep4Schema)) return;
+      } else if (step === 2) {
+        // Step 2: OTP confirmation → Auto login
+        if (!validate(registerStep2Schema)) return;
         setLoading(true);
         try {
-          await register({ ...form, confirmOtp: true });
-          toast.success("Đăng ký thành công!");
-          onClose();
+          await confirmSignUp(form.email, form.otp);
+          await login(form.email, form.password);
+          setStep(3);
+          toast.info("Email đã xác nhận! Hãy nhập thông tin của bạn.");
         } catch (err) {
           toast.error(err.message || "Xác thực thất bại");
+        } finally {
+          setLoading(false);
+        }
+      } else if (step === 3) {
+        // Step 3: Create user info → User Service API
+        if (!validate(registerStep3Schema)) return;
+        setLoading(true);
+        try {
+          const { userService } = await import('../../service/user.service');
+
+          // Build address from province/district/ward or use form.address
+          let address = form.address || '';
+          if (form.ward || form.district || form.province) {
+            const provinceName = addressData.provinces.find(p => p.code === form.province)?.name || '';
+            const districtName = addressData.districts.find(d => d.code === form.district)?.name || '';
+            const wardName = addressData.wards.find(w => w.code === form.ward)?.name || '';
+            address = [wardName, districtName, provinceName].filter(Boolean).join(', ');
+          }
+
+          await userService.createUserInfo({
+            fullName: form.fullName,
+            phoneNumber: form.phone || null,
+            dateOfBirth: form.dateOfBirth || null,
+            gender: form.gender || null,
+            address: address || null,
+          });
+
+          toast.success("Đăng ký hoàn tất!");
+          onClose();
+        } catch (err) {
+          toast.error(err.message || "Tạo thông tin thất bại");
         } finally {
           setLoading(false);
         }
@@ -725,11 +815,11 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
 
   const resendOTP = async () => {
     try {
-      await register({ ...form, resend: true });
+      await resendSignupCode(form.email);
       setResendCountdown(60);
       toast.info("Đã gửi lại OTP");
     } catch (err) {
-      toast.error("Gửi lại thất bại");
+      toast.error("Gửi lại thất bại: " + err.message);
     }
   };
 
@@ -740,6 +830,20 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
       toast.info("Đã gửi lại mã xác nhận");
     } catch (err) {
       toast.error("Gửi lại thất bại");
+    }
+  };
+
+  const submitNewPassword = async () => {
+    if (!validate(newPasswordChallengeSchema)) return;
+    setLoading(true);
+    try {
+      await completeNewPassword(form.newPassword);
+      toast.success("Đặt mật khẩu thành công! Đăng nhập hoàn tất.");
+      onClose();
+    } catch (err) {
+      toast.error(err.message || "Đặt mật khẩu thất bại");
+    } finally {
+      setLoading(false);
     }
   };
 
@@ -893,10 +997,8 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                             setShowPw2={setShowPw2}
                           />
                         )}
-                        {step === 2 && <RegisterStep2 form={form} errors={errors} update={update} />}
-                        {step === 3 && <RegisterStep3 form={form} errors={errors} update={update} addressData={addressData} />}
-                        {step === 4 && (
-                          <RegisterStep4
+                        {step === 2 && (
+                          <RegisterStep2
                             form={form}
                             errors={errors}
                             update={update}
@@ -904,6 +1006,7 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                             resendOTP={resendOTP}
                           />
                         )}
+                        {step === 3 && <RegisterStep3 form={form} errors={errors} update={update} />}
                       </div>
                       <div className="space-y-3">
                         <button
@@ -912,12 +1015,12 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                           className="relative w-full inline-flex justify-center items-center gap-2 rounded-xl bg-forest-600 disabled:opacity-60 text-white px-5 py-2.5 text-sm font-semibold shadow-sm hover:bg-forest-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400 overflow-hidden group"
                         >
                           <span className="relative z-10 flex items-center gap-2">
-                            {loading ? "Đang xử lý..." : step < 4 ? "Tiếp Tục" : "Hoàn Tất"}
+                            {loading ? "Đang xử lý..." : step < 3 ? "Tiếp Tục" : "Hoàn Tất"}
                             {!loading && <FiArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />}
                           </span>
                           <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-700 bg-gradient-to-r from-forest-400/0 via-forest-300/25 to-golden-300/10" />
                         </button>
-                        {step > 1 && step <= 4 && (
+                        {step > 1 && step <= 3 && (
                           <button
                             onClick={goBack}
                             className="inline-flex justify-center items-center gap-2 rounded-xl border border-neutral-300 px-5 py-2 text-sm text-neutral-600 hover:bg-neutral-50 transition"
@@ -1027,7 +1130,9 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                 <FiX className="w-5 h-5" />
               </button>
               <h1 className="text-2xl font-bold text-forest-700 mb-3">
-                {mode === "login" ? "Đăng Nhập" : mode === "register" ? "Tạo Tài Khoản" : "Quên Mật Khẩu"}
+                {requiresNewPassword
+                  ? "Đặt Mật Khẩu Mới"
+                  : mode === "login" ? "Đăng Nhập" : mode === "register" ? "Tạo Tài Khoản" : "Quên Mật Khẩu"}
               </h1>
               {(mode === "register" || mode === "forgot") && (
                 <p className="text-xs uppercase tracking-widest font-medium text-neutral-500 mb-5">
@@ -1035,7 +1140,17 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                 </p>
               )}
               <div className="flex-1 overflow-y-auto space-y-6 pr-2">
-                {mode === "login" && (
+                {requiresNewPassword ? (
+                  <NewPasswordChallengeStep
+                    form={form}
+                    errors={errors}
+                    update={update}
+                    showPw={showPw}
+                    setShowPw={setShowPw}
+                    showPw2={showPw2}
+                    setShowPw2={setShowPw2}
+                  />
+                ) : mode === "login" ? (
                   <LoginStep
                     form={form}
                     errors={errors}
@@ -1044,7 +1159,7 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                     setShowPw={setShowPw}
                     onForgotPassword={handleForgotPassword}
                   />
-                )}
+                ) : null}
                 {mode === "register" && step === 1 && (
                   <RegisterStep1
                     form={form}
@@ -1056,13 +1171,10 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                     setShowPw2={setShowPw2}
                   />
                 )}
-                {mode === "register" && step === 2 && <RegisterStep2 form={form} errors={errors} update={update} />}
-                {mode === "register" && step === 3 && (
-                  <RegisterStep3 form={form} errors={errors} update={update} addressData={addressData} />
+                {mode === "register" && step === 2 && (
+                  <RegisterStep2 form={form} errors={errors} update={update} resendCountdown={resendCountdown} resendOTP={resendOTP} />
                 )}
-                {mode === "register" && step === 4 && (
-                  <RegisterStep4 form={form} errors={errors} update={update} resendCountdown={resendCountdown} resendOTP={resendOTP} />
-                )}
+                {mode === "register" && step === 3 && <RegisterStep3 form={form} errors={errors} update={update} />}
                 {mode === "forgot" && step === 1 && <ForgotPasswordStep1 form={form} errors={errors} update={update} />}
                 {mode === "forgot" && step === 2 && (
                   <ForgotPasswordStep2
@@ -1078,17 +1190,19 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
               </div>
               <div className="mt-6 space-y-3">
                 <button
-                  onClick={submit}
+                  onClick={requiresNewPassword ? submitNewPassword : submit}
                   disabled={loading}
                   className="relative w-full inline-flex justify-center items-center gap-2 rounded-xl bg-forest-600 disabled:opacity-60 text-white px-5 py-3 font-semibold shadow-sm hover:bg-forest-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-forest-400 overflow-hidden group"
                 >
                   <span className="relative z-10 flex items-center gap-2">
                     {loading
                       ? "Đang xử lý..."
-                      : mode === "login"
+                      : requiresNewPassword
+                        ? "Xác Nhận"
+                        : mode === "login"
                         ? "Đăng Nhập"
                         : mode === "register"
-                          ? step < 4
+                          ? step < 3
                             ? "Tiếp Tục"
                             : "Hoàn Tất"
                           : step === 1
@@ -1098,7 +1212,7 @@ const AuthModal = ({ open, onClose, initialMode = "login" }) => {
                   </span>
                   <span className="absolute inset-0 -translate-x-full group-hover:translate-x-0 transition-transform duration-700 bg-gradient-to-r from-forest-400/0 via-forest-300/25 to-golden-300/10" />
                 </button>
-                {((mode === "register" && step > 1 && step <= 4) || (mode === "forgot" && step > 1)) && (
+                {((mode === "register" && step > 1 && step <= 3) || (mode === "forgot" && step > 1)) && (
                   <button
                     onClick={goBack}
                     className="inline-flex justify-center items-center gap-2 rounded-xl border border-neutral-300 px-5 py-3 text-neutral-600 hover:bg-neutral-50 transition"
