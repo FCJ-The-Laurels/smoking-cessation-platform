@@ -1,9 +1,8 @@
-import React, { createContext, useCallback, useContext, useRef, useState, useMemo } from 'react';
+import React, { useCallback, useRef, useState, useMemo } from 'react';
 import PropTypes from 'prop-types';
 import { AnimatePresence, motion } from 'framer-motion';
 import { FiCheckCircle, FiAlertTriangle, FiInfo, FiX, FiXCircle } from 'react-icons/fi';
-
-const ToastContext = createContext(null);
+import { ToastContext } from './ToastContext.js';
 
 const ICONS = {
   success: <FiCheckCircle className="text-success" />,
@@ -113,12 +112,6 @@ ToastProvider.propTypes = {
   children: PropTypes.node,
   max: PropTypes.number,
   duration: PropTypes.number,
-};
-
-export const useToastContext = () => {
-  const ctx = useContext(ToastContext);
-  if (!ctx) throw new Error('useToastContext must be used inside <ToastProvider>');
-  return ctx;
 };
 
 export default ToastProvider;

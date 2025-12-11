@@ -1,5 +1,6 @@
 import React, { createContext, useContext, useState, useEffect, ReactNode, useMemo } from 'react';
 import authService from '../service/auth-service';
+import { userService } from '../service/user.service.js';
 import logger from '../utils/logger.js';
 import { getUserGroups, getUserRole } from '../utils/permissions';
 
@@ -170,6 +171,15 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
         logger.success('AuthContext', 'User state updated:', result.user.name || result.user.email);
         logger.debug('AuthContext', 'User groups:', groups);
         logger.debug('AuthContext', 'User role:', role);
+
+        // Fetch user info từ backend và cache vào cookie với TTL = refresh token (30 ngày)
+        try {
+          const userInfo = await userService.getUserInfo();
+          authService.saveUserInfoCache(userInfo, 30 * 24);
+          logger.debug('AuthContext', 'Cached user_info into cookie for 30 days');
+        } catch (infoError) {
+          logger.warning('AuthContext', 'Không cache được user_info:', infoError);
+        }
       } else {
         logger.warning('AuthContext', 'No user data in signIn response, fetching manually...');
         console.log('[AuthContext] No user in response, calling checkAuth');
@@ -212,6 +222,11 @@ export const AuthProvider: React.FC<AuthProviderProps> = ({ children }) => {
       await authService.confirmSignUp(email, code);
       // OTP verified successfully
     } catch (error: any) {
+      // Nếu user đã CONFIRMED, coi như thành công để không chặn flow
+      if (error?.code === 'NotAuthorizedException' && /CONFIRMED/i.test(error?.message || '')) {
+        logger.log('AuthContext', 'User already confirmed, continuing flow');
+        return;
+      }
       throw new Error(error.message || 'Xác thực OTP thất bại');
     }
   };

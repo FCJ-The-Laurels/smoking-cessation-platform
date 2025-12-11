@@ -5,9 +5,13 @@
     <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>LeafLungs</title>
-    <script>
-      // Polyfill for amazon-cognito-identity-js
+    <script type="module">
+      import { Buffer } from 'buffer';
+      // Polyfill for amazon-cognito-identity-js and aws sdk
       window.global = window.globalThis;
+      if (!window.Buffer) {
+        window.Buffer = Buffer;
+      }
     </script>
   </head>
   <body>

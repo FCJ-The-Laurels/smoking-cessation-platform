@@ -1,0 +1,448 @@
+-- ==========================================
+-- BLOCK 1 — CONTENT MODULES (DAY 1–10)
+-- ==========================================
+
+-- ===== DAY 1 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D1','TASK','vi',1,'{"quiz":{"question":"Ngày hôm nay bạn cảm thấy mức độ thèm thuốc như thế nào?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D1','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=sEvGwOa-tHE&t=7s"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D1','EDU','vi',1,'{"read":"https://nhathuoclongchau.com.vn/bai-viet/mach-ban-nhung-cach-cai-thuoc-la-hieu-qua-tai-nha-52388.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D1','WARM','vi',1,'{"title":"Bạn đang bắt đầu một hành trình mới — hãy kiên định từng bước!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 2 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D2','TASK','vi',1,'{"quiz":{"question":"Bạn đã hút bao nhiêu điếu thuốc trong 24 giờ qua?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D2','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=wCzrukxBdFQ"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D2','EDU','vi',1,'{"read":"https://trungtamthuoc.com/bai-viet/lam-the-nao-de-cai-thuoc-la"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D2','WARM','vi',1,'{"title":"Mỗi ngày bạn cố gắng đều là một bước tiến quan trọng!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 3 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D3','TASK','vi',1,'{"quiz":{"question":"Bạn có cảm thấy căng thẳng hay khó chịu khi giảm thuốc không?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D3','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=dhffXPx1EbM"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D3','EDU','vi',1,'{"read":"https://dochieunguvan.com/doc-hieu-van-ban-tac-hai-cua-thuoc-la-doi-voi-moi-truong-va-suc-khoe"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D3','WARM','vi',1,'{"title":"Cố thêm một chút nữa — bạn đang kiểm soát bản thân rất tốt!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 4 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D4','TASK','vi',1,'{"quiz":{"question":"Điều gì khiến bạn muốn hút thuốc nhất trong ngày hôm nay?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D4','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=bvhyroZwi5E"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D4','EDU','vi',1,'{"read":"https://moha.gov.vn/chuyen-doi-so/tin-tuc/Pages/listbnv.aspx?CateID=611&ItemID=55646"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D4','WARM','vi',1,'{"title":"Bạn đã đi được một đoạn đường — đừng bỏ cuộc nhé!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 5 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D5','TASK','vi',1,'{"quiz":{"question":"Bạn đã thử biện pháp nào để giảm thèm thuốc hôm nay?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D5','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=IqnMtqLCk0Q"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D5','EDU','vi',1,'{"read":"https://www.msdmanuals.com/vi/professional/%C4%91%E1%BB%91i-t%C6%B0%E1%BB%A3ng-%C4%91%E1%BA%B7c-bi%E1%BB%87t/s%E1%BB%AD-d%E1%BB%A5ng-thu%E1%BB%91c-l%C3%A1/cai-thu%E1%BB%91c-l%C3%A1#C%C3%A1c-bi%E1%BB%87n-ph%C3%A1p-can-thi%E1%BB%87p_v8545221_vi"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D5','WARM','vi',1,'{"title":"Hít thở sâu — bạn đang bình tĩnh vượt qua từng cơn thèm thuốc."}','2025-12-10 08:00:00');
+
+-- ===== DAY 6 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D6','TASK','vi',1,'{"quiz":{"question":"Bạn cảm thấy điều gì là khó khăn nhất khi cai thuốc trong hôm nay?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D6','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=1xQa7xz8pyI"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D6','EDU','vi',1,'{"read":"https://www.cdc.gov/tobacco/about/index.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D6','WARM','vi',1,'{"title":"Bạn đang làm rất tốt — tiếp tục duy trì nhịp này nhé!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 7 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D7','TASK','vi',1,'{"quiz":{"question":"Bạn có ghi nhận sự thay đổi tích cực nào về sức khỏe chưa?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D7','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=nZVJGNrldE0"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D7','EDU','vi',1,'{"read":"https://vnexpress.net/luu-y-khi-cai-thuoc-la-4931745.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D7','WARM','vi',1,'{"title":"Bất kỳ tiến bộ nhỏ nào cũng đáng được ghi nhận — bạn đang tiến bộ!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 8 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D8','TASK','vi',1,'{"quiz":{"question":"Hôm nay bạn có từng suýt hút thuốc trở lại không? Tại sao?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D8','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=Z5LKqkhcbsU"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D8','EDU','vi',1,'{"read":"https://hellodoctors.vn/nghien-thuoc-la/cai-nghien-thuoc-la-thanh-cong-giup-cai-thien-suc-khoe-nhu-the-nao.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D8','WARM','vi',1,'{"title":"Sai một chút không sao — quan trọng là bạn tiếp tục đứng dậy!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 9 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D9','TASK','vi',1,'{"quiz":{"question":"Bạn có đang dùng cách nào để giảm căng thẳng thay cho hút thuốc?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D9','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=ArC_YlBGmsg"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D9','EDU','vi',1,'{"read":"https://baovanhoa.vn/doi-song/tieng-noi-cua-y-bac-si-co-suc-nang-trong-viec-cai-thuoc-la-136168.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D9','WARM','vi',1,'{"title":"Nhắc nhở nhẹ: bạn mạnh hơn cơn thèm thuốc nhiều!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 10 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D10','TASK','vi',1,'{"quiz":{"question":"Điều gì khiến bạn tự hào nhất trong 10 ngày vừa qua?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D10','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=tgtBfNWyp-I"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D10','EDU','vi',1,'{"read":"https://benhvienthuduc.vn/2025/06/05/tac-hai-cua-thuoc-la-va-hanh-trinh-bao-ve-suc-khoe-cong-dong/"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D10','WARM','vi',1,'{"title":"10 ngày là một thành tựu lớn — hãy tiếp tục tiến về phía trước!"}','2025-12-10 08:00:00');
+-- ==========================================
+-- BLOCK 2 — CONTENT_MODULES (DAY 11–20)
+-- ==========================================
+
+-- ===== DAY 11 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D11','TASK','vi',1,'{"quiz":{"question":"Ngày hôm nay bạn có gặp tình huống khiến bạn muốn hút thuốc không? Bạn đã xử lý ra sao?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D11','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=ReiBW6kWaxc"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D11','EDU','vi',1,'{"read":"https://nhathuoclongchau.com.vn/bai-viet/mach-ban-nhung-cach-cai-thuoc-la-hieu-qua-tai-nha-52388.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D11','WARM','vi',1,'{"title":"Một ngày mới, một cơ hội mới để chiến thắng chính mình!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 12 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D12','TASK','vi',1,'{"quiz":{"question":"Bạn có cảm nhận được sự khác biệt trong hơi thở sau 12 ngày không thuốc?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D12','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=NyzNaEPnKkk"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D12','EDU','vi',1,'{"read":"https://trungtamthuoc.com/bai-viet/lam-the-nao-de-cai-thuoc-la"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D12','WARM','vi',1,'{"title":"Bạn đã đi được rất xa, tiếp tục duy trì nhé!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 13 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D13','TASK','vi',1,'{"quiz":{"question":"Khi cơn thèm đến bất ngờ, bạn đã làm gì để vượt qua?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D13','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=7buL-hIon8I"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D13','EDU','vi',1,'{"read":"https://dochieunguvan.com/doc-hieu-van-ban-tac-hai-cua-thuoc-la-doi-voi-moi-truong-va-succ-khoe"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D13','WARM','vi',1,'{"title":"Bạn mạnh hơn cơn thèm – hãy tin điều đó!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 14 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D14','TASK','vi',1,'{"quiz":{"question":"Bạn cảm nhận thế nào khi cắt giảm thói quen hút thuốc trong 2 tuần qua?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D14','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=Ji8vGZthCQU"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D14','EDU','vi',1,'{"read":"https://moha.gov.vn/chuyen-doi-so/tin-tuc/Pages/listbnv.aspx?CateID=611&ItemID=55646"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D14','WARM','vi',1,'{"title":"Tối nay hãy tự thưởng cho bản thân vì đã cố gắng thật nhiều!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 15 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D15','TASK','vi',1,'{"quiz":{"question":"Bạn đã tìm ra hoạt động nào giúp bản thân quên đi việc hút thuốc chưa?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D15','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=sEvGwOa-tHE&t=7s"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D15','EDU','vi',1,'{"read":"https://www.msdmanuals.com/.../cai-thuoc-la"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D15','WARM','vi',1,'{"title":"Đi từng bước nhỏ nhưng chắc chắn – bạn đang làm rất tốt!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 16 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D16','TASK','vi',1,'{"quiz":{"question":"Bạn có nhận ra dấu hiệu cải thiện sức khỏe nào đáng chú ý không?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D16','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=wCzrukxBdFQ"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D16','EDU','vi',1,'{"read":"https://www.cdc.gov/tobacco/about/index.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D16','WARM','vi',1,'{"title":"Kiên định là sức mạnh lớn nhất bạn đang sở hữu!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 17 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D17','TASK','vi',1,'{"quiz":{"question":"Điều gì khiến bạn cảm thấy tự hào nhất trong hành trình cai thuốc?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D17','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=dhffXPx1EbM"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D17','EDU','vi',1,'{"read":"https://vnexpress.net/luu-y-khi-cai-thuoc-la-4931745.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D17','WARM','vi',1,'{"title":"Bạn đang thay đổi tương lai sức khỏe của chính mình!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 18 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D18','TASK','vi',1,'{"quiz":{"question":"Bạn có gặp lại cảm giác thèm thuốc mạnh hôm nay không? Điều gì kích hoạt nó?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D18','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=bvhyroZwi5E"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D18','EDU','vi',1,'{"read":"https://hellodoctors.vn/nghien-thuoc-la/..."}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D18','WARM','vi',1,'{"title":"Những ngày khó khăn sẽ tạo nên bạn của ngày mai!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 19 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D19','TASK','vi',1,'{"quiz":{"question":"Bạn đã thử phương pháp thư giãn nào để giảm cảm giác thèm thuốc?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D19','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=IqnMtqLCk0Q"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D19','EDU','vi',1,'{"read":"https://baovanhoa.vn/.../tieng-noi-cua-y-bac-si..."}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D19','WARM','vi',1,'{"title":"Mỗi ngày không thuốc là một chiến thắng lớn!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 20 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D20','TASK','vi',1,'{"quiz":{"question":"Bạn cảm thấy mức độ kiểm soát bản thân tăng lên như thế nào sau 20 ngày?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D20','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=1xQa7xz8pyI"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D20','EDU','vi',1,'{"read":"https://benhvienthuduc.vn/.../tac-hai-cua-thuoc-la..."}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D20','WARM','vi',1,'{"title":"Bạn đã thay đổi rất nhiều theo hướng tích cực – tiếp tục nhé!"}','2025-12-10 08:00:00');
+-- ==========================================
+-- BLOCK 3 — CONTENT_MODULES (DAY 21–30)
+-- ==========================================
+
+-- ===== DAY 21 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D21','TASK','vi',1,'{"quiz":{"question":"Bạn có để ý nhịp tim và hơi thở của mình ổn định hơn sau 21 ngày cai thuốc?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D21','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=nZVJGNrldE0"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D21','EDU','vi',1,'{"read":"https://nhathuoclongchau.com.vn/bai-viet/mach-ban-nhung-cach-cai-thuoc-la-hieu-qua-tai-nha-52388.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D21','WARM','vi',1,'{"title":"Hãy giữ nhịp độ này – bạn đang làm rất tuyệt vời!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 22 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D22','TASK','vi',1,'{"quiz":{"question":"Bạn có còn gặp những kích thích khiến bạn thèm thuốc không? Hôm nay có tình huống nào như vậy?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D22','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=Z5LKqkhcbsU"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D22','EDU','vi',1,'{"read":"https://trungtamthuoc.com/bai-viet/lam-the-nao-de-cai-thuoc-la"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D22','WARM','vi',1,'{"title":"Bạn đã đi được hơn 3 tuần – cố gắng thêm chút nữa!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 23 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D23','TASK','vi',1,'{"quiz":{"question":"Bạn cảm thấy năng lượng trong ngày thay đổi thế nào từ khi cai thuốc?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D23','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=ArC_YlBGmsg"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D23','EDU','vi',1,'{"read":"https://dochieunguvan.com/doc-hieu-van-ban-tac-hai-cua-thuoc-la-doi-voi-moi-truong-va-succ-khoe"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D23','WARM','vi',1,'{"title":"Hãy tận hưởng nguồn năng lượng mới mà cơ thể bạn đang phục hồi!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 24 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D24','TASK','vi',1,'{"quiz":{"question":"Khi nhìn lại hành trình 24 ngày, điều gì khiến bạn bất ngờ nhất?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D24','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=tgtBfNWyp-I"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D24','EDU','vi',1,'{"read":"https://moha.gov.vn/chuyen-doi-so/tin-tuc/Pages/listbnv.aspx?CateID=611&ItemID=55646"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D24','WARM','vi',1,'{"title":"Hôm nay là một bước tiến nữa – đừng dừng lại!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 25 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D25','TASK','vi',1,'{"quiz":{"question":"Nếu hôm nay bạn gặp người đang muốn cai thuốc, bạn sẽ chia sẻ điều gì với họ?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D25','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=xrD6nzh-TY8"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D25','EDU','vi',1,'{"read":"https://www.msdmanuals.com/.../cai-thuoc-la"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D25','WARM','vi',1,'{"title":"Chia sẻ năng lượng tích cực giúp bạn mạnh mẽ hơn trong hành trình này!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 26 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D26','TASK','vi',1,'{"quiz":{"question":"Bạn có cảm thấy giấc ngủ cải thiện từ khi ngừng hút thuốc?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D26','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=DsWvyGNURew"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D26','EDU','vi',1,'{"read":"https://www.cdc.gov/tobacco/about/index.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D26','WARM','vi',1,'{"title":"Cơ thể bạn đang phục hồi mạnh mẽ – hãy tiếp tục nuôi dưỡng nó!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 27 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D27','TASK','vi',1,'{"quiz":{"question":"Ngày hôm nay bạn có cảm thấy tự tin hơn khi không phụ thuộc thuốc lá?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D27','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=qJwnf8kA-Cg"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D27','EDU','vi',1,'{"read":"https://vnexpress.net/luu-y-khi-cai-thuoc-la-4931745.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D27','WARM','vi',1,'{"title":"Bạn đang trở thành phiên bản tốt hơn mỗi ngày!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 28 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D28','TASK','vi',1,'{"quiz":{"question":"Bạn có kế hoạch gì để duy trì thói quen mới khỏe mạnh sau khi kết thúc 60 ngày?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D28','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=ReiBW6kWaxc"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D28','EDU','vi',1,'{"read":"https://hellodoctors.vn/nghien-thuoc-la/..."}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D28','WARM','vi',1,'{"title":"Giữ vững thói quen tốt – đó là chìa khóa thành công lâu dài!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 29 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D29','TASK','vi',1,'{"quiz":{"question":"Bạn đã tiết kiệm được bao nhiêu tiền nhờ không mua thuốc trong 29 ngày qua?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D29','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=NyzNaEPnKkk"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D29','EDU','vi',1,'{"read":"https://baovanhoa.vn/.../tieng-noi-cua-y-bac-si..."}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D29','WARM','vi',1,'{"title":"Lợi ích tài chính là một phần thưởng tuyệt vời – tiếp tục nhé!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 30 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D30','TASK','vi',1,'{"quiz":{"question":"Bạn mong chờ điều gì nhất khi hoàn thành 30 ngày cai thuốc?"}}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D30','AUDIO','vi',1,'{"watch":"https://www.youtube.com/watch?v=7buL-hIon8I"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D30','EDU','vi',1,'{"read":"https://benhvienthuduc.vn/.../tac-hai-cua-thuoc-la..."}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D30','WARM','vi',1,'{"title":"Ngày cuối của chặng 30 ngày – bạn đã làm điều tuyệt vời cho sức khỏe mình!"}','2025-12-10 08:00:00');
+-- ==========================================
+-- BLOCK 4 — CONTENT_MODULES (DAY 31–40)
+-- ==========================================
+
+-- ========== DAY 31 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D31','task','vi',1,'{"question":"Hôm nay bạn cảm thấy mức độ thoải mái khi không hút thuốc là bao nhiêu? Điều gì khiến bạn tự tin hơn hôm nay?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D31','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=NyzNaEPnKkk"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D31','edu','vi',1,'{"doc":"https://nhathuoclongchau.com.vn/bai-viet/mach-ban-nhung-cach-cai-thuoc-la-hieu-qua-tai-nha-52388.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D31','warm','vi',1,'{"message":"Mỗi ngày bạn vượt qua thuốc lá, cơ thể bạn lại hồi phục thêm một chút. Hãy tự hào về chính mình!"}','2025-12-10 08:00:00');
+
+-- ========== DAY 32 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D32','task','vi',1,'{"question":"Bạn có thấy các cơn thèm thuốc giảm đi so với tuần trước không? Điều gì giúp bạn kiểm soát tốt hơn?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D32','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=7buL-hIon8I"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D32','edu','vi',1,'{"doc":"https://trungtamthuoc.com/bai-viet/lam-the-nao-de-cai-thuoc-la"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D32','warm','vi',1,'{"message":"Mỗi lựa chọn không hút thuốc hôm nay là một chiến thắng nhỏ nhưng rất giá trị."}','2025-12-10 08:00:00');
+
+-- ========== DAY 33 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D33','task','vi',1,'{"question":"Hôm nay điều gì khiến bạn cảm thấy mạnh mẽ hơn trong hành trình bỏ thuốc?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D33','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=Ji8vGZthCQU"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D33','edu','vi',1,'{"doc":"https://dochieunguvan.com/doc-hieu-van-ban-tac-hai-cua-thuoc-la-doi-voi-moi-truong-va-suc-khoe"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D33','warm','vi',1,'{"message":"Bạn đã tiến xa hơn bạn nghĩ. Mỗi ngày không thuốc là một bước gần hơn đến sức khỏe tốt nhất."}','2025-12-10 08:00:00');
+
+-- ========== DAY 34 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D34','task','vi',1,'{"question":"Những cơn thèm thuốc hôm nay xuất hiện khi nào? Bạn xử lý chúng ra sao?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D34','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=uK7GdypS1mQ"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D34','edu','vi',1,'{"doc":"https://moha.gov.vn/chuyen-doi-so/tin-tuc/Pages/listbnv.aspx?CateID=611&ItemID=55646"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D34','warm','vi',1,'{"message":"Bạn đã vượt qua rất nhiều thử thách. Sự kiên trì của bạn thật đáng khâm phục!"}','2025-12-10 08:00:00');
+
+-- ========== DAY 35 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D35','task','vi',1,'{"question":"Hôm nay bạn có cảm nhận rõ hơn về hơi thở, vị giác hay năng lượng không?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D35','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=ReiBW6kWaxc"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D35','edu','vi',1,'{"doc":"https://www.msdmanuals.com/vi/professional/đối-tượng-đặc-biệt/sử-dụng-thuốc-lá/cai-thuốc-lá"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D35','warm','vi',1,'{"message":"Mỗi ngày không thuốc, bạn đang tăng tuổi thọ và cải thiện sức khỏe dài hạn!"}','2025-12-10 08:00:00');
+
+-- ========== DAY 36 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D36','task','vi',1,'{"question":"Điều gì làm bạn tự hào nhất trong hành trình bỏ thuốc đến hiện tại?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D36','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=qJwnf8kA-Cg"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D36','edu','vi',1,'{"doc":"https://www.cdc.gov/tobacco/about/index.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D36','warm','vi',1,'{"message":"Bạn đang trở thành phiên bản tốt hơn của chính mình mỗi ngày."}','2025-12-10 08:00:00');
+
+-- ========== DAY 37 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D37','task','vi',1,'{"question":"Bạn có nhận thấy mình kiểm soát cảm xúc tốt hơn so với trước đây không?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D37','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=bvhyroZwi5E"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D37','edu','vi',1,'{"doc":"https://vnexpress.net/luu-y-khi-cai-thuoc-la-4931745.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D37','warm','vi',1,'{"message":"Mỗi ngày tỉnh táo, mạnh mẽ và kiểm soát được bản thân là một chiến thắng lớn."}','2025-12-10 08:00:00');
+
+-- ========== DAY 38 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D38','task','vi',1,'{"question":"Bạn có còn gặp tình huống nào khiến bạn muốn hút thuốc? Bạn xử lý thế nào?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D38','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=sEvGwOa-tHE"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D38','edu','vi',1,'{"doc":"https://hellodoctors.vn/nghien-thuoc-la/cai-nghien-thuoc-la-thanh-cong-giup-cai-thien-suc-khoe-nhu-the-nao.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D38','warm','vi',1,'{"message":"Bạn đã đi rất xa — đừng để bất kỳ cơn thèm nhất thời nào đánh bại bạn!"}','2025-12-10 08:00:00');
+
+-- ========== DAY 39 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D39','task','vi',1,'{"question":"Điều gì bạn muốn thay đổi để hành trình bỏ thuốc êm hơn trong thời gian tới?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D39','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=IqnMtqLCk0Q"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D39','edu','vi',1,'{"doc":"https://baovanhoa.vn/doi-song/tieng-noi-cua-y-bac-si-co-suc-nang-trong-viec-cai-thuoc-la-136168.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D39','warm','vi',1,'{"message":"Sự thay đổi lớn nào cũng bắt đầu bằng những nỗ lực nhỏ mỗi ngày — bạn đang làm đúng!"}','2025-12-10 08:00:00');
+
+-- ========== DAY 40 ==========
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D40','task','vi',1,'{"question":"Sau 40 ngày, điều bạn cảm thấy rõ nhất trong cơ thể và tinh thần là gì?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D40','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=xrD6nzh-TY8"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D40','edu','vi',1,'{"doc":"https://benhvienthuduc.vn/2025/06/05/tac-hai-cua-thuoc-la-va-hanh-trinh-bao-ve-suc-khoe-cong-dong/"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D40','warm','vi',1,'{"message":"Ngày 40 là một mốc đáng nhớ — bạn xứng đáng được tự hào về bản thân!"}','2025-12-10 08:00:00');
+-- ==========================================
+-- BLOCK 5 — CONTENT_MODULES (DAY 41–50)
+-- ==========================================
+
+-- ===== DAY 41 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D41','task','vi',1,'{"question":"40 ngày đã qua, điều gì khiến bạn cảm thấy tự hào nhất trong hành trình bỏ thuốc?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D41','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=DsWvyGNURew"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D41','edu','vi',1,'{"doc":"https://nhathuoclongchau.com.vn/bai-viet/mach-ban-nhung-cach-cai-thuoc-la-hieu-qua-tai-nha-52388.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D41','warm','vi',1,'{"message":"Bạn đã vượt qua hơn một nửa hành trình. Sức mạnh của bạn thật sự đáng ngưỡng mộ!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 42 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D42','task','vi',1,'{"question":"Bạn có nhận thấy sự thay đổi trong giấc ngủ hoặc khả năng tập trung gần đây không?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D42','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=qJwnf8kA-Cg"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D42','edu','vi',1,'{"doc":"https://trungtamthuoc.com/bai-viet/lam-the-nao-de-cai-thuoc-la"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D42','warm','vi',1,'{"message":"Bạn đang tiến bộ mỗi ngày — hãy tiếp tục duy trì sự bền bỉ này!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 43 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D43','task','vi',1,'{"question":"Hôm nay bạn có gặp tình huống nào khiến bạn muốn hút thuốc? Bạn đã xử lý như thế nào?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D43','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=sEvGwOa-tHE"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D43','edu','vi',1,'{"doc":"https://dochieunguvan.com/doc-hieu-van-ban-tac-hai-cua-thuoc-la-doi-voi-moi-truong-va-suc-khoe"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D43','warm','vi',1,'{"message":"Dù khó khăn, bạn vẫn lựa chọn không hút thuốc — đó là sức mạnh thật sự."}','2025-12-10 08:00:00');
+
+-- ===== DAY 44 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D44','task','vi',1,'{"question":"Những lúc stress gần đây, bạn đã vượt qua mà không cần thuốc lá như thế nào?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D44','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=wCzrukxBdFQ"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D44','edu','vi',1,'{"doc":"https://moha.gov.vn/chuyen-doi-so/tin-tuc/Pages/listbnv.aspx?CateID=611&ItemID=55646"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D44','warm','vi',1,'{"message":"Sự bình tĩnh và chủ động của bạn đang giúp bạn chiến thắng từng ngày."}','2025-12-10 08:00:00');
+
+-- ===== DAY 45 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D45','task','vi',1,'{"question":"Bạn cảm thấy việc bỏ thuốc đã ảnh hưởng tích cực như thế nào lên tâm trạng của bạn?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D45','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=dhffXPx1EbM"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D45','edu','vi',1,'{"doc":"https://www.msdmanuals.com/vi/professional/đối-tượng-đặc-biệt/sử-dụng-thuốc-lá/cai-thuốc-lá"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D45','warm','vi',1,'{"message":"Cảm xúc tích cực hôm nay là kết quả của nỗ lực bạn đã bỏ ra suốt 45 ngày qua!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 46 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D46','task','vi',1,'{"question":"Bạn có nhận thấy hơi thở, da hoặc thể lực của bạn cải thiện hơn không?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D46','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=ArC_YlBGmsg"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D46','edu','vi',1,'{"doc":"https://www.cdc.gov/tobacco/about/index.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D46','warm','vi',1,'{"message":"Cơ thể bạn đang hồi phục theo từng ngày — và đó là nhờ lựa chọn đúng đắn của bạn."}','2025-12-10 08:00:00');
+
+-- ===== DAY 47 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D47','task','vi',1,'{"question":"Bạn có còn gặp những cơn thèm thuốc bất ngờ không? Điều gì giúp bạn vượt qua chúng?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D47','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=NyzNaEPnKkk"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D47','edu','vi',1,'{"doc":"https://vnexpress.net/luu-y-khi-cai-thuoc-la-4931745.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D47','warm','vi',1,'{"message":"Dù cơn thèm có đến, bạn vẫn kiểm soát được bản thân — đó là sự trưởng thành thật sự."}','2025-12-10 08:00:00');
+
+-- ===== DAY 48 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D48','task','vi',1,'{"question":"Hôm nay bạn thấy mình mạnh mẽ nhất ở điểm nào khi không hút thuốc?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D48','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=7buL-hIon8I"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D48','edu','vi',1,'{"doc":"https://hellodoctors.vn/nghien-thuoc-la/cai-nghien-thuoc-la-thanh-cong-giup-cai-thien-suc-khoe-nhu-the-nao.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D48','warm','vi',1,'{"message":"Bạn đã xây dựng được sức mạnh ý chí mà rất nhiều người mong muốn có!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 49 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D49','task','vi',1,'{"question":"Sau gần 50 ngày, điều gì bạn học được nhiều nhất về chính mình?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D49','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=Ji8vGZthCQU"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D49','edu','vi',1,'{"doc":"https://baovanhoa.vn/doi-song/tieng-noi-cua-y-bac-si-co-suc-nang-trong-viec-cai-thuoc-la-136168.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D49','warm','vi',1,'{"message":"Bạn đã chứng minh rằng mình có thể thay đổi — và đang làm rất tốt!"}','2025-12-10 08:00:00');
+
+-- ===== DAY 50 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D50','task','vi',1,'{"question":"Bạn có mục tiêu gì cho 10 ngày tiếp theo trong hành trình 60 ngày?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D50','audio','vi',1,'{"url":"https://www.youtube.com/watch?v=uK7GdypS1mQ"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D50','edu','vi',1,'{"doc":"https://benhvienthuduc.vn/2025/06/05/tac-hai-cua-thuoc-la-va-hanh-trinh-bao-ve-suc-khoe-cong-dong/"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D50','warm','vi',1,'{"message":"Chặng cuối đang đến gần — hãy tiếp tục kiên trì, bạn đang làm rất tốt!"}','2025-12-10 08:00:00');
+-- ==========================================
+-- BLOCK 6 — CONTENT_MODULES (DAY 51–60)
+-- ==========================================
+
+-- ===== DAY 51 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D51','TASK','vi',1,'{"question":"Hôm nay điều gì khiến bạn cảm thấy tự tin nhất trong hành trình không hút thuốc?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D51','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=sEvGwOa-tHE&t=7s"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D51','EDU','vi',1,'{"url":"https://nhathuoclongchau.com.vn/bai-viet/mach-ban-nhung-cach-cai-thuoc-la-hieu-qua-tai-nha-52388.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D51','WARM','vi',1,'{"message":"Bạn đã thay đổi rất nhiều từ ngày đầu tiên — hãy tự hào về chính mình!"}','2025-12-10 08:00:00');
+
+
+-- ===== DAY 52 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D52','TASK','vi',1,'{"question":"Bạn đánh giá mức độ kiểm soát cơn thèm thuốc của mình hôm nay như thế nào?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D52','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=wCzrukxBdFQ"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D52','EDU','vi',1,'{"url":"https://trungtamthuoc.com/bai-viet/lam-the-nao-de-cai-thuoc-la"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D52','WARM','vi',1,'{"message":"Nỗ lực từng ngày của bạn đang tạo ra sự thay đổi lớn lao cho tương lai."}','2025-12-10 08:00:00');
+
+
+-- ===== DAY 53 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D53','TASK','vi',1,'{"question":"Điều tích cực nào bạn cảm nhận rõ nhất trên cơ thể vào hôm nay?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D53','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=dhffXPx1EbM"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D53','EDU','vi',1,'{"url":"https://dochieunguvan.com/doc-hieu-van-ban-tac-hai-cua-thuoc-la-doi-voi-moi-truong-va-suc-khoe"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D53','WARM','vi',1,'{"message":"Hãy nhớ: từng ngày bạn không hút thuốc là một món quà cho chính bạn!"}','2025-12-10 08:00:00');
+
+
+-- ===== DAY 54 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D54','TASK','vi',1,'{"question":"Hôm nay bạn đã làm gì để phân tán sự chú ý khi thèm thuốc?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D54','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=bvhyroZwi5E"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D54','EDU','vi',1,'{"url":"https://moha.gov.vn/chuyen-doi-so/tin-tuc/Pages/listbnv.aspx?CateID=611&ItemID=55646"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D54','WARM','vi',1,'{"message":"Bạn đang chứng minh rằng sự kiên trì có thể vượt qua mọi thử thách."}','2025-12-10 08:00:00');
+
+
+-- ===== DAY 55 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D55','TASK','vi',1,'{"question":"Bạn nhận thấy điều gì cải thiện rõ nhất về sức khỏe trong tuần này?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D55','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=IqnMtqLCk0Q"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D55','EDU','vi',1,'{"url":"https://www.msdmanuals.com/vi/professional/đối-tượng-đặc-biệt/sử-dụng-thuốc-lá/cai-thuốc-lá#Các-biện-pháp-can-thiệp_v8545221_vi"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D55','WARM','vi',1,'{"message":"Sức khỏe của bạn đang phục hồi từng ngày — hãy tiếp tục nuôi dưỡng thói quen tốt này!"}','2025-12-10 08:00:00');
+
+
+-- ===== DAY 56 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D56','TASK','vi',1,'{"question":"Bạn đã xử lý những khoảnh khắc khó khăn hôm nay như thế nào?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D56','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=7buL-hIon8I"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D56','EDU','vi',1,'{"url":"https://www.cdc.gov/tobacco/about/index.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D56','WARM','vi',1,'{"message":"Mỗi lần vượt qua cơn thèm thuốc là một chiến thắng tuyệt vời của bạn."}','2025-12-10 08:00:00');
+
+
+-- ===== DAY 57 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D57','TASK','vi',1,'{"question":"Bạn cảm thấy tự hào nhất về điều gì trong hành trình bỏ thuốc của mình?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D57','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=Ji8vGZthCQU"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D57','EDU','vi',1,'{"url":"https://vnexpress.net/luu-y-khi-cai-thuoc-la-4931745.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D57','WARM','vi',1,'{"message":"Sự thay đổi của bạn đang truyền cảm hứng cho chính bạn và những người xung quanh."}','2025-12-10 08:00:00');
+
+
+-- ===== DAY 58 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D58','TASK','vi',1,'{"question":"Nếu hôm nay có điều khiến bạn muốn hút thuốc, đó là điều gì?"}','2025-12-10 08:00:00'),
+(gen_random_random_uuid(),'AUDIO_D58','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=xrD6nzh-TY8"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D58','EDU','vi',1,'{"url":"https://hellodoctors.vn/nghien-thuoc-la/cai-nghien-thuoc-la-thanh-cong-giup-cai-thien-suc-khoe-nhu-the-nao.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D58','WARM','vi',1,'{"message":"Không có thử thách nào quá lớn với ý chí mạnh mẽ như của bạn."}','2025-12-10 08:00:00');
+
+
+-- ===== DAY 59 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D59','TASK','vi',1,'{"question":"Bạn dành lời nhắn gì cho chính mình để tiếp tục 1 ngày nữa không thuốc?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D59','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=DsWvyGNURew"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D59','EDU','vi',1,'{"url":"https://baovanhoa.vn/doi-song/tieng-noi-cua-y-bac-si-co-suc-nang-trong-viec-cai-thuoc-la-136168.html"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D59','WARM','vi',1,'{"message":"Bạn đã đi gần đến đích — mỗi ngày không hút thuốc đều đáng trân trọng."}','2025-12-10 08:00:00');
+
+
+-- ===== DAY 60 =====
+INSERT INTO program.content_modules VALUES
+(gen_random_uuid(),'TASK_D60','TASK','vi',1,'{"question":"Bạn tổng kết thành quả lớn nhất trong 60 ngày không hút thuốc là gì?"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'AUDIO_D60','AUDIO','vi',1,'{"url":"https://www.youtube.com/watch?v=qJwnf8kA-Cg"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'EDU_D60','EDU','vi',1,'{"url":"https://benhvienthuduc.vn/2025/06/05/tac-hai-cua-thuoc-la-va-hanh-trinh-bao-ve-suc-khoe-cong-dong/"}','2025-12-10 08:00:00'),
+(gen_random_uuid(),'WARM_D60','WARM','vi',1,'{"message":"60 ngày là một hành trình phi thường — bạn xứng đáng nhận sự tự hào lớn nhất!"}','2025-12-10 08:00:00');
+

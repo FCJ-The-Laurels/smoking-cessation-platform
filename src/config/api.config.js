@@ -5,8 +5,8 @@
 
 // Base URLs
 export const API_BASE_URLS = {
-  // Backend API (chưa có - sẽ deploy sau)
-  backend: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000/api',
+  // Backend API - API Gateway endpoint (no trailing /api - endpoints already have /api prefix)
+  backend: import.meta.env.VITE_API_BASE_URL || 'http://localhost:3000',
 
   // AWS Cognito
   cognito: `https://cognito-idp.${import.meta.env.VITE_COGNITO_REGION || 'ap-southeast-1'}.amazonaws.com/`,
@@ -85,6 +85,8 @@ export const BACKEND_API = {
     createInfo: `${API_BASE_URLS.backend}/api/user-info`, // POST create with data
     createEmptyInfo: `${API_BASE_URLS.backend}/api/user-info/empty`, // POST create empty
     getInfoById: (id) => `${API_BASE_URLS.backend}/api/user-info/${id}`, // GET by record ID
+    // Backend không có /user/{id}, dùng by-user-id
+    getInfoByUserId: (userId) => `${API_BASE_URLS.backend}/api/user-info/by-user-id`, // GET by Cognito userId (from token)
     updateInfo: (id) => `${API_BASE_URLS.backend}/api/user-info/${id}`, // PUT full update by record ID
     patchInfo: (id) => `${API_BASE_URLS.backend}/api/user-info/${id}`, // PATCH partial update by record ID
     patchInfoByUserId: `${API_BASE_URLS.backend}/api/user-info`, // PATCH partial update by user ID (from X-User-Id header)
@@ -277,6 +279,131 @@ export const BACKEND_API = {
     users: {
       list: (baseUrl) => `${baseUrl || import.meta.env.VITE_ADMIN_API_URL || 'https://v7agf76rrh.execute-api.ap-southeast-1.amazonaws.com/prod'}/admin/users`,
     },
+  },
+
+  // ========================================
+  // PROGRAM API (NEW - Smoking Cessation Program)
+  // ========================================
+  program: {
+    // Flow 1: Onboarding
+    onboarding: {
+      baselineQuiz: `${API_BASE_URLS.backend}/api/onboarding/baseline/quiz`,
+      submitBaseline: `${API_BASE_URLS.backend}/api/onboarding/baseline`,
+      planTemplates: `${API_BASE_URLS.backend}/api/plan-templates`,
+      planTemplate: (id) => `${API_BASE_URLS.backend}/api/plan-templates/${id}`,
+    },
+
+    // Flow 2: Enrollment
+    enrollment: {
+      createProgram: `${API_BASE_URLS.backend}/v1/programs`,
+      activeProgram: `${API_BASE_URLS.backend}/v1/programs/active`,
+      history: `${API_BASE_URLS.backend}/v1/programs`, // Get all programs (history)
+    },
+
+    // Flow 3: Dashboard & Home Screen ⭐ MOST IMPORTANT
+    dashboard: {
+      me: `${API_BASE_URLS.backend}/api/me`,
+      badges: `${API_BASE_URLS.backend}/api/me/badges`,
+      allBadges: `${API_BASE_URLS.backend}/api/me/badges/all`,
+    },
+
+    // Flow 3.2: Progress Detail
+    progress: {
+      detail: (programId) => `${API_BASE_URLS.backend}/api/programs/${programId}/progress`,
+    },
+
+    // Flow 4: Daily Tasks
+    dailyTasks: {
+      today: (programId) => `${API_BASE_URLS.backend}/api/programs/${programId}/steps/today`,
+      contentModule: (code) => `${API_BASE_URLS.backend}/api/modules/by-code/${code}`,
+      updateStatus: (programId, stepId) => `${API_BASE_URLS.backend}/api/programs/${programId}/steps/${stepId}/status`,
+      skip: (programId, stepId) => `${API_BASE_URLS.backend}/api/programs/${programId}/steps/${stepId}/skip`,
+    },
+
+    // Flow 5: Quiz Engine
+    quiz: {
+      list: `${API_BASE_URLS.backend}/v1/me/quizzes`,
+      open: (templateId) => `${API_BASE_URLS.backend}/v1/me/quizzes/${templateId}/open`,
+      saveAnswer: (attemptId) => `${API_BASE_URLS.backend}/v1/me/quizzes/${attemptId}/answer`,
+      submit: (attemptId) => `${API_BASE_URLS.backend}/v1/me/quizzes/${attemptId}/submit`,
+    },
+
+    // Flow 6: Smoke Events & Streak
+    smokeEvents: {
+      report: (programId) => `${API_BASE_URLS.backend}/api/programs/${programId}/smoke-events`,
+      history: (programId) => `${API_BASE_URLS.backend}/api/programs/${programId}/smoke-events/history`,
+      stats: (programId, period) => `${API_BASE_URLS.backend}/api/programs/${programId}/smoke-events/stats?period=${period}`,
+      streak: (programId) => `${API_BASE_URLS.backend}/api/programs/${programId}/streak`,
+    },
+
+    // Flow 7: Program Management
+    management: {
+      pause: (id) => `${API_BASE_URLS.backend}/api/programs/${id}/pause`,
+      resume: (id) => `${API_BASE_URLS.backend}/api/programs/${id}/resume`,
+      end: (id) => `${API_BASE_URLS.backend}/api/programs/${id}/end`,
+      trialStatus: (id) => `${API_BASE_URLS.backend}/api/programs/${id}/trial-status`,
+    },
+
+    // Subscription & Upgrade
+    subscription: {
+      upgrade: `${API_BASE_URLS.backend}/api/subscriptions/upgrade`,
+      getStatus: `${API_BASE_URLS.backend}/api/subscriptions/me`, // Get subscription status
+    },
+  },
+
+  // Coach & Chat Service endpoints (Flow 8: Chat System)
+  coach: {
+    // Customer: get available coaches (Lambda CustomerListCoachesFunction)
+    available: `${API_BASE_URLS.backend}/customer/coaches`,
+
+    // Get all coaches (admin only)
+    list: `${API_BASE_URLS.backend}/admin/coaches`,
+
+    // Admin add coach
+    add: `${API_BASE_URLS.backend}/admin/coaches/add`,
+
+    // Get coach details
+    get: (coachId) => `${API_BASE_URLS.backend}/admin/coaches/${coachId}`,
+  },
+
+  // Chat Room endpoints
+  chat: {
+    // Create chat room (auto when selecting coach)
+    createRoom: `${API_BASE_URLS.backend}/api/v1/chat-rooms`,
+
+    // Get user's chat rooms
+    myRooms: `${API_BASE_URLS.backend}/api/v1/chat-rooms/me`,
+
+    // Get specific chat room
+    getRoom: (roomId) => `${API_BASE_URLS.backend}/api/v1/chat-rooms/${roomId}`,
+
+    // Get messages in a room
+    getMessages: (roomId) => `${API_BASE_URLS.backend}/api/v1/chat-rooms/${roomId}/messages`,
+
+    // Send message (WebSocket endpoint)
+    sendMessage: (roomId) => `/chat.sendMessage/${roomId}`,
+
+    // Subscribe to room messages (WebSocket topic)
+    subscribeTopic: (roomId) => `/topic/room/${roomId}`,
+
+    // File upload for chat
+    uploadFile: `${API_BASE_URLS.backend}/api/v1/chat/upload`,
+  },
+
+  // Payment endpoints (MoMo Integration)
+  payment: {
+    // Create MoMo payment
+    createMoMo: `${API_BASE_URLS.backend}/payment/momo/create`,
+
+    // MoMo IPN callback (backend only)
+    momoIPN: `${API_BASE_URLS.backend}/payment/momo/ipn`,
+
+    // Check transaction status
+    checkTransaction: (momoTransId) =>
+      `${API_BASE_URLS.backend}/api/user-info/check-transaction/${momoTransId}`,
+
+    // Payment history
+    history: `${API_BASE_URLS.backend}/api/payments/history`,
   },
 } ;
 

@@ -54,11 +54,7 @@ const HeroSection = () => {
     return () => obs.disconnect();
   }, [prefersReducedMotion]);
 
-  const trustIndicators = [
-    { icon: FiUsers, text: 'AI Coaching 24/7' },
-    { icon: FiShield, text: 'Chuyên gia hỗ trợ' },
-    { icon: FiHeadphones, text: 'Cộng đồng 10K+' },
-  ];
+
 
   const backgroundVariants = prefersReducedMotion
     ? undefined
@@ -243,13 +239,7 @@ const HeroSection = () => {
             Cùng <span className="font-bold text-golden-600">50,000+</span> người Việt đã thành công thoát khỏi thuốc lá và tìm lại sức khỏe, tự tin và hạnh phúc
           </motion.p>
 
-          {/* CTA Buttons */}
-          <motion.div
-            className="flex flex-col sm:flex-row gap-4 justify-center items-center mb-10 mt-6"
-            initial={{ opacity: 0, y: prefersReducedMotion ? 0 : 24 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.75 }}
-          >
+   
             <div className="flex flex-col items-center gap-2">
               <Button
                 variant="forest"
@@ -257,16 +247,7 @@ const HeroSection = () => {
                 className="group relative overflow-hidden font-semibold shadow-md hover:shadow-lg focus-visible:ring-2 focus-visible:ring-forest-400/50 before:absolute before:inset-0 before:rounded-xl before:ring-1 before:ring-forest-400/30"
                 data-cta="hero-primary"
               >
-                <span className="relative z-10 flex items-center">
-                  Bắt Đầu Miễn Phí Ngay
-                  <motion.div
-                    className="ml-2"
-                    animate={prefersReducedMotion ? undefined : { x: [0, 6, 0] }}
-                    transition={prefersReducedMotion ? undefined : { duration: 2.2, repeat: Infinity }}
-                  >
-                    →
-                  </motion.div>
-                </span>
+              
                 {!prefersReducedMotion && (
                   <span className="absolute inset-0 -translate-x-full group-hover:translate-x-full transition-transform duration-[1100ms] ease-out bg-gradient-to-r from-transparent via-forest-200/25 to-transparent" />
                 )}
@@ -285,13 +266,9 @@ const HeroSection = () => {
             </Button>
           </motion.div>
 
-          {/* Trust Indicators */}
-          <TrustBadges
-            trustIndicators={trustIndicators}
-            prefersReducedMotion={prefersReducedMotion}
-            floatingVariants={floatingVariants}
-          />
-        </motion.div>
+         
+ 
+    
       </Container>
 
       {/* Scroll Indicator */}

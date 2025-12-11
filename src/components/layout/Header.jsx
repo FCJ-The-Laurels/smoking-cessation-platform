@@ -1,3 +1,4 @@
+/* eslint-disable no-unused-vars */
 import React, { useState, useEffect } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import {
@@ -46,12 +47,48 @@ const Header = ({ solidOnLoad = false }) => {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
-  const navItems = [
-    { name: "Trang Chủ", href: "/", icon: FiHome, type: 'route' },
-    { name: "Lộ Trình", href: "#how-it-works", icon: FiTrendingUp, type: 'anchor' },
-    { name: "Cộng Đồng", href: "/community", icon: FiUsers, type: 'route' },
-    { name: "Hỗ Trợ", href: "#support", icon: FiMessageCircle, type: 'anchor' },
-  ];
+  // Navigation items - different for authenticated vs guest users
+  const getNavItems = () => {
+    const baseItems = [
+      { name: "Trang Chủ", href: "/", icon: FiHome, type: 'route' },
+    ];
+
+    if (isAuthenticated && user?.role === 'customer') {
+      // Customer navigation - Program features
+      return [
+        ...baseItems,
+        { name: "Dashboard", href: "/dashboard", icon: FiTrendingUp, type: 'route' },
+        { name: "Nhiệm Vụ", href: "/tasks", icon: FiMessageCircle, type: 'route' },
+        { name: "Theo Dõi", href: "/tracking", icon: FiHeart, type: 'route' },
+        { name: "Huy Hiệu", href: "/badges", icon: FiAward, type: 'route' },
+        { name: "Cộng Đồng", href: "/community", icon: FiUsers, type: 'route' },
+      ];
+    }
+
+    if (isAuthenticated && user?.role === 'coach') {
+      // Coach navigation - only Dashboard (Chat & Blog inside Dashboard)
+      return [
+        { name: "Dashboard", href: "/coach", icon: FiTrendingUp, type: 'route' },
+      ];
+    }
+
+    if (isAuthenticated && user?.role === 'admin') {
+      // Admin navigation - only Dashboard
+      return [
+        { name: "Dashboard", href: "/admin", icon: FiShield, type: 'route' },
+      ];
+    }
+
+    // Guest navigation
+    return [
+      ...baseItems,
+      { name: "Lo Trinh", href: "#how-it-works", icon: FiTrendingUp, type: 'anchor' },
+      { name: "Cong Dong", href: "/community", icon: FiUsers, type: 'route' },
+      { name: "Ho Tro", href: "#support", icon: FiMessageCircle, type: 'anchor' },
+    ];
+  };
+
+  const navItems = getNavItems();
 
   // Get user initials for avatar
   const getUserInitials = () => {
@@ -82,7 +119,7 @@ const Header = ({ solidOnLoad = false }) => {
       }`}
     >
       <Container>
-        <div className="flex items-center justify-between py-4">
+        <div className="flex items-center justify-between py-2">
           {/* Logo Only (no frame) */}
           <Link to="/">
             <motion.div
@@ -93,7 +130,7 @@ const Header = ({ solidOnLoad = false }) => {
               <img
                 src={logoImg}
                 alt="SmokeFree"
-                className="h-14 md:h-16 w-auto object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.18)] select-none pointer-events-none transition-all"
+                className="h-10 md:h-12 w-auto object-contain drop-shadow-[0_3px_8px_rgba(0,0,0,0.18)] select-none pointer-events-none transition-all"
                 draggable="false"
                 loading="lazy"
               />
@@ -102,16 +139,16 @@ const Header = ({ solidOnLoad = false }) => {
           </Link>
 
           {/* Desktop Navigation */}
-          <nav className="hidden md:flex items-center space-x-8">
+          <nav className="hidden md:flex items-center space-x-6">
             {navItems.map((item) => (
               item.type === 'route' ? (
                 <Link key={item.name} to={item.href} className="flex items-center">
                   <motion.div
                     whileHover={{ y: -2 }}
-                    className={`relative flex items-center space-x-1 font-medium transition-colors after:absolute after:left-1/2 after:-bottom-1 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-forest-600 after:transition-all after:duration-300 hover:after:w-7 focus-visible:after:w-7 focus:outline-none ${
+                    className={`relative flex items-center space-x-1 font-semibold text-sm transition-colors after:absolute after:left-1/2 after:-bottom-1 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-forest-600 after:transition-all after:duration-300 hover:after:w-7 focus-visible:after:w-7 focus:outline-none ${
                       (scrolled || solidOnLoad)
                         ? "text-neutral-800 hover:text-forest-700"
-                        : "text-white hover:text-forest-200"
+                        : "text-white hover:text-forest-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
                     }`}
                   >
                     <item.icon className="w-4 h-4" />
@@ -123,10 +160,10 @@ const Header = ({ solidOnLoad = false }) => {
                   key={item.name}
                   href={item.href}
                   whileHover={{ y: -2 }}
-                  className={`relative flex items-center space-x-1 font-medium transition-colors after:absolute after:left-1/2 after:-bottom-1 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-forest-600 after:transition-all after:duration-300 hover:after:w-7 focus-visible:after:w-7 focus:outline-none ${
+                  className={`relative flex items-center space-x-1 font-semibold text-sm transition-colors after:absolute after:left-1/2 after:-bottom-1 after:h-[2px] after:w-0 after:-translate-x-1/2 after:rounded-full after:bg-forest-600 after:transition-all after:duration-300 hover:after:w-7 focus-visible:after:w-7 focus:outline-none ${
                     (scrolled || solidOnLoad)
                       ? "text-neutral-800 hover:text-forest-700"
-                      : "text-white hover:text-forest-200"
+                      : "text-white hover:text-forest-200 drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
                   }`}
                 >
                   <item.icon className="w-4 h-4" />
@@ -137,7 +174,7 @@ const Header = ({ solidOnLoad = false }) => {
           </nav>
 
           {/* CTA Buttons / User Menu */}
-          <div className="hidden md:flex items-center space-x-4">
+          <div className="hidden md:flex items-center space-x-3">
             {isAuthenticated ? (
               <div className="relative">
                 {/* User Avatar Button */}
@@ -153,16 +190,16 @@ const Header = ({ solidOnLoad = false }) => {
                 >
                   {/* Avatar Circle */}
                   <div className="relative">
-                    <div className="w-10 h-10 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 flex items-center justify-center text-white font-semibold text-sm shadow-lg ring-2 ring-white">
+                    <div className="w-8 h-8 rounded-full bg-gradient-to-br from-forest-500 to-forest-700 flex items-center justify-center text-white font-semibold text-xs shadow-lg ring-2 ring-white">
                       {getUserInitials()}
                     </div>
                     {/* Online Status */}
-                    <div className="absolute bottom-0 right-0 w-3 h-3 bg-green-500 rounded-full border-2 border-white"></div>
+                    <div className="absolute bottom-0 right-0 w-2.5 h-2.5 bg-green-500 rounded-full border-2 border-white"></div>
                   </div>
                   
                   {/* User Name (optional) */}
-                  <span className={`font-medium hidden lg:block ${
-                    (scrolled || solidOnLoad) ? "text-neutral-800" : "text-white"
+                  <span className={`font-semibold text-sm hidden lg:block ${
+                    (scrolled || solidOnLoad) ? "text-neutral-800" : "text-white drop-shadow-[0_2px_4px_rgba(0,0,0,0.5)]"
                   }`}>
                     {user?.name?.split(" ")[0] || "User"}
                   </span>
@@ -245,23 +282,40 @@ const Header = ({ solidOnLoad = false }) => {
                             </Link>
                           )}
 
-                          <a
-                            href="#progress"
-                            className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
-                            onClick={() => setShowUserMenu(false)}
-                          >
-                            <FiHeart className="w-5 h-5 text-neutral-600" />
-                            <span className="font-medium text-neutral-700">Tiến độ cai thuốc</span>
-                          </a>
+                          {/* Chat link for customer only */}
+                          {user?.role === 'customer' && (
+                            <Link
+                              to="/chat"
+                              className="flex items-center space-x-3 px-4 py-3 hover:bg-green-50 transition-colors"
+                              onClick={() => setShowUserMenu(false)}
+                            >
+                              <FiMessageCircle className="w-5 h-5 text-green-600" />
+                              <span className="font-medium text-green-700">Chat với Coach</span>
+                            </Link>
+                          )}
 
-                          <a
-                            href="#settings"
-                            className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
-                            onClick={() => setShowUserMenu(false)}
-                          >
-                            <FiSettings className="w-5 h-5 text-neutral-600" />
-                            <span className="font-medium text-neutral-700">Cài đặt</span>
-                          </a>
+                          {/* Customer-specific menu items */}
+                          {user?.role === 'customer' && (
+                            <>
+                              <Link
+                                to="/tracking"
+                                className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
+                                onClick={() => setShowUserMenu(false)}
+                              >
+                                <FiHeart className="w-5 h-5 text-neutral-600" />
+                                <span className="font-medium text-neutral-700">Tiến độ cai thuốc</span>
+                              </Link>
+
+                              <Link
+                                to="/program/settings"
+                                className="flex items-center space-x-3 px-4 py-3 hover:bg-neutral-50 transition-colors"
+                                onClick={() => setShowUserMenu(false)}
+                              >
+                                <FiSettings className="w-5 h-5 text-neutral-600" />
+                                <span className="font-medium text-neutral-700">Cài đặt chương trình</span>
+                              </Link>
+                            </>
+                          )}
                         </div>
 
                         {/* Logout */}
@@ -368,23 +422,40 @@ const Header = ({ solidOnLoad = false }) => {
                     <span className="font-medium text-neutral-700">Hồ sơ của tôi</span>
                   </Link>
 
-                  <a
-                    href="#progress"
-                    className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <FiHeart className="w-5 h-5 text-neutral-600" />
-                    <span className="font-medium text-neutral-700">Tiến độ cai thuốc</span>
-                  </a>
+                  {/* Chat link for customer only */}
+                  {user?.role === 'customer' && (
+                    <Link
+                      to="/chat"
+                      className="flex items-center space-x-3 p-3 rounded-xl hover:bg-green-50 transition-colors"
+                      onClick={() => setIsOpen(false)}
+                    >
+                      <FiMessageCircle className="w-5 h-5 text-green-600" />
+                      <span className="font-medium text-green-700">Chat với Coach</span>
+                    </Link>
+                  )}
 
-                  <a
-                    href="#settings"
-                    className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"
-                    onClick={() => setIsOpen(false)}
-                  >
-                    <FiSettings className="w-5 h-5 text-neutral-600" />
-                    <span className="font-medium text-neutral-700">Cài đặt</span>
-                  </a>
+                  {/* Customer-specific mobile menu items */}
+                  {user?.role === 'customer' && (
+                    <>
+                      <Link
+                        to="/tracking"
+                        className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        <FiHeart className="w-5 h-5 text-neutral-600" />
+                        <span className="font-medium text-neutral-700">Tiến độ cai thuốc</span>
+                      </Link>
+
+                      <Link
+                        to="/program/settings"
+                        className="flex items-center space-x-3 p-3 rounded-xl hover:bg-neutral-50 transition-colors"
+                        onClick={() => setIsOpen(false)}
+                      >
+                        <FiSettings className="w-5 h-5 text-neutral-600" />
+                        <span className="font-medium text-neutral-700">Cài đặt chương trình</span>
+                      </Link>
+                    </>
+                  )}
 
                   {/* Logout Button */}
                   <Button

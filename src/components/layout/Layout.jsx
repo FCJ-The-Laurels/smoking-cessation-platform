@@ -18,7 +18,7 @@ const Layout = ({ children }) => (
     <main
       id="main-content"
       role="main"
-      className="flex-1 w-full pt-0"
+      className="flex-1 w-full pt-16 md:pt-20"
     >
       {children}
     </main>

@@ -53,11 +53,25 @@ const LoginPage = () => {
       isAuthenticated,
       authLoading,
       user: user?.email,
+      role: user?.role,
       from: location.state?.from?.pathname
     });
 
     if (isAuthenticated && !authLoading) {
-      const from = location.state?.from?.pathname || '/';
+      // Determine redirect path based on user role
+      let defaultPath = '/';
+
+      if (user?.role === 'admin') {
+        defaultPath = '/admin';
+      } else if (user?.role === 'coach') {
+        defaultPath = '/coach';
+      } else if (user?.role === 'customer') {
+        // Customer goes to dashboard (dashboard will redirect to onboarding if no active program)
+        defaultPath = '/dashboard';
+      }
+
+      // Use saved location if available, otherwise use role-based default
+      const from = location.state?.from?.pathname || defaultPath;
       console.log('[LoginPage] Redirecting to:', from);
       navigate(from, { replace: true });
     }

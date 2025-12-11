@@ -318,7 +318,8 @@ class AuthService {
 
       cognitoUser.resendConfirmationCode((err, result) => {
         if (err) {
-          reject(this.normalizeError(err));
+          // Xử lý lỗi riêng cho resend code với message phù hợp
+          reject(this.normalizeResendCodeError(err));
           return;
         }
         resolve(result || 'CodeSent');
@@ -495,6 +496,26 @@ class AuthService {
   }
 
   /**
+   * Lưu user info vào cookie, mặc định 30 ngày (theo refresh token)
+   * @param {Object} userInfo
+   * @param {number} hours - thời gian sống cookie (giờ)
+   */
+  saveUserInfoCache(userInfo, hours = 30 * 24) {
+    try {
+      CookieHelper.setCookie('user_info', JSON.stringify(userInfo), hours);
+    } catch (error) {
+      logger.warning('AuthService', 'Không lưu được user_info vào cookie', error);
+    }
+  }
+
+  /**
+   * Xóa cache user info
+   */
+  clearUserInfoCache() {
+    CookieHelper.deleteCookie('user_info');
+  }
+
+  /**
    * Lấy ID Token từ cookie
    */
   getIdToken() {
@@ -587,11 +608,33 @@ class AuthService {
     CookieHelper.deleteCookie('accessToken');
     CookieHelper.deleteCookie('refreshToken');
     CookieHelper.deleteCookie('tokenExpiry');
+    this.clearUserInfoCache();
     
     // Debug log trong development
     if (import.meta.env.VITE_DEBUG_MODE === 'true') {
       console.log('🍪 Tokens đã được xóa khỏi cookie');
     }
+  }
+
+  /**
+   * Chuẩn hóa error messages cho resend confirmation code
+   * @private
+   */
+  normalizeResendCodeError(error) {
+    const errorMap = {
+      UserNotFoundException: 'Email không tồn tại trong hệ thống',
+      NotAuthorizedException: 'Không thể gửi lại mã. Email có thể đã được xác thực hoặc không có quyền thực hiện',
+      LimitExceededException: 'Vượt quá giới hạn gửi mã. Vui lòng đợi vài phút rồi thử lại',
+      TooManyRequestsException: 'Quá nhiều yêu cầu. Vui lòng đợi vài phút rồi thử lại',
+      InvalidParameterException: 'Email không hợp lệ',
+      UserNotConfirmedException: 'Email chưa được xác thực. Vui lòng kiểm tra email để lấy mã',
+    };
+
+    return {
+      code: error.code || error.name || 'UnknownError',
+      message: errorMap[error.code] || error.message || 'Không thể gửi lại mã xác nhận',
+      name: error.name || 'ResendCodeError',
+    };
   }
 
   /**
