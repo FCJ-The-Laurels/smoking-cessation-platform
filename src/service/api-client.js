@@ -44,8 +44,32 @@ class ApiClientFactory {
   }
 
   /**
-   * Handle request - Inject Authorization token
-   * NOTE: X-User-Id is automatically injected by API Gateway from token
+   * Decode JWT token to extract claims
+   * @param {string} token - JWT token
+   * @returns {object} Decoded payload
+   */
+  decodeJwtToken(token) {
+    try {
+      const base64Url = token.split('.')[1];
+      const base64 = base64Url.replace(/-/g, '+').replace(/_/g, '/');
+      const jsonPayload = decodeURIComponent(
+        atob(base64)
+          .split('')
+          .map((c) => '%' + ('00' + c.charCodeAt(0).toString(16)).slice(-2))
+          .join('')
+      );
+      return JSON.parse(jsonPayload);
+    } catch (error) {
+      console.error('Failed to decode JWT token:', error);
+      return null;
+    }
+  }
+
+  /**
+   * Handle request - Inject Authorization token and custom headers
+   * Fix for 403/500 errors: Backend requires X-User-Id and X-User-Group headers
+   *
+   * EXCEPTION: /api/user-info endpoint only needs JWT token (no custom headers)
    */
   handleRequest(config) {
     // Inject authService để lấy token
@@ -54,8 +78,56 @@ class ApiClientFactory {
     if (token && !this.authService.isTokenExpired()) {
       config.headers.Authorization = `Bearer ${token}`;
 
-      // API Gateway will automatically inject X-User-Id from context.authorizer.claims.sub
-      // Frontend should NOT inject it to avoid "UUID string too large" error
+      // Check if this endpoint needs custom headers
+      // ONLY specific blog endpoints that extract user info from JWT token
+      // All other endpoints (including /api/user-info/*) NEED X-User-Id header
+      const skipCustomHeaders = config.url && (
+        config.url.includes('/api/blogs') ||
+        config.url.includes('/blogs')
+      );
+
+      if (skipCustomHeaders) {
+        // Skip custom headers for blogs endpoints only
+        if (this.config.debug) {
+          console.log('🔵 Skipping custom headers for:', config.url);
+        }
+        return config;
+      }
+
+      // Decode JWT token to extract user claims
+      const claims = this.decodeJwtToken(token);
+
+      if (claims) {
+        // Inject X-User-Id header (from 'sub' claim)
+        if (claims.sub) {
+          config.headers['X-User-Id'] = claims.sub;
+        }
+
+        // Check if endpoint needs X-User-Group
+        // User-info endpoints ONLY need X-User-Id (no X-User-Group)
+        const isUserInfoEndpoint = config.url && config.url.includes('/user-info');
+
+        if (isUserInfoEndpoint) {
+          // DELETE X-User-Group header for user-info endpoints
+          delete config.headers['X-User-Group'];
+        } else {
+          // Inject X-User-Group header (from 'cognito:groups' claim)
+          // Backend expects: "CUSTOMER", "COACH", or "ADMIN"
+          if (claims['cognito:groups'] && claims['cognito:groups'].length > 0) {
+            // Take first group and convert to uppercase
+            const group = claims['cognito:groups'][0].toUpperCase();
+            config.headers['X-User-Group'] = group;
+          } else {
+            // Default to CUSTOMER if no groups found
+            config.headers['X-User-Group'] = 'CUSTOMER';
+          }
+        }
+
+        // Optional: Inject X-User-Tier if available
+        if (claims['custom:tier']) {
+          config.headers['X-User-Tier'] = claims['custom:tier'];
+        }
+      }
     }
 
     // Debug log
@@ -64,6 +136,10 @@ class ApiClientFactory {
         method: config.method?.toUpperCase(),
         url: config.url,
         hasToken: !!token,
+        headers: {
+          'X-User-Id': config.headers['X-User-Id'],
+          'X-User-Group': config.headers['X-User-Group'],
+        },
       });
     }
 
@@ -104,9 +180,42 @@ class ApiClientFactory {
       try {
         // Inject authService để refresh token
         const newTokens = await this.authService.refreshSession();
-        
+
         // Cập nhật token mới và retry request
         originalRequest.headers.Authorization = `Bearer ${newTokens.idToken}`;
+
+        // Check if this endpoint needs custom headers
+        // ONLY specific blog endpoints that extract user info from JWT token
+        const skipCustomHeaders = originalRequest.url && (
+          originalRequest.url.includes('/api/blogs') ||
+          originalRequest.url.includes('/blogs')
+        );
+
+        if (!skipCustomHeaders) {
+          // Decode new token and inject custom headers (skip only for blogs)
+          const claims = this.decodeJwtToken(newTokens.idToken);
+          if (claims) {
+            if (claims.sub) {
+              originalRequest.headers['X-User-Id'] = claims.sub;
+            }
+
+            // User-info endpoints ONLY need X-User-Id (no X-User-Group)
+            const isUserInfoEndpoint = originalRequest.url && originalRequest.url.includes('/user-info');
+
+            if (isUserInfoEndpoint) {
+              // DELETE X-User-Group header for user-info endpoints
+              delete originalRequest.headers['X-User-Group'];
+            } else {
+              if (claims['cognito:groups'] && claims['cognito:groups'].length > 0) {
+                const group = claims['cognito:groups'][0].toUpperCase();
+                originalRequest.headers['X-User-Group'] = group;
+              } else {
+                originalRequest.headers['X-User-Group'] = 'CUSTOMER';
+              }
+            }
+          }
+        }
+
         return this.client(originalRequest);
       } catch (refreshError) {
         // Nếu refresh thất bại, logout

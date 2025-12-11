@@ -145,6 +145,21 @@ export const userService = {
   },
 
   /**
+   * Lấy user info theo Cognito userId (public endpoint)
+   * @param {string} userId - Cognito User ID (UUID)
+   * @returns {Promise<Object>} User info { fullName, avatarUrl, ... }
+   */
+  async getUserInfoByUserId(userId) {
+    try {
+      const response = await api.get(BACKEND_API.user.getInfoByUserId(userId));
+      return response;
+    } catch (error) {
+      console.error('Error fetching user info by userId:', error);
+      throw error;
+    }
+  },
+
+  /**
    * Tạo user info record mới với đầy đủ thông tin
    * @param {Object} infoData
    * @param {string} infoData.fullName - Họ tên
@@ -194,27 +209,6 @@ export const userService = {
   },
 
   /**
-   * Cập nhật một phần thông tin user (PATCH - partial update) by record ID
-   * Chỉ cần truyền các field muốn update
-   * @param {string} id - Record ID (UUID)
-   * @param {Object} infoData - Partial data (chỉ field cần update)
-   * @param {string} [infoData.fullName] - Họ tên
-   * @param {string} [infoData.avatarUrl] - URL avatar
-   * @param {string} [infoData.phoneNumber] - Số điện thoại
-   * @param {string} [infoData.address] - Địa chỉ
-   * @returns {Promise<Object>} Updated user info
-   */
-  async updateUserInfo(id, infoData) {
-    try {
-      const response = await api.patch(BACKEND_API.user.patchInfo(id), infoData);
-      return response;
-    } catch (error) {
-      console.error('Error updating user info:', error);
-      throw error;
-    }
-  },
-
-  /**
    * Cập nhật một phần thông tin user (PATCH - partial update) by user ID
    * Sử dụng userId từ token (X-User-Id header) - RECOMMENDED
    * @param {Object} infoData - Partial data (chỉ field cần update)
@@ -232,6 +226,17 @@ export const userService = {
       console.error('Error updating user info by userId:', error);
       throw error;
     }
+  },
+
+  /**
+   * Cập nhật thông tin thanh toán/thuê bao sau khi thanh toán (PATCH by userId)
+   * Các field hỗ trợ: subscriptionTier, subscriptionStatus, subscriptionExpiresAt,
+   * paymentMethod, lastPaymentId, lastPaymentDate, lastPaymentAmount,
+   * nextBillingDate, autoRenewal
+   * @param {Object} paymentInfo
+   */
+  async updatePaymentInfo(paymentInfo) {
+    return this.updateUserInfoByUserId(paymentInfo);
   },
 
   /**
@@ -315,6 +320,78 @@ export const userService = {
       return response;
     } catch (error) {
       console.error('Error updating preferences:', error);
+      throw error;
+    }
+  },
+
+  // ============================================
+  // SUBSCRIPTION MANAGEMENT
+  // ============================================
+
+  /**
+   * Update user subscription/membership information
+   * Called after successful payment or subscription change
+   *
+   * NOTE: Trial-related fields are managed by Program Service, NOT User Service
+   *
+   * @param {object} subscriptionData - Subscription update data
+   * @param {string} subscriptionData.tier - Subscription tier (BASIC|PREMIUM|VIP)
+   * @param {string} subscriptionData.status - Subscription status (ACTIVE|GRACE|EXPIRED|CANCELLED)
+   * @param {string} [subscriptionData.expiresAt] - Subscription expiration date (ISO8601)
+   * @param {string} [subscriptionData.paymentMethod] - Payment method (MOMO|CREDIT_CARD|BANK_TRANSFER)
+   * @param {string} [subscriptionData.paymentId] - Last payment transaction ID
+   * @param {string} [subscriptionData.paymentDate] - Last payment date (ISO8601)
+   * @param {number} [subscriptionData.paymentAmount] - Last payment amount in VND
+   * @param {string} [subscriptionData.nextBillingDate] - Next billing date (ISO8601)
+   * @param {boolean} [subscriptionData.autoRenewal] - Auto-renewal enabled
+   * @returns {Promise<object>} Updated user info
+   */
+  async updateSubscription(subscriptionData) {
+    try {
+      const response = await api.patch(BACKEND_API.user.patchInfoByUserId, {
+        subscriptionTier: subscriptionData.tier,
+        subscriptionStatus: subscriptionData.status,
+        subscriptionExpiresAt: subscriptionData.expiresAt,
+
+        paymentMethod: subscriptionData.paymentMethod || null,
+        lastPaymentId: subscriptionData.paymentId || null,
+        lastPaymentDate: subscriptionData.paymentDate || null,
+        lastPaymentAmount: subscriptionData.paymentAmount || null,
+
+        nextBillingDate: subscriptionData.nextBillingDate || null,
+        autoRenewal: subscriptionData.autoRenewal || false,
+      });
+
+      return response;
+    } catch (error) {
+      console.error('Failed to update subscription:', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Get user subscription status
+   * Returns subscription information from User Service
+   *
+   * NOTE: Trial info (isTrial, trialRemainingDays, etc.) is managed by Program Service
+   * Use useDashboardData() or programService to get trial information
+   *
+   * @returns {Promise<object>} User subscription data
+   */
+  async getSubscriptionStatus() {
+    try {
+      const response = await api.get(BACKEND_API.user.info);
+      return {
+        tier: response.subscriptionTier,
+        status: response.subscriptionStatus,
+        expiresAt: response.subscriptionExpiresAt,
+        paymentMethod: response.paymentMethod,
+        lastPaymentDate: response.lastPaymentDate,
+        nextBillingDate: response.nextBillingDate,
+        autoRenewal: response.autoRenewal,
+      };
+    } catch (error) {
+      console.error('Failed to get subscription status:', error);
       throw error;
     }
   },

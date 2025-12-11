@@ -1,5 +1,5 @@
 import { useCallback } from 'react';
-import { useToastContext } from '../components/ui/Toast/ToastProvider.jsx';
+import { useToastContext } from '../components/ui/Toast/useToastContext.js';
 
 export function useToast() {
   const ctx = useToastContext();

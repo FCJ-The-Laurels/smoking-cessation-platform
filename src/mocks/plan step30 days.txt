@@ -1,0 +1,587 @@
+-- ==========================================
+-- BLOCK 1 — PLAN_STEPS (DAY 1–10)
+-- ==========================================
+
+-- ===== DAY 1 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',1,'07:30','Câu hỏi tự đánh giá buổi sáng','Trả lời câu hỏi để ghi nhận cảm xúc và mức độ thèm thuốc đầu ngày.',10,'2025-12-10 08:00:00','TASK_D1'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',1,'12:30','Xem video hướng dẫn ngày 1','Xem video hỗ trợ kiến thức giúp bạn duy trì quyết tâm trong ngày đầu tiên.',10,'2025-12-10 08:00:00','AUDIO_D1'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',1,'16:30','Đọc tài liệu cai thuốc ngày 1','Đọc thông tin quan trọng để hiểu rõ hơn về quá trình cai thuốc.',10,'2025-12-10 08:00:00','EDU_D1'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',1,'21:00','Nhắc nhở buổi tối','Thông điệp động viên để kết thúc ngày với tinh thần tích cực.',10,'2025-12-10 08:00:00','WARM_D1');
+
+-- ===== DAY 2 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',2,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận mức độ thèm thuốc hoặc các yếu tố kích hoạt trong buổi sáng.',10,'2025-12-10 08:00:00','TASK_D2'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',2,'12:30','Xem video hướng dẫn ngày 2','Xem nội dung giúp bạn hiểu thêm về phản ứng cơ thể khi giảm nicotine.',10,'2025-12-10 08:00:00','AUDIO_D2'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',2,'16:30','Đọc tài liệu cai thuốc ngày 2','Tìm hiểu các phương pháp giảm thèm thuốc hiệu quả.',10,'2025-12-10 08:00:00','EDU_D2'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',2,'21:00','Nhắc nhở buổi tối','Ghi nhận tiến bộ và nhắc nhở duy trì động lực.',10,'2025-12-10 08:00:00','WARM_D2');
+
+-- ===== DAY 3 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',3,'07:30','Câu hỏi tự đánh giá buổi sáng','Theo dõi cảm xúc và phản ứng cơ thể trong giai đoạn đầu bỏ thuốc.',10,'2025-12-10 08:00:00','TASK_D3'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',3,'12:30','Xem video hướng dẫn ngày 3','Nội dung video giúp bạn hiểu hơn về những thay đổi tích cực khi cai thuốc.',10,'2025-12-10 08:00:00','AUDIO_D3'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',3,'16:30','Đọc tài liệu cai thuốc ngày 3','Đọc phân tích về tác hại của thuốc lá đối với môi trường và sức khỏe.',10,'2025-12-10 08:00:00','EDU_D3'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',3,'21:00','Nhắc nhở buổi tối','Lời động viên để bạn vững vàng qua những ngày đầu tiên.',10,'2025-12-10 08:00:00','WARM_D3');
+
+-- ===== DAY 4 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',4,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi lại những thời điểm khiến bạn muốn hút thuốc nhất.',10,'2025-12-10 08:00:00','TASK_D4'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',4,'12:30','Xem video hướng dẫn ngày 4','Video giúp bạn củng cố quyết tâm và duy trì thói quen lành mạnh.',10,'2025-12-10 08:00:00','AUDIO_D4'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',4,'16:30','Đọc tài liệu cai thuốc ngày 4','Tìm hiểu thêm về các chính sách và thông tin hỗ trợ cai thuốc.',10,'2025-12-10 08:00:00','EDU_D4'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',4,'21:00','Nhắc nhở buổi tối','Giúp bạn duy trì sự bình tĩnh và kiên trì với mục tiêu.',10,'2025-12-10 08:00:00','WARM_D4');
+
+-- ===== DAY 5 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',5,'07:30','Câu hỏi tự đánh giá buổi sáng','Đánh giá mức độ thèm nicotine và cách bạn đối mặt.',10,'2025-12-10 08:00:00','TASK_D5'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',5,'12:30','Xem video hướng dẫn ngày 5','Xem video giúp bạn hiểu phản ứng của cơ thể khi giảm thuốc.',10,'2025-12-10 08:00:00','AUDIO_D5'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',5,'16:30','Đọc tài liệu cai thuốc ngày 5','Đọc hướng dẫn chuyên sâu về các biện pháp can thiệp cai thuốc.',10,'2025-12-10 08:00:00','EDU_D5'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',5,'21:00','Nhắc nhở buổi tối','Lời động viên giúp bạn duy trì quyết tâm vào cuối ngày.',10,'2025-12-10 08:00:00','WARM_D5');
+
+-- ===== DAY 6 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',6,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận khó khăn lớn nhất bạn gặp phải hôm nay.',10,'2025-12-10 08:00:00','TASK_D6'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',6,'12:30','Xem video hướng dẫn ngày 6','Video chia sẻ bí quyết vượt qua căng thẳng khi cai thuốc.',10,'2025-12-10 08:00:00','AUDIO_D6'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',6,'16:30','Đọc tài liệu cai thuốc ngày 6','Đọc thông tin y tế chính thống về tác hại thuốc lá.',10,'2025-12-10 08:00:00','EDU_D6'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',6,'21:00','Nhắc nhở buổi tối','Tạo thái độ tích cực để duy trì tiến trình cai thuốc.',10,'2025-12-10 08:00:00','WARM_D6');
+
+-- ===== DAY 7 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',7,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận những thay đổi tích cực về sức khỏe trong tuần đầu.',10,'2025-12-10 08:00:00','TASK_D7'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',7,'12:30','Xem video hướng dẫn ngày 7','Xem chia sẻ hữu ích giúp bạn duy trì thói quen tốt.',10,'2025-12-10 08:00:00','AUDIO_D7'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',7,'16:30','Đọc tài liệu cai thuốc ngày 7','Đọc các lưu ý quan trọng khi cai thuốc.',10,'2025-12-10 08:00:00','EDU_D7'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',7,'21:00','Nhắc nhở buổi tối','Lời nhắc giúp bạn duy trì tinh thần lạc quan.',10,'2025-12-10 08:00:00','WARM_D7');
+
+-- ===== DAY 8 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',8,'07:30','Câu hỏi tự đánh giá buổi sáng','Theo dõi mức độ dễ bị cám dỗ quay lại hút thuốc.',10,'2025-12-10 08:00:00','TASK_D8'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',8,'12:30','Xem video hướng dẫn ngày 8','Xem video truyền động lực cho giai đoạn giữa hành trình.',10,'2025-12-10 08:00:00','AUDIO_D8'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',8,'16:30','Đọc tài liệu cai thuốc ngày 8','Đọc bài viết về lợi ích khi cai thuốc thành công.',10,'2025-12-10 08:00:00','EDU_D8'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',8,'21:00','Nhắc nhở buổi tối','Nhắc nhở nhẹ nhàng giúp bạn kiên định hơn.',10,'2025-12-10 08:00:00','WARM_D8');
+
+-- ===== DAY 9 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',9,'07:30','Câu hỏi tự đánh giá buổi sáng','Xem lại chiến lược đối phó với căng thẳng không dùng thuốc lá.',10,'2025-12-10 08:00:00','TASK_D9'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',9,'12:30','Xem video hướng dẫn ngày 9','Video giúp bạn nhận ra sự tiến bộ và giữ vững tinh thần.',10,'2025-12-10 08:00:00','AUDIO_D9'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',9,'16:30','Đọc tài liệu cai thuốc ngày 9','Đọc lời khuyên từ bác sĩ để vượt qua giai đoạn khó khăn.',10,'2025-12-10 08:00:00','EDU_D9'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',9,'21:00','Nhắc nhở buổi tối','Thông điệp giữ lửa động lực trước khi bước sang ngày mới.',10,'2025-12-10 08:00:00','WARM_D9');
+
+-- ===== DAY 10 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',10,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận thành tựu sau 10 ngày nỗ lực cai thuốc.',10,'2025-12-10 08:00:00','TASK_D10'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',10,'12:30','Xem video hướng dẫn ngày 10','Xem video truyền cảm hứng giúp bạn duy trì mục tiêu dài hạn.',10,'2025-12-10 08:00:00','AUDIO_D10'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',10,'16:30','Đọc tài liệu cai thuốc ngày 10','Đọc bài viết chia sẻ hành trình bảo vệ sức khỏe cộng đồng.',10,'2025-12-10 08:00:00','EDU_D10'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',10,'21:00','Nhắc nhở buổi tối','Kết thúc 10 ngày với sự tự hào và quyết tâm tiến bước.',10,'2025-12-10 08:00:00','WARM_D10');
+-- ==========================================
+-- BLOCK 2 — PLAN_STEPS (DAY 11–20)
+-- ==========================================
+
+-- ===== DAY 11 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',11,'07:30','Câu hỏi tự đánh giá buổi sáng','Xác định yếu tố kích thích cơn thèm thuốc và cách bạn kiểm soát chúng.',10,'2025-12-10 08:00:00','TASK_D11'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',11,'12:30','Xem video hướng dẫn ngày 11','Video mang đến góc nhìn tích cực để duy trì hành trình cai thuốc.',10,'2025-12-10 08:00:00','AUDIO_D11'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',11,'16:30','Đọc tài liệu cai thuốc ngày 11','Đọc thêm thông tin khoa học về các tác hại dài hạn của thuốc lá.',10,'2025-12-10 08:00:00','EDU_D11'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',11,'21:00','Nhắc nhở buổi tối','Thông điệp nhẹ nhàng giúp bạn giữ vững quyết tâm.',10,'2025-12-10 08:00:00','WARM_D11');
+
+-- ===== DAY 12 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',12,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận độ khó hôm nay và mức độ kiểm soát bản thân.',10,'2025-12-10 08:00:00','TASK_D12'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',12,'12:30','Xem video hướng dẫn ngày 12','Video hỗ trợ bạn xây dựng thói quen mới lành mạnh hơn.',10,'2025-12-10 08:00:00','AUDIO_D12'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',12,'16:30','Đọc tài liệu cai thuốc ngày 12','Đọc bài phân tích về sự thay đổi của cơ thể sau khi giảm hút thuốc.',10,'2025-12-10 08:00:00','EDU_D12'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',12,'21:00','Nhắc nhở buổi tối','Lời khích lệ buổi tối giúp bạn giữ tinh thần ổn định.',10,'2025-12-10 08:00:00','WARM_D12');
+
+-- ===== DAY 13 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',13,'07:30','Câu hỏi tự đánh giá buổi sáng','Nhìn lại tiến bộ và những thay đổi trong 2 tuần đầu.',10,'2025-12-10 08:00:00','TASK_D13'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',13,'12:30','Xem video hướng dẫn ngày 13','Video mang đến kinh nghiệm thực tế từ người đã cai thuốc thành công.',10,'2025-12-10 08:00:00','AUDIO_D13'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',13,'16:30','Đọc tài liệu cai thuốc ngày 13','Đọc nội dung giúp bạn hiểu rõ hơn về cơ chế gây nghiện nicotine.',10,'2025-12-10 08:00:00','EDU_D13'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',13,'21:00','Nhắc nhở buổi tối','Thông điệp động viên giúp bạn duy trì nỗ lực.',10,'2025-12-10 08:00:00','WARM_D13');
+
+-- ===== DAY 14 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',14,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi lại trải nghiệm, cảm xúc và mức độ kiểm soát bản thân hôm nay.',10,'2025-12-10 08:00:00','TASK_D14'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',14,'12:30','Xem video hướng dẫn ngày 14','Tiếp tục xem video truyền cảm hứng giúp bạn tiến bộ từng ngày.',10,'2025-12-10 08:00:00','AUDIO_D14'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',14,'16:30','Đọc tài liệu cai thuốc ngày 14','Đọc nghiên cứu về tác động thuốc lá lên môi trường sống.',10,'2025-12-10 08:00:00','EDU_D14'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',14,'21:00','Nhắc nhở buổi tối','Lời nhắc giúp bạn kiên định trước những cám dỗ bất chợt.',10,'2025-12-10 08:00:00','WARM_D14');
+
+-- ===== DAY 15 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',15,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận sự cải thiện về sức khỏe và khả năng tập trung.',10,'2025-12-10 08:00:00','TASK_D15'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',15,'12:30','Xem video hướng dẫn ngày 15','Xem video tiếp thêm năng lượng tinh thần cho bạn.',10,'2025-12-10 08:00:00','AUDIO_D15'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',15,'16:30','Đọc tài liệu cai thuốc ngày 15','Đọc bài viết về các biện pháp can thiệp và hỗ trợ y tế.',10,'2025-12-10 08:00:00','EDU_D15'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',15,'21:00','Nhắc nhở buổi tối','Thông điệp động viên giúp bạn tự tin tiếp tục.',10,'2025-12-10 08:00:00','WARM_D15');
+
+-- ===== DAY 16 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',16,'07:30','Câu hỏi tự đánh giá buổi sáng','Xem lại cách bạn phản ứng trước những tình huống khó chịu.',10,'2025-12-10 08:00:00','TASK_D16'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',16,'12:30','Xem video hướng dẫn ngày 16','Xem video hỗ trợ giúp bạn giữ tinh thần thoải mái.',10,'2025-12-10 08:00:00','AUDIO_D16'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',16,'16:30','Đọc tài liệu cai thuốc ngày 16','Đọc nội dung nhấn mạnh tầm quan trọng của việc bảo vệ sức khỏe cộng đồng.',10,'2025-12-10 08:00:00','EDU_D16'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',16,'21:00','Nhắc nhở buổi tối','Củng cố lại lý do khiến bạn bắt đầu hành trình này.',10,'2025-12-10 08:00:00','WARM_D16');
+
+-- ===== DAY 17 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',17,'07:30','Câu hỏi tự đánh giá buổi sáng','Xác định những tiến bộ rõ rệt trong tuần này.',10,'2025-12-10 08:00:00','TASK_D17'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',17,'12:30','Xem video hướng dẫn ngày 17','Tiếp tục theo dõi video giúp bạn nâng cao sự tự tin.',10,'2025-12-10 08:00:00','AUDIO_D17'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',17,'16:30','Đọc tài liệu cai thuốc ngày 17','Đọc tài liệu về lợi ích thể chất khi cai thuốc lâu dài.',10,'2025-12-10 08:00:00','EDU_D17'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',17,'21:00','Nhắc nhở buổi tối','Lời nhắc củng cố ý chí và sự bền bỉ.',10,'2025-12-10 08:00:00','WARM_D17');
+
+-- ===== DAY 18 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',18,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận cảm xúc và mức độ thư giãn của bạn hôm nay.',10,'2025-12-10 08:00:00','TASK_D18'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',18,'12:30','Xem video hướng dẫn ngày 18','Video giúp bạn cân bằng tâm lý và giảm căng thẳng hiệu quả.',10,'2025-12-10 08:00:00','AUDIO_D18'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',18,'16:30','Đọc tài liệu cai thuốc ngày 18','Đọc các lời khuyên từ chuyên gia y tế.',10,'2025-12-10 08:00:00','EDU_D18'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',18,'21:00','Nhắc nhở buổi tối','Lời nhắc giữ cho tâm trạng bạn ổn định và tích cực.',10,'2025-12-10 08:00:00','WARM_D18');
+
+-- ===== DAY 19 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',19,'07:30','Câu hỏi tự đánh giá buổi sáng','Xem lại khả năng nhận diện và tránh các yếu tố kích thích.',10,'2025-12-10 08:00:00','TASK_D19'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',19,'12:30','Xem video hướng dẫn ngày 19','Video cung cấp thông tin nâng cao giúp bạn tiến xa hơn.',10,'2025-12-10 08:00:00','AUDIO_D19'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',19,'16:30','Đọc tài liệu cai thuốc ngày 19','Đọc về các nghiên cứu mới liên quan đến cai thuốc.',10,'2025-12-10 08:00:00','EDU_D19'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',19,'21:00','Nhắc nhở buổi tối','Giúp bạn duy trì thói quen lành mạnh mỗi tối.',10,'2025-12-10 08:00:00','WARM_D19');
+
+-- ===== DAY 20 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',20,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận sự thay đổi về tinh thần sau 20 ngày.',10,'2025-12-10 08:00:00','TASK_D20'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',20,'12:30','Xem video hướng dẫn ngày 20','Video giúp bạn hướng đến mục tiêu dài hạn và duy trì kết quả.',10,'2025-12-10 08:00:00','AUDIO_D20'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',20,'16:30','Đọc tài liệu cai thuốc ngày 20','Đọc bài viết phân tích lợi ích sức khỏe ở giai đoạn này.',10,'2025-12-10 08:00:00','EDU_D20'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',20,'21:00','Nhắc nhở buổi tối','Thông điệp củng cố quyết tâm tiến xa hơn nữa.',10,'2025-12-10 08:00:00','WARM_D20');
+-- ==========================================
+-- BLOCK 3 — PLAN_STEPS (DAY 21–30)
+-- ==========================================
+
+-- ===== DAY 21 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',21,'07:30','Câu hỏi tự đánh giá buổi sáng','Trả lời câu hỏi để theo dõi cảm giác và mức độ thèm thuốc hôm nay.',10,'2025-12-10 08:00:00','TASK_D21'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',21,'12:30','Xem video hướng dẫn ngày 21','Xem video truyền động lực và tiếp nhận gợi ý giúp kiểm soát cơn thèm thuốc.',10,'2025-12-10 08:00:00','AUDIO_D21'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',21,'16:30','Đọc tài liệu cai thuốc ngày 21','Đọc bài viết giúp hiểu rõ hơn về lợi ích dài hạn khi bỏ thuốc.',10,'2025-12-10 08:00:00','EDU_D21'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',21,'21:00','Nhắc nhở buổi tối','Một lời nhắc nhở nhẹ để kết thúc ngày kiên trì.',10,'2025-12-10 08:00:00','WARM_D21');
+
+-- ===== DAY 22 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',22,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận cảm xúc và các yếu tố kích hoạt cơn thèm thuốc.',10,'2025-12-10 08:00:00','TASK_D22'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',22,'12:30','Xem video hướng dẫn ngày 22','Xem video giúp bạn duy trì sự tập trung vào mục tiêu cai thuốc.',10,'2025-12-10 08:00:00','AUDIO_D22'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',22,'16:30','Đọc tài liệu cai thuốc ngày 22','Đọc nội dung hướng dẫn các phương pháp vượt qua cơn thèm.',10,'2025-12-10 08:00:00','EDU_D22'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',22,'21:00','Nhắc nhở buổi tối','Lời động viên giúp bạn tiếp tục hành trình khỏe mạnh.',10,'2025-12-10 08:00:00','WARM_D22');
+
+-- ===== DAY 23 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',23,'07:30','Câu hỏi tự đánh giá buổi sáng','Theo dõi năng lượng và trạng thái cơ thể khi không hút thuốc.',10,'2025-12-10 08:00:00','TASK_D23'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',23,'12:30','Xem video hướng dẫn ngày 23','Nhận thêm kinh nghiệm đối phó thói quen hút thuốc.',10,'2025-12-10 08:00:00','AUDIO_D23'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',23,'16:30','Đọc tài liệu cai thuốc ngày 23','Đọc nội dung về tác động của thuốc lá đến môi trường và sức khỏe.',10,'2025-12-10 08:00:00','EDU_D23'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',23,'21:00','Nhắc nhở buổi tối','Kết thúc ngày bằng một lời nhắc khích lệ tinh thần.',10,'2025-12-10 08:00:00','WARM_D23');
+
+-- ===== DAY 24 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',24,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận những thay đổi tích cực đang diễn ra với cơ thể.',10,'2025-12-10 08:00:00','TASK_D24'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',24,'12:30','Xem video hướng dẫn ngày 24','Xem video chia sẻ động lực từ cộng đồng cai thuốc.',10,'2025-12-10 08:00:00','AUDIO_D24'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',24,'16:30','Đọc tài liệu cai thuốc ngày 24','Đọc thêm thông tin quan trọng trong tiến trình bỏ thuốc.',10,'2025-12-10 08:00:00','EDU_D24'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',24,'21:00','Nhắc nhở buổi tối','Nhắc bạn duy trì động lực trước khi kết thúc tháng đầu.',10,'2025-12-10 08:00:00','WARM_D24');
+
+-- ===== DAY 25 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',25,'07:30','Câu hỏi tự đánh giá buổi sáng','Khuyến khích tự nhìn nhận sự tiến bộ mỗi ngày.',10,'2025-12-10 08:00:00','TASK_D25'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',25,'12:30','Xem video hướng dẫn ngày 25','Video truyền cảm hứng giúp bạn hiểu giá trị của việc cai thuốc.',10,'2025-12-10 08:00:00','AUDIO_D25'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',25,'16:30','Đọc tài liệu cai thuốc ngày 25','Bài viết cung cấp góc nhìn chuyên môn từ bác sĩ.',10,'2025-12-10 08:00:00','EDU_D25'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',25,'21:00','Nhắc nhở buổi tối','Nhắc nhẹ để duy trì quyết tâm trong hành trình bỏ thuốc.',10,'2025-12-10 08:00:00','WARM_D25');
+
+-- ===== DAY 26 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',26,'07:30','Câu hỏi tự đánh giá buổi sáng','Theo dõi mức độ phục hồi sức khỏe và tinh thần.',10,'2025-12-10 08:00:00','TASK_D26'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',26,'12:30','Xem video hướng dẫn ngày 26','Tiếp tục xem nội dung truyền cảm hứng để vững vàng hơn.',10,'2025-12-10 08:00:00','AUDIO_D26'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',26,'16:30','Đọc tài liệu cai thuốc ngày 26','Đọc các tài liệu khoa học về tác hại của thuốc lá.',10,'2025-12-10 08:00:00','EDU_D26'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',26,'21:00','Nhắc nhở buổi tối','Một lời động viên cuối ngày giúp bạn giữ vững mục tiêu.',10,'2025-12-10 08:00:00','WARM_D26');
+
+-- ===== DAY 27 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',27,'07:30','Câu hỏi tự đánh giá buổi sáng','Củng cố nhận thức và tăng tự tin cho chặng cuối.',10,'2025-12-10 08:00:00','TASK_D27'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',27,'12:30','Xem video hướng dẫn ngày 27','Xem nội dung giúp bạn cải thiện ý chí bền vững.',10,'2025-12-10 08:00:00','AUDIO_D27'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',27,'16:30','Đọc tài liệu cai thuốc ngày 27','Đọc về các lưu ý và cách vượt qua các ngày khó khăn.',10,'2025-12-10 08:00:00','EDU_D27'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',27,'21:00','Nhắc nhở buổi tối','Thêm một lời nhắc giúp bạn tiến gần hơn tới thành công.',10,'2025-12-10 08:00:00','WARM_D27');
+
+-- ===== DAY 28 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',28,'07:30','Câu hỏi tự đánh giá buổi sáng','Chuẩn bị tâm lý vững vàng cho giai đoạn củng cố.',10,'2025-12-10 08:00:00','TASK_D28'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',28,'12:30','Xem video hướng dẫn ngày 28','Tiếp tục hấp thụ kiến thức duy trì thói quen lành mạnh.',10,'2025-12-10 08:00:00','AUDIO_D28'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',28,'16:30','Đọc tài liệu cai thuốc ngày 28','Đọc tài liệu bổ sung kiến thức về lợi ích cai thuốc lâu dài.',10,'2025-12-10 08:00:00','EDU_D28'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',28,'21:00','Nhắc nhở buổi tối','Bạn đang gần đích – chỉ còn vài bước nữa!',10,'2025-12-10 08:00:00','WARM_D28');
+
+-- ===== DAY 29 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',29,'07:30','Câu hỏi tự đánh giá buổi sáng','Nhìn lại lợi ích tài chính và sức khỏe đã đạt được.',10,'2025-12-10 08:00:00','TASK_D29'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',29,'12:30','Xem video hướng dẫn ngày 29','Video giúp bạn duy trì quyết tâm khi gần hoàn thành.',10,'2025-12-10 08:00:00','AUDIO_D29'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',29,'16:30','Đọc tài liệu cai thuốc ngày 29','Đọc bài viết giúp bạn ghi nhận thành quả và duy trì lối sống lành mạnh.',10,'2025-12-10 08:00:00','EDU_D29'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',29,'21:00','Nhắc nhở buổi tối','Sự kiên trì của bạn thực sự đáng nể!',10,'2025-12-10 08:00:00','WARM_D29');
+
+-- ===== DAY 30 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',30,'07:30','Câu hỏi tự đánh giá buổi sáng','Câu hỏi tổng kết thành quả sau 30 ngày cai thuốc.',10,'2025-12-10 08:00:00','TASK_D30'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',30,'12:30','Xem video hướng dẫn ngày 30','Xem video cuối tháng để củng cố nền tảng cai thuốc.',10,'2025-12-10 08:00:00','AUDIO_D30'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',30,'16:30','Đọc tài liệu cai thuốc ngày 30','Đọc tài liệu tổng kết giúp bạn chuẩn bị bước sang giai đoạn 60 ngày.',10,'2025-12-10 08:00:00','EDU_D30'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',30,'21:00','Nhắc nhở buổi tối','Hôm nay là cột mốc lớn – xin chúc mừng bạn!',10,'2025-12-10 08:00:00','WARM_D30');
+-- ==========================================
+-- BLOCK 4 — PLAN_STEPS (DAY 31–40)
+-- ==========================================
+
+
+-- ===== DAY 31 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',31,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận cảm xúc và mức độ kiểm soát cơn thèm thuốc trong ngày mới.',10,'2025-12-10 08:00:00','TASK_D31'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',31,'12:30','Xem video hướng dẫn ngày 31','Xem video hỗ trợ tăng cường ý chí và ổn định thói quen không thuốc.',10,'2025-12-10 08:00:00','AUDIO_D31'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',31,'16:30','Đọc tài liệu cai thuốc ngày 31','Đọc tài liệu để củng cố kiến thức và hiểu sâu hơn về lợi ích sức khỏe.',10,'2025-12-10 08:00:00','EDU_D31'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',31,'21:00','Nhắc nhở buổi tối','Một lời nhắc nhẹ giúp bạn duy trì thói quen tốt trước khi nghỉ ngơi.',10,'2025-12-10 08:00:00','WARM_D31');
+
+
+-- ===== DAY 32 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',32,'07:30','Câu hỏi tự đánh giá buổi sáng','Theo dõi tiến triển và đánh giá mức độ kiên nhẫn của bản thân.',10,'2025-12-10 08:00:00','TASK_D32'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',32,'12:30','Xem video hướng dẫn ngày 32','Xem video truyền động lực giúp bạn giữ vững quyết tâm suốt cả ngày.',10,'2025-12-10 08:00:00','AUDIO_D32'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',32,'16:30','Đọc tài liệu cai thuốc ngày 32','Đọc nội dung hướng dẫn các cách kiểm soát thói quen cũ.',10,'2025-12-10 08:00:00','EDU_D32'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',32,'21:00','Nhắc nhở buổi tối','Một lời động viên để bạn kết thúc ngày thật nhẹ nhàng.',10,'2025-12-10 08:00:00','WARM_D32');
+
+
+-- ===== DAY 33 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',33,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi lại cảm giác buổi sáng và mức độ ổn định của cơ thể.',10,'2025-12-10 08:00:00','TASK_D33'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',33,'12:30','Xem video hướng dẫn ngày 33','Xem video giúp bạn rèn luyện khả năng vượt qua cám dỗ.',10,'2025-12-10 08:00:00','AUDIO_D33'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',33,'16:30','Đọc tài liệu cai thuốc ngày 33','Đọc tài liệu nói về lợi ích khi duy trì lối sống không thuốc.',10,'2025-12-10 08:00:00','EDU_D33'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',33,'21:00','Nhắc nhở buổi tối','Bạn đã đi một chặng dài — tiếp tục giữ vững phong độ!',10,'2025-12-10 08:00:00','WARM_D33');
+
+
+-- ===== DAY 34 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',34,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận sự thay đổi tích cực của cơ thể sau nhiều ngày bỏ thuốc.',10,'2025-12-10 08:00:00','TASK_D34'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',34,'12:30','Xem video hướng dẫn ngày 34','Xem video giúp bạn duy trì sự ổn định và phát triển thói quen mới.',10,'2025-12-10 08:00:00','AUDIO_D34'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',34,'16:30','Đọc tài liệu cai thuốc ngày 34','Đọc tài liệu mô tả chi tiết tác động tích cực lên sức khỏe.',10,'2025-12-10 08:00:00','EDU_D34'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',34,'21:00','Nhắc nhở buổi tối','Tiếp tục duy trì đà tiến bộ — bạn đang làm rất tốt!',10,'2025-12-10 08:00:00','WARM_D34');
+
+
+-- ===== DAY 35 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',35,'07:30','Câu hỏi tự đánh giá buổi sáng','Tự quan sát năng lượng và cảm giác tích cực đầu ngày.',10,'2025-12-10 08:00:00','TASK_D35'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',35,'12:30','Xem video hướng dẫn ngày 35','Xem video truyền động lực giúp bạn tiến xa hơn trong hành trình.',10,'2025-12-10 08:00:00','AUDIO_D35'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',35,'16:30','Đọc tài liệu cai thuốc ngày 35','Đọc tài liệu củng cố kiến thức bỏ thuốc hiệu quả.',10,'2025-12-10 08:00:00','EDU_D35'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',35,'21:00','Nhắc nhở buổi tối','Một lời động viên nhẹ để kết thúc ngày thật trọn vẹn.',10,'2025-12-10 08:00:00','WARM_D35');
+
+
+-- ===== DAY 36 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',36,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi lại mức độ cân bằng cảm xúc và sức khỏe.',10,'2025-12-10 08:00:00','TASK_D36'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',36,'12:30','Xem video hướng dẫn ngày 36','Xem video cung cấp chiến lược duy trì thói quen không thuốc.',10,'2025-12-10 08:00:00','AUDIO_D36'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',36,'16:30','Đọc tài liệu cai thuốc ngày 36','Đọc nội dung hữu ích về giảm thiểu tác hại của khói thuốc.',10,'2025-12-10 08:00:00','EDU_D36'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',36,'21:00','Nhắc nhở buổi tối','Bạn đang duy trì thói quen tuyệt vời — tiếp tục nhé!',10,'2025-12-10 08:00:00','WARM_D36');
+
+
+-- ===== DAY 37 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',37,'07:30','Câu hỏi tự đánh giá buổi sáng','Nhìn lại những tiến bộ cụ thể bạn đã đạt được.',10,'2025-12-10 08:00:00','TASK_D37'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',37,'12:30','Xem video hướng dẫn ngày 37','Video tiếp thêm sức mạnh tinh thần cho bạn.',10,'2025-12-10 08:00:00','AUDIO_D37'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',37,'16:30','Đọc tài liệu cai thuốc ngày 37','Đọc tài liệu giúp tăng cường hiểu biết về sức khỏe.',10,'2025-12-10 08:00:00','EDU_D37'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',37,'21:00','Nhắc nhở buổi tối','Thêm một bước nhỏ hôm nay dẫn đến thành công lớn.',10,'2025-12-10 08:00:00','WARM_D37');
+
+
+-- ===== DAY 38 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',38,'07:30','Câu hỏi tự đánh giá buổi sáng','Đánh giá năng lượng buổi sáng và sự ổn định tinh thần.',10,'2025-12-10 08:00:00','TASK_D38'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',38,'12:30','Xem video hướng dẫn ngày 38','Xem video hỗ trợ duy trì tốc độ phát triển tích cực.',10,'2025-12-10 08:00:00','AUDIO_D38'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',38,'16:30','Đọc tài liệu cai thuốc ngày 38','Đọc tài liệu để mở rộng hiểu biết về tác hại thuốc lá.',10,'2025-12-10 08:00:00','EDU_D38'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',38,'21:00','Nhắc nhở buổi tối','Một lời nhắc giúp bạn giữ vững động lực trước khi ngủ.',10,'2025-12-10 08:00:00','WARM_D38');
+
+
+-- ===== DAY 39 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',39,'07:30','Câu hỏi tự đánh giá buổi sáng','Tiếp tục quan sát sự thay đổi trong thói quen và sức khỏe.',10,'2025-12-10 08:00:00','TASK_D39'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',39,'12:30','Xem video hướng dẫn ngày 39','Video cung cấp thêm góc nhìn tích cực giúp duy trì ý chí.',10,'2025-12-10 08:00:00','AUDIO_D39'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',39,'16:30','Đọc tài liệu cai thuốc ngày 39','Đọc tài liệu về lợi ích lâu dài của việc bỏ thuốc.',10,'2025-12-10 08:00:00','EDU_D39'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',39,'21:00','Nhắc nhở buổi tối','Bạn đang hoàn thiện một thói quen sống mới mạnh mẽ hơn.',10,'2025-12-10 08:00:00','WARM_D39');
+
+
+-- ===== DAY 40 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',40,'07:30','Câu hỏi tự đánh giá buổi sáng','Ghi nhận những lợi ích rõ rệt của cơ thể khi không hút thuốc.',10,'2025-12-10 08:00:00','TASK_D40'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',40,'12:30','Xem video hướng dẫn ngày 40','Xem video truyền cảm hứng giúp bạn giữ vững tinh thần.',10,'2025-12-10 08:00:00','AUDIO_D40'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',40,'16:30','Đọc tài liệu cai thuốc ngày 40','Tiếp tục đọc tài liệu củng cố thói quen sống không thuốc.',10,'2025-12-10 08:00:00','EDU_D40'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',40,'21:00','Nhắc nhở buổi tối','Một lời nhắc để bạn tự hào vì hành trình mình đã đi qua.',10,'2025-12-10 08:00:00','WARM_D40');
+-- ==========================================
+-- BLOCK 5 — PLAN_STEPS (DAY 41–50)
+-- ==========================================
+
+-- ===== DAY 41 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',41,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Trả lời câu hỏi giúp bạn ghi nhận sự thay đổi tích cực sau hơn 40 ngày không hút thuốc.',
+ 10,'2025-12-10 08:00:00','TASK_D41'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',41,'12:30',
+ 'Xem video hướng dẫn ngày 41',
+ 'Xem video hôm nay để tiếp tục duy trì nguồn động lực mạnh mẽ.',
+ 10,'2025-12-10 08:00:00','AUDIO_D41'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',41,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 41',
+ 'Đọc bài viết giúp củng cố các kỹ thuật vượt qua cơn thèm thuốc.',
+ 10,'2025-12-10 08:00:00','EDU_D41'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',41,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Bạn đã đi rất xa trong hành trình này — hãy cho bản thân một lời khen!',
+ 10,'2025-12-10 08:00:00','WARM_D41');
+
+
+-- ===== DAY 42 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',42,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Ghi nhận trạng thái tinh thần và khả năng tập trung của bạn vào buổi sáng hôm nay.',
+ 10,'2025-12-10 08:00:00','TASK_D42'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',42,'12:30',
+ 'Xem video hướng dẫn ngày 42',
+ 'Video hôm nay mang đến các mẹo giúp duy trì nhịp sống lành mạnh.',
+ 10,'2025-12-10 08:00:00','AUDIO_D42'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',42,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 42',
+ 'Đọc thêm thông tin giúp bạn củng cố chiến lược kiểm soát cơn thèm.',
+ 10,'2025-12-10 08:00:00','EDU_D42'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',42,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Bạn đang duy trì sự kỷ luật tuyệt vời — hãy tiếp tục như vậy!',
+ 10,'2025-12-10 08:00:00','WARM_D42');
+
+
+-- ===== DAY 43 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',43,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Hãy ghi lại những thử thách hôm qua và bạn đã vượt qua chúng như thế nào.',
+ 10,'2025-12-10 08:00:00','TASK_D43'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',43,'12:30',
+ 'Xem video hướng dẫn ngày 43',
+ 'Xem video chia sẻ thêm kỹ năng đối phó các tình huống gây thèm thuốc.',
+ 10,'2025-12-10 08:00:00','AUDIO_D43'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',43,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 43',
+ 'Bài viết hôm nay giúp bạn hiểu rõ hơn về tác động của thuốc lá lên môi trường và sức khỏe.',
+ 10,'2025-12-10 08:00:00','EDU_D43'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',43,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Bạn đã xử lý rất tốt các tình huống khó khăn — hãy tiếp tục cố gắng!',
+ 10,'2025-12-10 08:00:00','WARM_D43');
+
+
+-- ===== DAY 44 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',44,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Ghi nhận cách bạn đang đối phó với stress mà không cần thuốc lá.',
+ 10,'2025-12-10 08:00:00','TASK_D44'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',44,'12:30',
+ 'Xem video hướng dẫn ngày 44',
+ 'Xem video để bổ sung thêm động lực vượt qua giai đoạn giữa tháng.',
+ 10,'2025-12-10 08:00:00','AUDIO_D44'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',44,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 44',
+ 'Đọc bài viết nói về sự hỗ trợ từ các cơ quan và tổ chức trong hành trình cai thuốc.',
+ 10,'2025-12-10 08:00:00','EDU_D44'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',44,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Mỗi ngày bạn kiên trì là một chiến thắng nhỏ nhưng đầy giá trị.',
+ 10,'2025-12-10 08:00:00','WARM_D44');
+
+
+-- ===== DAY 45 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',45,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Ghi nhận cảm xúc tích cực mà bạn đã cảm nhận được nhờ bỏ thuốc.',
+ 10,'2025-12-10 08:00:00','TASK_D45'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',45,'12:30',
+ 'Xem video hướng dẫn ngày 45',
+ 'Xem video hôm nay để tiếp tục xây dựng năng lượng tinh thần mạnh mẽ.',
+ 10,'2025-12-10 08:00:00','AUDIO_D45'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',45,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 45',
+ 'Nội dung hôm nay cung cấp góc nhìn y khoa giúp bạn hiểu rõ hơn về sự phục hồi.',
+ 10,'2025-12-10 08:00:00','EDU_D45'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',45,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Cảm xúc tích cực của bạn là minh chứng cho nỗ lực bền bỉ suốt 45 ngày!',
+ 10,'2025-12-10 08:00:00','WARM_D45');
+
+
+-- ===== DAY 46 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',46,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Theo dõi các cải thiện như hơi thở, da và sức bền mà bạn cảm nhận được.',
+ 10,'2025-12-10 08:00:00','TASK_D46'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',46,'12:30',
+ 'Xem video hướng dẫn ngày 46',
+ 'Video hôm nay giúp bạn tiếp tục duy trì trạng thái cơ thể khỏe mạnh.',
+ 10,'2025-12-10 08:00:00','AUDIO_D46'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',46,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 46',
+ 'Đọc thêm tài liệu khoa học để hiểu rõ tác hại của thuốc lá và quá trình phục hồi.',
+ 10,'2025-12-10 08:00:00','EDU_D46'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',46,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Cơ thể bạn đang hồi phục rất tốt — hãy tiếp tục nuôi dưỡng sức khỏe này.',
+ 10,'2025-12-10 08:00:00','WARM_D46');
+
+
+-- ===== DAY 47 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',47,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Ghi nhận mức độ thèm thuốc còn lại và cách bạn vượt qua các cơn bất ngờ.',
+ 10,'2025-12-10 08:00:00','TASK_D47'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',47,'12:30',
+ 'Xem video hướng dẫn ngày 47',
+ 'Video hôm nay mang đến lời khuyên giúp giữ vững tinh thần.',
+ 10,'2025-12-10 08:00:00','AUDIO_D47'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',47,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 47',
+ 'Bài viết hôm nay chia sẻ các lưu ý quan trọng trong giai đoạn phục hồi.',
+ 10,'2025-12-10 08:00:00','EDU_D47'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',47,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Dù cơn thèm đến bất ngờ, bạn vẫn làm chủ được bản thân — thật tuyệt vời!',
+ 10,'2025-12-10 08:00:00','WARM_D47');
+
+
+-- ===== DAY 48 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',48,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Nhìn lại điểm mạnh của bạn hôm nay trong việc duy trì thói quen lành mạnh.',
+ 10,'2025-12-10 08:00:00','TASK_D48'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',48,'12:30',
+ 'Xem video hướng dẫn ngày 48',
+ 'Xem nội dung giúp bạn giữ được năng lượng tích cực.',
+ 10,'2025-12-10 08:00:00','AUDIO_D48'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',48,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 48',
+ 'Đọc tài liệu chuyên môn về lợi ích lâu dài khi bỏ thuốc.',
+ 10,'2025-12-10 08:00:00','EDU_D48'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',48,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Ý chí mạnh mẽ của bạn đã giúp bạn đi đến ngày 48 — đừng dừng lại!',
+ 10,'2025-12-10 08:00:00','WARM_D48');
+
+
+-- ===== DAY 49 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',49,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Tự nhìn nhận những điều bạn đã học được về bản thân trong hành trình dài này.',
+ 10,'2025-12-10 08:00:00','TASK_D49'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',49,'12:30',
+ 'Xem video hướng dẫn ngày 49',
+ 'Video hôm nay củng cố thêm tinh thần để bạn tiến vào 10 ngày cuối.',
+ 10,'2025-12-10 08:00:00','AUDIO_D49'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',49,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 49',
+ 'Đọc bài viết chia sẻ góc nhìn từ bác sĩ và người hỗ trợ cộng đồng.',
+ 10,'2025-12-10 08:00:00','EDU_D49'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',49,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Sự trưởng thành và kiên trì của bạn là minh chứng tuyệt vời nhất cho nỗ lực này.',
+ 10,'2025-12-10 08:00:00','WARM_D49');
+
+
+-- ===== DAY 50 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',50,'07:30',
+ 'Câu hỏi tự đánh giá buổi sáng',
+ 'Đặt mục tiêu cho 10 ngày cuối của hành trình 60 ngày.',
+ 10,'2025-12-10 08:00:00','TASK_D50'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',50,'12:30',
+ 'Xem video hướng dẫn ngày 50',
+ 'Xem video giúp bạn bước vào giai đoạn nước rút với tinh thần mạnh mẽ.',
+ 10,'2025-12-10 08:00:00','AUDIO_D50'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',50,'16:30',
+ 'Đọc tài liệu cai thuốc ngày 50',
+ 'Đọc nội dung tổng hợp giúp bạn duy trì phong độ cho giai đoạn cuối.',
+ 10,'2025-12-10 08:00:00','EDU_D50'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',50,'21:00',
+ 'Nhắc nhở buổi tối',
+ 'Bạn sắp hoàn thành chặng đường 60 ngày — hãy tiếp tục bước mạnh mẽ!',
+ 10,'2025-12-10 08:00:00','WARM_D50');
+-- ==========================================
+-- BLOCK 6 — PLAN_STEPS (DAY 51–60)
+-- ==========================================
+
+-- ===== DAY 51 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',51,'07:30','Câu hỏi tự đánh giá buổi sáng','Trả lời câu hỏi giúp bạn nhận diện cảm xúc và động lực hôm nay.',10,'2025-12-10 08:00:00','TASK_D51'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',51,'12:30','Xem video hướng dẫn ngày 51','Xem video để tiếp thêm năng lượng và duy trì thói quen lành mạnh.',10,'2025-12-10 08:00:00','AUDIO_D51'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',51,'16:30','Đọc tài liệu cai thuốc ngày 51','Dành vài phút đọc tài liệu giúp bạn củng cố kiến thức cai thuốc.',10,'2025-12-10 08:00:00','EDU_D51'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',51,'21:00','Nhắc nhở buổi tối','Lời động viên nhẹ nhàng giúp bạn kết thúc ngày thật tích cực.',10,'2025-12-10 08:00:00','WARM_D51');
+
+
+-- ===== DAY 52 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',52,'07:30','Câu hỏi tự đánh giá buổi sáng','Trả lời câu hỏi để theo dõi tiến trình bỏ thuốc mỗi ngày.',10,'2025-12-10 08:00:00','TASK_D52'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',52,'12:30','Xem video hướng dẫn ngày 52','Xem video truyền động lực giúp bạn giữ vững ý chí.',10,'2025-12-10 08:00:00','AUDIO_D52'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',52,'16:30','Đọc tài liệu cai thuốc ngày 52','Đọc bài viết quan trọng hỗ trợ bạn hiểu thêm về hành trình cai thuốc.',10,'2025-12-10 08:00:00','EDU_D52'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',52,'21:00','Nhắc nhở buổi tối','Một lời nhắc tinh tế giúp bạn duy trì sự bền bỉ.',10,'2025-12-10 08:00:00','WARM_D52');
+
+
+-- ===== DAY 53 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',53,'07:30','Câu hỏi tự đánh giá buổi sáng','Câu hỏi giúp bạn quan sát sự thay đổi tích cực của cơ thể.',10,'2025-12-10 08:00:00','TASK_D53'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',53,'12:30','Xem video hướng dẫn ngày 53','Dành thời gian xem video hỗ trợ củng cố quyết tâm bỏ thuốc.',10,'2025-12-10 08:00:00','AUDIO_D53'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',53,'16:30','Đọc tài liệu cai thuốc ngày 53','Đọc tài liệu để mở rộng hiểu biết về tác động của thuốc lá.',10,'2025-12-10 08:00:00','EDU_D53'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',53,'21:00','Nhắc nhở buổi tối','Kết thúc ngày bằng một câu nhắc tạo động lực.',10,'2025-12-10 08:00:00','WARM_D53');
+
+
+-- ===== DAY 54 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',54,'07:30','Câu hỏi tự đánh giá buổi sáng','Câu hỏi giúp bạn nhìn lại mức độ kiểm soát cơn thèm thuốc.',10,'2025-12-10 08:00:00','TASK_D54'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',54,'12:30','Xem video hướng dẫn ngày 54','Xem video cung cấp thêm động lực cho hành trình của bạn.',10,'2025-12-10 08:00:00','AUDIO_D54'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',54,'16:30','Đọc tài liệu cai thuốc ngày 54','Đọc tài liệu cung cấp thông tin quan trọng giúp bạn hiểu rõ tác hại thuốc lá.',10,'2025-12-10 08:00:00','EDU_D54'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',54,'21:00','Nhắc nhở buổi tối','Giữ tinh thần mạnh mẽ — bạn đã đi một chặng đường dài!',10,'2025-12-10 08:00:00','WARM_D54');
+
+
+-- ===== DAY 55 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',55,'07:30','Câu hỏi tự đánh giá buổi sáng','Giúp bạn ghi nhận mức độ cải thiện sức khỏe mỗi ngày.',10,'2025-12-10 08:00:00','TASK_D55'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',55,'12:30','Xem video hướng dẫn ngày 55','Xem video củng cố động lực để duy trì thói quen tốt.',10,'2025-12-10 08:00:00','AUDIO_D55'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',55,'16:30','Đọc tài liệu cai thuốc ngày 55','Đọc tài liệu chuyên sâu từ chuyên gia giúp tăng hiểu biết.',10,'2025-12-10 08:00:00','EDU_D55'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',55,'21:00','Nhắc nhở buổi tối','Bạn đang thay đổi cuộc sống của chính mình từng ngày.',10,'2025-12-10 08:00:00','WARM_D55');
+
+
+-- ===== DAY 56 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',56,'07:30','Câu hỏi tự đánh giá buổi sáng','Câu hỏi giúp bạn nhận diện khó khăn và cách vượt qua.',10,'2025-12-10 08:00:00','TASK_D56'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',56,'12:30','Xem video hướng dẫn ngày 56','Xem video để giữ tinh thần vững vàng hơn mỗi ngày.',10,'2025-12-10 08:00:00','AUDIO_D56'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',56,'16:30','Đọc tài liệu cai thuốc ngày 56','Dành vài phút đọc giúp bạn hiểu sâu hơn về hành trình sức khỏe.',10,'2025-12-10 08:00:00','EDU_D56'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',56,'21:00','Nhắc nhở buổi tối','Bạn đã vượt qua nhiều thử thách — hãy tiếp tục mạnh mẽ!',10,'2025-12-10 08:00:00','WARM_D56');
+
+
+-- ===== DAY 57 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',57,'07:30','Câu hỏi tự đánh giá buổi sáng','Một câu hỏi giúp bạn ghi nhận sự tiến bộ vượt bậc.',10,'2025-12-10 08:00:00','TASK_D57'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',57,'12:30','Xem video hướng dẫn ngày 57','Video hôm nay giúp bạn bồi đắp niềm tin và ý chí.',10,'2025-12-10 08:00:00','AUDIO_D57'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',57,'16:30','Đọc tài liệu cai thuốc ngày 57','Đọc bài viết quan trọng giúp bạn duy trì thói quen mới.',10,'2025-12-10 08:00:00','EDU_D57'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',57,'21:00','Nhắc nhở buổi tối','Tinh thần quyết tâm của bạn là chìa khóa thành công.',10,'2025-12-10 08:00:00','WARM_D57');
+
+
+-- ===== DAY 58 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',58,'07:30','Câu hỏi tự đánh giá buổi sáng','Câu hỏi giúp bạn nhận diện các yếu tố khiến bạn dễ thèm thuốc.',10,'2025-12-10 08:00:00','TASK_D58'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',58,'12:30','Xem video hướng dẫn ngày 58','Xem video giúp bạn kiểm soát tâm lý và cảm xúc tốt hơn.',10,'2025-12-10 08:00:00','AUDIO_D58'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',58,'16:30','Đọc tài liệu cai thuốc ngày 58','Đọc nội dung hữu ích giúp bạn duy trì trạng thái cân bằng.',10,'2025-12-10 08:00:00','EDU_D58'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',58,'21:00','Nhắc nhở buổi tối','Sự kiên trì của bạn đang tạo ra kết quả tuyệt vời.',10,'2025-12-10 08:00:00','WARM_D58');
+
+
+-- ===== DAY 59 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',59,'07:30','Câu hỏi tự đánh giá buổi sáng','Giúp bạn nhìn nhận sâu sắc hơn về hành trình đã qua.',10,'2025-12-10 08:00:00','TASK_D59'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',59,'12:30','Xem video hướng dẫn ngày 59','Xem video để giữ vững sự tập trung vào mục tiêu.',10,'2025-12-10 08:00:00','AUDIO_D59'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',59,'16:30','Đọc tài liệu cai thuốc ngày 59','Đọc nội dung giúp bạn củng cố động lực và kiến thức sức khỏe.',10,'2025-12-10 08:00:00','EDU_D59'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',59,'21:00','Nhắc nhở buổi tối','Bạn đã đi gần đến đích — hãy tự tin bước tiếp!',10,'2025-12-10 08:00:00','WARM_D59');
+
+
+-- ===== DAY 60 =====
+INSERT INTO program.plan_steps VALUES
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',60,'07:30','Câu hỏi tự đánh giá buổi sáng','Câu hỏi tổng kết giúp bạn nhìn lại toàn bộ hành trình 60 ngày.',10,'2025-12-10 08:00:00','TASK_D60'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',60,'12:30','Xem video hướng dẫn ngày 60','Xem video cuối cùng của hành trình để tổng kết và củng cố niềm tin.',10,'2025-12-10 08:00:00','AUDIO_D60'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',60,'16:30','Đọc tài liệu cai thuốc ngày 60','Đọc nội dung tổng kết giúp bạn chuẩn bị bước sang giai đoạn duy trì lâu dài.',10,'2025-12-10 08:00:00','EDU_D60'),
+(gen_random_uuid(),'11111111-1111-1111-1111-111111111111',60,'21:00','Nhắc nhở buổi tối','Bạn đã hoàn thành một hành trình đáng tự hào — xin chúc mừng!',10,'2025-12-10 08:00:00','WARM_D60');
+

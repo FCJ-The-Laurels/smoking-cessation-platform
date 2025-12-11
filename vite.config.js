@@ -7,11 +7,30 @@ export default defineConfig(({ mode }) => ({
   define: {
     // Fix for amazon-cognito-identity-js in browser
     global: 'globalThis',
+    'process.env': {},
   },
   resolve: {
     alias: {
       './runtimeConfig': './runtimeConfig.browser',
     },
+  },
+  // Development mode optimization - pre-bundle dependencies like production
+  optimizeDeps: {
+    include: [
+      'react',
+      'react-dom',
+      '@mui/system',
+      '@mui/base',
+      '@mui/material',
+      '@emotion/react',
+      '@emotion/styled',
+      '@emotion/cache',
+      'buffer',
+      'amazon-cognito-identity-js',
+      '@tanstack/react-query',
+      'axios',
+      'framer-motion',
+    ],
   },
   // Development server configuration
   server: {
@@ -41,77 +60,25 @@ export default defineConfig(({ mode }) => ({
     drop: mode === 'production' ? ['debugger'] : [],
   },
   build: {
-    // Tăng chunk size warning limit (warning ở 600KB)
-    chunkSizeWarningLimit: 600,
+    // Increase chunk size warning limit
+    chunkSizeWarningLimit: 1500,
 
     rollupOptions: {
       output: {
-        // Manual chunks để optimize code splitting (function syntax for rolldown)
-        manualChunks(id) {
-          // React core libraries (~150KB)
-          if (id.includes('node_modules/react/') || id.includes('node_modules/react-dom/')) {
-            return 'react-vendor';
-          }
-
-          // React Router (~50KB)
-          if (id.includes('node_modules/react-router-dom/')) {
-            return 'react-router';
-          }
-
-          // Material UI + Emotion (~400KB total, split to 2 chunks)
-          if (
-            id.includes('node_modules/@mui/material/') ||
-            id.includes('node_modules/@emotion/react/') ||
-            id.includes('node_modules/@emotion/styled/')
-          ) {
-            return 'mui-core';
-          }
-
-          // MUI Icons
-          if (id.includes('node_modules/@mui/icons-material/')) {
-            return 'mui-icons';
-          }
-
-          // AWS Cognito (~100KB)
-          if (id.includes('node_modules/amazon-cognito-identity-js/')) {
-            return 'aws-cognito';
-          }
-
-          // Animation library (~100KB)
-          if (id.includes('node_modules/framer-motion/')) {
-            return 'framer-motion';
-          }
-
-          // HTTP client + utilities (~50KB)
-          if (
-            id.includes('node_modules/axios/') ||
-            id.includes('node_modules/react-hook-form/') ||
-            id.includes('node_modules/@hookform/resolvers/') ||
-            id.includes('node_modules/zod/')
-          ) {
-            return 'utils';
-          }
-
-          // Other node_modules go to vendor chunk
-          if (id.includes('node_modules/')) {
-            return 'vendor';
-          }
-        },
-
-        // Simple asset naming (rolldown-vite compatible)
+        // Dùng chunking mặc định của Vite để tránh xung đột thứ tự tải vendor
         assetFileNames: 'assets/[name]-[hash][extname]',
         chunkFileNames: 'assets/[name]-[hash].js',
         entryFileNames: 'assets/[name]-[hash].js',
       },
     },
 
-    // Source map cho production debugging (optional)
+    // Source map for production debugging (disabled for smaller build)
     sourcemap: false,
 
-    // Minify options
+    // Minify with esbuild (faster than terser)
     minify: 'esbuild',
 
-    // Target modern browsers
+    // Target modern browsers for smaller bundles
     target: 'es2020',
   },
 }))
